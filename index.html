@@ -1,0 +1,7729 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aprendiendo Tinkercad</title>
+  <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --deep: #35105f;
+  --purple: #7026aa;
+  --mid: #9a52d0;
+  --lavender: #dfbdff;
+  --pale: #f4eaff;
+  --ink: #281044;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background: #eee0ff;
+}
+
+.top {
+  min-height: 205px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 20px 5%;
+  color: white;
+  background:
+    radial-gradient(circle at 20% 20%, #dcaaff 0 8%, transparent 8.5%),
+    linear-gradient(115deg, #6c27a6, #d39bfa 55%, #8c45c4);
+  overflow: hidden;
+}
+
+.brand-mini, .logo, .big-logo {
+  display: inline-block;
+  font-weight: 900;
+  line-height: .9;
+  letter-spacing: 2px;
+  text-align: center;
+  color: white;
+  text-shadow: 2px 3px 0 #3a1764;
+  background: linear-gradient(135deg, #ff765f, #ffcb48 35%, #36c88a 65%, #389bea);
+  border: 4px solid white;
+  border-radius: 10px;
+  padding: 9px;
+  transform: rotate(-2deg);
+}
+
+.brand-mini { font-size: 25px; }
+.top-title { text-align: center; flex: 1; }
+.top-title h1 {
+  font-size: clamp(30px, 5vw, 66px);
+  line-height: .95;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-shadow: 3px 5px 0 #40146b;
+}
+.top-title p {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 8px 25px;
+  border-radius: 30px;
+  color: var(--deep);
+  background: #f9eaff;
+  font-weight: 800;
+  font-size: 18px;
+}
+.laptop {
+  width: 185px;
+  margin-right: 2%;
+  transform: rotate(7deg);
+}
+.screen {
+  height: 115px;
+  border: 10px solid #26143e;
+  border-radius: 13px;
+  background: #f8f3ff;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 19px;
+  line-height: 1;
+}
+.screen span { padding: 3px 8px; margin: 1px; background: linear-gradient(90deg,#ed6558,#e9a52d,#46ad76); }
+.base {
+  height: 12px;
+  background: #39214f;
+  border-radius: 2px 2px 15px 15px;
+}
+
+.layout { display: flex; align-items: stretch; }
+.sidebar {
+  width: 280px;
+  flex: 0 0 280px;
+  min-height: 100vh;
+  padding: 24px 14px;
+  color: white;
+  background: linear-gradient(180deg, #35105f, #57218a);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.logo { display: block; width: max-content; margin: 0 auto 25px; font-size: 30px; }
+.sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 12px;
+  margin: 5px 0;
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.25;
+  border-radius: 20px;
+}
+.sidebar nav a:first-letter { font-size: 20px; }
+.sidebar nav a:hover, .sidebar nav a.active { background: #a65ed5; }
+.gears { color: #a96de0; font-size: 42px; text-align: center; margin-top: 25px; }
+
+main { flex: 1; min-width: 0; padding: 16px 20px 0; }
+section {
+  margin: 0 0 15px;
+  padding: 22px;
+  border: 2px solid #d8b7fa;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #fff, #f7efff);
+  box-shadow: 0 4px 12px rgba(94, 36, 142, .10);
+  scroll-margin-top: 15px;
+}
+.welcome {
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(110deg, #e8d0ff, #f8eaff 55%, #d6b3ff);
+  overflow: hidden;
+}
+.welcome-copy { flex: 1; }
+.welcome h2 { font-size: clamp(25px, 3vw, 36px); line-height: 1.08; margin-bottom: 12px; }
+.welcome p { font-size: 16px; line-height: 1.45; max-width: 560px; }
+.button {
+  display: inline-block;
+  margin-top: 17px;
+  padding: 12px 22px;
+  color: white;
+  text-decoration: none;
+  font-weight: 800;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #6720a1, #9b4bcb);
+  box-shadow: 0 4px 9px #b78bd5;
+}
+.button:hover { filter: brightness(1.12); }
+
+.hero-art {
+  flex: 1;
+  min-width: 250px;
+  min-height: 190px;
+  position: relative;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+}
+.arduino-board {
+  width: 190px;
+  height: 95px;
+  margin-bottom: 20px;
+  border: 5px solid #163d70;
+  border-radius: 12px;
+  transform: rotate(-8deg);
+  background: linear-gradient(135deg, #278bd1, #07508c);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 8px 10px #9e7bc2;
+  z-index: 2;
+}
+.arduino-board b { font-size: 25px; }
+.arduino-board small { font-weight: bold; }
+.breadboard {
+  position: absolute;
+  width: 180px;
+  height: 75px;
+  right: 3%;
+  bottom: 18px;
+  border: 5px solid #d1c7dc;
+  border-radius: 12px;
+  background: repeating-linear-gradient(90deg, #fff 0 9px, #d8cfe4 10px 12px);
+  transform: rotate(3deg);
+}
+.breadboard i { display: inline-block; width: 5px; height: 5px; margin: 9px 5px; border-radius: 50%; background: #6e5d86; }
+.led { position: absolute; width: 24px; height: 40px; right: 27%; top: 15px; border-radius: 50% 50% 35% 35%; background: #ff404c; box-shadow: 0 0 22px #ff334b; z-index: 3; }
+.robot { position: absolute; right: -5px; top: 5px; width: 90px; height: 110px; border-radius: 45% 45% 30% 30%; background: linear-gradient(140deg,#fff,#bda4e9); border: 5px solid #7142bd; box-shadow: 0 7px 12px #a88bc7; }
+.robot-face { margin: 15px auto 0; width: 65px; height: 40px; border-radius: 22px; background: #251044; color: white; text-align: center; font-size: 32px; }
+.robot-body { text-align: center; color: #6930aa; font-size: 28px; }
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.section-heading span {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  color: white;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6720a1, #a653d1);
+  font-size: 21px;
+}
+.section-heading h2 { font-size: 22px; color: #43146e; }
+.info-section p, .info-section li { font-size: 16px; line-height: 1.55; }
+.info-section ul, .info-section ol { padding-left: 23px; }
+.split { display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+.split p { flex: 1; }
+.big-logo { font-size: 27px; padding: 13px; transform: none; }
+.steps, .benefits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
+.steps div, .benefits span {
+  background: #ead6ff;
+  border-radius: 12px;
+  padding: 13px;
+  text-align: center;
+  font-weight: 700;
+  color: #552080;
+}
+.interface-art { margin-top: 16px; border: 7px solid #493064; border-radius: 12px; overflow: hidden; background: #e7e1f2; }
+.mock-toolbar { padding: 12px; background: #fff; font-weight: bold; }
+.mock-workspace { height: 125px; display: flex; align-items: center; justify-content: space-around; color: #8054b0; }
+.mock-workspace b { color: #55406e; }
+.cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.cards article { min-width: 0; text-align: center; background: #ead9ff; padding: 12px 7px; border-radius: 14px; }
+.cards h3 { font-size: 14px; margin: 6px 0; }
+.cards p { font-size: 12px; line-height: 1.3; }
+.part { height: 65px; display: grid; place-items: center; font-size: 45px; font-weight: 900; }
+.resistor { color: #c18a31; transform: rotate(-20deg); }
+.led-part { color: #ef414b; text-shadow: 0 0 8px #ff9a9a; }
+.board { color: #c8b9aa; }
+.arduino-small { width: 80px; height: 48px; margin: auto; border-radius: 8px; background: #0879b9; color: white; font-size: 25px; }
+.arduino-small small { font-size: 9px; }
+.wires { color: #e16b36; }
+.sensor { color: #2374a9; font-size: 28px; }
+.circuit-line, .example-art { text-align: center; margin-top: 18px; padding: 15px; background: #eee1ff; border-radius: 12px; font-size: 25px; }
+.circuit-line span { color: #8643b7; }
+pre { overflow-x: auto; padding: 17px; margin-top: 15px; color: #e8d7ff; background: #25133b; border-radius: 12px; line-height: 1.5; }
+.videos { display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+.video-preview { width: 43%; min-height: 140px; display: grid; place-content: center; text-align: center; color: white; border: 6px solid #432263; border-radius: 15px; background: linear-gradient(135deg,#c9a2f8,#7550b6); }
+.play { width: 48px; height: 48px; display: grid; place-items: center; margin: auto auto 8px; border-radius: 50%; background: #281044; }
+footer { padding: 20px 12px; text-align: center; color: white; background: #35105f; font-size: 13px; font-weight: bold; }
+footer span { color: #ffd45e; padding: 0 8px; }
+
+@media (max-width: 900px) {
+  .sidebar { width: 230px; flex-basis: 230px; }
+  .cards { grid-template-columns: repeat(3, 1fr); }
+  .laptop { display: none; }
+}
+@media (max-width: 650px) {
+  .top { min-height: 170px; }
+  .brand-mini { font-size: 17px; }
+  .top-title h1 { font-size: 29px; }
+  .top-title p { font-size: 13px; padding: 7px 12px; }
+  .layout { display: block; }
+  .sidebar { position: static; width: 100%; height: auto; min-height: 0; }
+  .sidebar nav { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+  .sidebar nav a { font-size: 12px; padding: 9px; }
+  .gears { display: none; }
+  main { padding: 10px; }
+  .welcome { display: block; }
+  .hero-art { min-height: 180px; margin-top: 15px; }
+  .split { flex-direction: column; align-items: flex-start; }
+  .steps, .benefits { grid-template-columns: repeat(2, 1fr); }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .videos { display: block; }
+  .video-preview { width: 100%; margin-top: 20px; }
+  .section-heading h2 { font-size: 18px; }
+}
+
+</style>
+</head>
+<body>
+  <header class="top">
+       <div class="top-title">
+      <h1>APRENDIENDO<br>TINKERCAD</h1>
+      <p>Diseña, crea, conecta y aprende</p>
+    </div>
+<img src="tin.jpg" alt="Logo de Tinkercad" width="200">
+            <div class="base"></div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <center><img src="tin.jpg" alt="Logo de Tinkercad" width="100"></center>
+
+      <nav>
+        <a class="active" href="#inicio">⌂ <span>Inicio</span></a>
+        <a href="#que-es">❔ <span>¿Qué es Tinkercad?</span></a>
+
+        <a href="#acceso">♟ <span>Acceso y creación<br>de una cuenta</span></a>
+        <a href="#interfaz">▣ <span>Interfaz de Tinkercad</span></a>
+        <a href="#componentes">▦ <span>Componentes<br>electrónicos básicos</span></a>
+        <a href="#conexion">⌁ <span>Conexión correcta<br>de un circuito</span></a>
+        <a href="#simulacion">▶ <span>Simulación de circuitos</span></a>
+        <a href="#arduino">〈/〉 <span>Programación de<br>Arduino en Tinkercad</span></a>
+        <a href="#errores">⚠ <span>Errores frecuentes y<br>cómo evitarlos</span></a>
+        <a href="#ventajas">★ <span>Ventajas de utilizar<br>Tinkercad</span></a>
+        <a href="#ejemplo">⬡ <span>Ejemplo práctico<br>de un circuito</span></a>
+        <a href="#conclusion">⚑ <span>Conclusión</span></a>
+        <a href="#videos">▣ <span>Videos referenciales</span></a>
+      </nav>
+      <div class="gears">⚙ ⚙</div>
+    </aside>
+
+    
+<main>
+
+<!-- =========================================
+     BIENVENIDA - TINKERLAB 3D
+========================================= -->
+
+<section class="welcome" id="inicio">
+
+    <div class="welcome-copy">
+        <span class="welcome-label">💜 BIENVENIDO A TINKERLAB 3D</span>
+
+        <h2>
+            ¡Bienvenidos al mundo
+            <span>de Tinkercad!</span>
+        </h2>
+
+        <h3>Imagina, diseña, construye e innova.</h3>
+
+        <p>
+            ¿Estás preparado para descubrir un mundo donde tus
+            ideas pueden convertirse en grandes creaciones?
+            Tinkercad te invita a explorar la tecnología de una
+            manera divertida, creativa y sencilla.
+        </p>
+
+        <p>
+            Desde increíbles diseños tridimensionales hasta
+            circuitos electrónicos y proyectos de programación,
+            aquí encontrarás herramientas que te permitirán
+            experimentar, aprender y desarrollar nuevas
+            habilidades digitales.
+        </p>
+
+        <a class="welcome-button"
+           href="https://www.tinkercad.com/"
+           target="_blank">
+            🚀 INGRESAR A TINKERCAD
+        </a>
+    </div>
+
+    <div class="hero-art">
+        <div class="art-circle"></div>
+
+        <div class="arduino-board">
+            <b>∞ UNO</b>
+            <small>ARDUINO</small>
+            <div class="board-pins"></div>
+        </div>
+
+        <div class="breadboard">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+
+        <div class="led"></div>
+
+        <div class="robot">
+            <div class="robot-antenna"></div>
+            <div class="robot-face">⌣</div>
+            <div class="robot-body">🤖</div>
+        </div>
+
+        <span class="floating-icon icon-one">⚡</span>
+        <span class="floating-icon icon-two">💡</span>
+        <span class="floating-icon icon-three">⚙️</span>
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     UNIVERSO DE POSIBILIDADES
+========================================= -->
+
+<section class="presentacion">
+
+    <div class="presentation-heading">
+        <span>DESCUBRE Y APRENDE</span>
+        <h2>🚀 ¡Un universo de posibilidades!</h2>
+        <p class="subtitulo">
+            Descubre todo lo que puedes crear con Tinkercad.
+        </p>
+    </div>
+
+    <div class="tarjetas-inicio">
+
+        <div class="tarjeta">
+            <div class="tarjeta-icon">🎨</div>
+            <h3>DISEÑA</h3>
+            <p>
+                Crea objetos en 3D y transforma figuras
+                sencillas en diseños sorprendentes.
+            </p>
+            <span class="tarjeta-number">01</span>
+        </div>
+
+        <div class="tarjeta">
+            <div class="tarjeta-icon">⚡</div>
+            <h3>CONSTRUYE</h3>
+            <p>
+                Experimenta con componentes electrónicos
+                y simula tus propios circuitos.
+            </p>
+            <span class="tarjeta-number">02</span>
+        </div>
+
+        <div class="tarjeta">
+            <div class="tarjeta-icon">💻</div>
+            <h3>PROGRAMA</h3>
+            <p>
+                Aprende a utilizar instrucciones y desarrolla
+                proyectos tecnológicos.
+            </p>
+            <span class="tarjeta-number">03</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     FRASE INSPIRADORA
+========================================= -->
+
+<section class="frase-final">
+
+    <div class="frase-icon">💡</div>
+
+    <h2>
+        ¡Las grandes ideas comienzan
+        con pequeños proyectos!
+    </h2>
+
+    <p>
+        Explora, aprende y demuestra que tu imaginación
+        puede llegar mucho más lejos.
+    </p>
+
+    <div class="frase-destacada">
+        ✨ ¡El límite de tus creaciones lo pone tu imaginación!
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     ESTILOS CSS
+========================================= -->
+
+<style>
+
+.welcome,
+.presentacion,
+.frase-final {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+/* BIENVENIDA */
+
+.welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    padding: 55px 45px;
+    margin: 25px 0;
+    background: linear-gradient(135deg, #fbf8ff, #eee3ff, #e4d3ff);
+    border-radius: 28px;
+    overflow: hidden;
+    position: relative;
+}
+
+.welcome-copy {
+    flex: 1.2;
+    position: relative;
+    z-index: 2;
+}
+
+.welcome-label {
+    display: inline-block;
+    background: #e6d5ff;
+    color: #7136a5;
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.welcome h2 {
+    color: #40205f;
+    font-size: 39px;
+    line-height: 1.2;
+    margin: 0 0 15px;
+}
+
+.welcome h2 span {
+    display: block;
+    color: #9554c7;
+}
+
+.welcome h3 {
+    color: #8143aa;
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.welcome p {
+    color: #554b60;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+.welcome-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 14px 23px;
+    color: white;
+    background: linear-gradient(135deg, #9b5bd0, #6735a0);
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+    box-shadow: 0 7px 17px #a67acb66;
+    transition: .3s;
+}
+
+.welcome-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px #8650b866;
+}
+
+/* ILUSTRACIÓN */
+
+.hero-art {
+    flex: 0.8;
+    min-height: 310px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.art-circle {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d5b2ff, #b58ae8);
+    opacity: .65;
+}
+
+.arduino-board {
+    position: absolute;
+    width: 180px;
+    height: 105px;
+    background: #247eaa;
+    color: white;
+    border: 5px solid #185c83;
+    border-radius: 15px;
+    top: 55px;
+    left: 10px;
+    transform: rotate(-12deg);
+    box-shadow: 0 12px 20px #39205c44;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.arduino-board b {
+    font-size: 26px;
+}
+
+.arduino-board small {
+    letter-spacing: 3px;
+    font-size: 10px;
+}
+
+.board-pins {
+    position: absolute;
+    bottom: -11px;
+    width: 80%;
+    height: 8px;
+    background: repeating-linear-gradient(
+        90deg, #d6a94c 0 5px, transparent 5px 12px
+    );
+}
+
+.breadboard {
+    position: absolute;
+    width: 150px;
+    height: 60px;
+    background: #fff;
+    border: 5px solid #ded7e9;
+    border-radius: 10px;
+    right: 0;
+    bottom: 55px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    box-shadow: 0 8px 15px #39205c33;
+    transform: rotate(8deg);
+    z-index: 3;
+}
+
+.breadboard i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #9d66c8;
+}
+
+.led {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #ffe66d;
+    box-shadow: 0 0 25px #ffdf48;
+    right: 42px;
+    top: 65px;
+    z-index: 4;
+}
+
+.robot {
+    position: absolute;
+    right: 55px;
+    top: 100px;
+    z-index: 5;
+    text-align: center;
+}
+
+.robot-antenna {
+    width: 5px;
+    height: 23px;
+    background: #7941a7;
+    margin: auto;
+}
+
+.robot-face {
+    width: 72px;
+    height: 53px;
+    background: #fff;
+    border: 5px solid #7941a7;
+    border-radius: 18px;
+    color: #7941a7;
+    font-size: 35px;
+    text-align: center;
+}
+
+.robot-body {
+    font-size: 40px;
+}
+
+.floating-icon {
+    position: absolute;
+    font-size: 28px;
+    z-index: 6;
+}
+
+.icon-one {
+    top: 15px;
+    right: 55px;
+}
+
+.icon-two {
+    bottom: 30px;
+    left: 30px;
+}
+
+.icon-three {
+    top: 150px;
+    left: 0;
+}
+
+/* PRESENTACIÓN */
+
+.presentacion {
+    padding: 45px 25px;
+    margin: 25px 0;
+    background: #fbf9ff;
+    border-radius: 25px;
+}
+
+.presentation-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.presentation-heading span {
+    color: #a06ac9;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.presentation-heading h2 {
+    color: #512b76;
+    font-size: 29px;
+    margin: 12px 0;
+}
+
+.subtitulo {
+    color: #776b82;
+    font-size: 15px;
+}
+
+.tarjetas-inicio {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.tarjeta {
+    background: white;
+    padding: 30px 22px;
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 7px 22px #7952a015;
+    transition: .3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 13px 25px #7952a02b;
+}
+
+.tarjeta-icon {
+    width: 65px;
+    height: 65px;
+    margin: auto auto 18px;
+    background: #f0e4ff;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+}
+
+.tarjeta h3 {
+    color: #7945a4;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.tarjeta p {
+    color: #686071;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.tarjeta-number {
+    display: block;
+    color: #e5d5f4;
+    font-size: 32px;
+    font-weight: bold;
+    text-align: right;
+    margin-top: 12px;
+}
+
+/* FRASE FINAL */
+
+.frase-final {
+    padding: 40px 25px;
+    margin: 25px 0;
+    text-align: center;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #7541a5, #a66bd0);
+    color: white;
+}
+
+.frase-icon {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.frase-final h2 {
+    font-size: 25px;
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+.frase-final p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #f4eaff;
+}
+
+.frase-destacada {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: #ffffff24;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 750px) {
+
+    .welcome {
+        flex-direction: column;
+        padding: 35px 22px;
+    }
+
+    .welcome h2 {
+        font-size: 30px;
+    }
+
+    .hero-art {
+        width: 100%;
+        min-height: 290px;
+    }
+
+    .tarjetas-inicio {
+        grid-template-columns: 1fr;
+    }
+
+    .presentation-heading h2 {
+        font-size: 23px;
+    }
+
+    .frase-final h2 {
+        font-size: 21px;
+    }
+}
+
+</style>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+    
+
+<!-- ==========================================
+     TINKERLAB 3D - INFORMACIÓN GENERAL
+========================================== -->
+
+<section class="tinker-informacion" id="que-es">
+
+<style>
+
+/* DISEÑO GENERAL */
+
+.tinker-informacion {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #43245f;
+    margin: 25px 0;
+    scroll-margin-top: 100px;
+}
+
+.tinker-informacion * {
+    box-sizing: border-box;
+}
+
+/* ENCABEZADOS */
+
+.tinker-titulo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 35px 0 20px;
+}
+
+.tinker-titulo:first-child {
+    margin-top: 5px;
+}
+
+.tinker-icono {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg,#a64ed0,#6c29a1);
+    color: white;
+    font-size: 24px;
+    border-radius: 14px;
+    box-shadow: 0 5px 12px #8d48b744;
+}
+
+.tinker-titulo h2 {
+    color: #572580;
+    font-size: 22px;
+    margin: 0;
+}
+
+.tinker-subtitulo {
+    color: #9366ad;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* TARJETAS */
+
+.tinker-card {
+    background: linear-gradient(145deg,#ffffff,#fbf5ff);
+    border: 1.5px solid #dfc2f1;
+    border-radius: 20px;
+    padding: 23px;
+    margin: 18px 0;
+    box-shadow: 0 5px 15px #a879bb17;
+    transition: .3s ease;
+}
+
+.tinker-card:hover {
+    transform: translateY(-4px);
+    border-color: #bd83dd;
+    box-shadow: 0 9px 20px #a879bb35;
+}
+
+.tinker-card h3 {
+    color: #71369c;
+    font-size: 20px;
+    margin: 0 0 13px;
+}
+
+.tinker-card p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #574466;
+    margin: 9px 0;
+    text-align: justify;
+}
+
+/* IMÁGENES */
+
+.tinker-imagen {
+    text-align: center;
+    margin: 22px 0 8px;
+}
+
+.tinker-imagen img {
+    width: 100%;
+    max-width: 430px;
+    max-height: 260px;
+    object-fit: contain;
+    border-radius: 17px;
+    border: 2px solid #ead7f5;
+    background: white;
+    padding: 8px;
+    transition: .35s;
+}
+
+.tinker-imagen img:hover {
+    transform: scale(1.035);
+    box-shadow: 0 8px 18px #9865b644;
+}
+
+.tinker-imagen small {
+    display: block;
+    color: #9977ad;
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+/* TARJETA HISTORIA */
+
+.tinker-historia {
+    position: relative;
+    border-left: 5px solid #a85bc9;
+    background: linear-gradient(120deg,#f7edff,#fff8ff);
+}
+
+.tinker-anio {
+    display: inline-block;
+    background: #e8d2fa;
+    color: #71369c;
+    font-weight: bold;
+    padding: 7px 15px;
+    border-radius: 20px;
+    margin: 10px 0;
+    font-size: 13px;
+}
+
+/* DEFINICIÓN */
+
+.tinker-definicion {
+    display: grid;
+    grid-template-columns: 75px 1fr;
+    align-items: center;
+    gap: 18px;
+    background: linear-gradient(120deg,#eeddff,#fce8f8);
+}
+
+.tinker-def-icon {
+    width: 70px;
+    height: 70px;
+    background: white;
+    border-radius: 20px;
+    display: grid;
+    place-items: center;
+    font-size: 38px;
+}
+
+/* TARJETAS DE USOS */
+
+.tinker-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 17px;
+    margin-top: 20px;
+}
+
+.tinker-uso {
+    background: white;
+    border: 1.5px solid #e5cef4;
+    border-radius: 19px;
+    padding: 22px 17px;
+    text-align: center;
+    transition: .3s;
+}
+
+.tinker-uso:hover {
+    background: #f8efff;
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px #a46cba33;
+}
+
+.tinker-uso .emoji {
+    font-size: 39px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.tinker-uso h3 {
+    color: #793da5;
+    font-size: 17px;
+    margin: 8px 0;
+}
+
+.tinker-uso p {
+    color: #66516f;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* CARACTERÍSTICAS */
+
+.tinker-lista {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+}
+
+.tinker-lista li {
+    background: #f4e7ff;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    color: #5c367c;
+    transition: .3s;
+}
+
+.tinker-lista li:hover {
+    background: #e8d2fa;
+    transform: translateX(4px);
+}
+
+.tinker-lista li span {
+    color: #923fc0;
+    font-weight: bold;
+    margin-right: 7px;
+}
+
+/* IMPORTANCIA */
+
+.tinker-importancia {
+    background: linear-gradient(135deg,#713ba3,#ad63c7);
+    color: white;
+    border-radius: 21px;
+    padding: 27px;
+    margin-top: 22px;
+    box-shadow: 0 7px 17px #8b55a544;
+}
+
+.tinker-importancia h3 {
+    font-size: 21px;
+    margin-top: 0;
+}
+
+.tinker-importancia p {
+    color: white;
+    font-size: 14px;
+    line-height: 1.9;
+    text-align: justify;
+}
+
+/* FRASE FINAL */
+
+.tinker-frase {
+    background: #f2e3ff;
+    color: #71369c;
+    padding: 19px;
+    border-radius: 16px;
+    text-align: center;
+    margin-top: 22px;
+    border: 1px dashed #bc8cdb;
+    font-weight: bold;
+    line-height: 1.7;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media(max-width:600px) {
+
+    .tinker-grid,
+    .tinker-lista {
+        grid-template-columns: 1fr;
+    }
+
+    .tinker-card {
+        padding: 17px;
+    }
+
+    .tinker-titulo h2 {
+        font-size: 19px;
+    }
+
+    .tinker-definicion {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+}
+
+</style>
+
+<!-- 1. QUÉ ES TINKERCAD -->
+
+<div class="tinker-titulo">
+
+    <div class="tinker-icono">✦</div>
+
+    <div>
+        <div class="tinker-subtitulo">CONOCE LA PLATAFORMA</div>
+        <h2>💡 ¿Qué es Tinkercad?</h2>
+    </div>
+
+</div>
+
+<div class="tinker-card">
+
+    <p>
+        <strong>Tinkercad</strong> es una plataforma gratuita
+        en línea desarrollada por Autodesk. Permite crear
+        diseños tridimensionales, construir y simular
+        circuitos electrónicos y explorar la programación.
+    </p>
+
+    <p>
+        Es una herramienta educativa que facilita el
+        aprendizaje tecnológico mediante actividades
+        prácticas, creativas e interactivas. Su interfaz
+        sencilla permite que estudiantes y principiantes
+        puedan utilizarla sin necesidad de tener
+        conocimientos avanzados.
+    </p>
+
+    <div class="tinker-imagen">
+        <img src="tinker.jpg"
+             alt="Plataforma de diseño Autodesk Tinkercad">
+
+        <small>Figura 1. Plataforma Autodesk Tinkercad.</small>
+    </div>
+
+</div>
+
+<!-- 2. HISTORIA -->
+
+<div class="tinker-titulo">
+
+    <div class="tinker-icono">📖</div>
+
+    <div>
+        <div class="tinker-subtitulo">ORIGEN Y EVOLUCIÓN</div>
+        <h2>Historia de Tinkercad</h2>
+    </div>
+
+</div>
+
+<div class="tinker-card tinker-historia">
+
+    <span class="tinker-anio">📅 2011 · Creación</span>
+
+    <p>
+        Tinkercad fue creado en 2011 por Kai Backman
+        y Mikko Mononen. Su propósito inicial fue
+        facilitar el diseño de objetos en tres dimensiones
+        directamente desde un navegador web.
+    </p>
+
+    <span class="tinker-anio">🏢 2013 · Autodesk</span>
+
+    <p>
+        En 2013, Autodesk adquirió Tinkercad y continuó
+        desarrollando sus herramientas. Con el tiempo,
+        incorporó funciones para trabajar con circuitos
+        electrónicos y programación.
+    </p>
+
+    <span class="tinker-anio">🚀 Actualidad</span>
+
+    <p>
+        Actualmente, es una plataforma utilizada en
+        instituciones educativas para enseñar conceptos
+        de diseño, tecnología, electrónica y creatividad.
+        También permite experimentar con proyectos
+        tecnológicos desde una computadora.
+    </p>
+
+    <div class="tinker-imagen">
+        <img src="333.jpg"
+             alt="Diseños tridimensionales realizados en Tinkercad">
+
+        <small>Figura 2. Ejemplo de diseños en Tinkercad.</small>
+    </div>
+
+</div>
+
+<!-- 3. DEFINICIÓN -->
+
+<div class="tinker-titulo">
+
+    <div class="tinker-icono">📚</div>
+
+    <div>
+        <div class="tinker-subtitulo">CONCEPTO GENERAL</div>
+        <h2>Definición de Tinkercad</h2>
+    </div>
+
+</div>
+
+<div class="tinker-card tinker-definicion">
+
+    <div class="tinker-def-icon">🧊</div>
+
+    <div>
+        <h3>Una herramienta tecnológica educativa</h3>
+
+        <p>
+            Tinkercad es un programa de diseño y simulación
+            que funciona a través de Internet. Permite crear
+            modelos 3D, diseñar circuitos electrónicos y
+            experimentar con herramientas de programación.
+        </p>
+
+        <p>
+            Los usuarios pueden guardar sus proyectos en
+            su cuenta, modificarlos y compartir sus creaciones.
+            Es una herramienta que combina aprendizaje,
+            tecnología e imaginación en un mismo espacio.
+        </p>
+    </div>
+
+</div>
+
+<!-- 4. PARA QUÉ SIRVE -->
+
+<div class="tinker-titulo" id="para-que-sirve">
+
+    <div class="tinker-icono">🚀</div>
+
+    <div>
+        <div class="tinker-subtitulo">APLICACIONES</div>
+        <h2>2. ¿Para qué sirve Tinkercad?</h2>
+    </div>
+
+</div>
+
+<div class="tinker-card">
+
+    <p>
+        Tinkercad sirve para aprender y desarrollar
+        diferentes actividades tecnológicas sin necesidad
+        de utilizar materiales físicos desde el principio.
+        Sus herramientas permiten experimentar y poner
+        en práctica los conocimientos adquiridos.
+    </p>
+
+    <div class="tinker-grid">
+
+        <div class="tinker-uso">
+            <span class="emoji">🧊</span>
+            <h3>Diseño 3D</h3>
+            <p>
+                Permite crear figuras, objetos, estructuras
+                y modelos tridimensionales para representar
+                ideas y proyectos.
+            </p>
+        </div>
+
+        <div class="tinker-uso">
+            <span class="emoji">🔌</span>
+            <h3>Circuitos electrónicos</h3>
+            <p>
+                Sirve para conectar componentes electrónicos
+                y comprobar virtualmente cómo funcionan
+                los circuitos.
+            </p>
+        </div>
+
+        <div class="tinker-uso">
+            <span class="emoji">💻</span>
+            <h3>Programación</h3>
+            <p>
+                Ayuda a comprender la programación mediante
+                bloques de código y ejercicios prácticos.
+            </p>
+        </div>
+
+        <div class="tinker-uso">
+            <span class="emoji">🚀</span>
+            <h3>Proyectos creativos</h3>
+            <p>
+                Facilita la creación de prototipos y proyectos
+                tecnológicos para desarrollar nuevas ideas.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- 5. CARACTERÍSTICAS -->
+
+<div class="tinker-titulo" id="caracteristicas">
+
+    <div class="tinker-icono">⭐</div>
+
+    <div>
+        <div class="tinker-subtitulo">FUNCIONES PRINCIPALES</div>
+        <h2>3. Características principales</h2>
+    </div>
+
+</div>
+
+<div class="tinker-card">
+
+    <h3>🌟 ¿Qué hace especial a Tinkercad?</h3>
+
+    <p>
+        Esta plataforma ofrece diferentes características
+        que facilitan el aprendizaje y permiten realizar
+        proyectos de manera sencilla.
+    </p>
+
+    <ul class="tinker-lista">
+
+        <li><span>✓</span> Es gratuita y en línea.</li>
+
+        <li><span>✓</span> Tiene una interfaz intuitiva.</li>
+
+        <li><span>✓</span> Permite realizar diseños 3D.</li>
+
+        <li><span>✓</span> Simula circuitos electrónicos.</li>
+
+        <li><span>✓</span> Facilita el aprendizaje de programación.</li>
+
+        <li><span>✓</span> Permite guardar proyectos.</li>
+
+        <li><span>✓</span> Facilita compartir creaciones.</li>
+
+        <li><span>✓</span> Es útil para estudiantes y principiantes.</li>
+
+        <li><span>✓</span> Permite experimentar virtualmente.</li>
+
+        <li><span>✓</span> Desarrolla habilidades tecnológicas.</li>
+
+    </ul>
+
+</div>
+
+<!-- 6. IMPORTANCIA -->
+
+<div class="tinker-titulo" id="importancia">
+
+    <div class="tinker-icono">💜</div>
+
+    <div>
+        <div class="tinker-subtitulo">APRENDIZAJE TECNOLÓGICO</div>
+        <h2>4. Importancia de Tinkercad</h2>
+    </div>
+
+</div>
+
+<div class="tinker-importancia">
+
+    <h3>🌟 Tecnología para aprender y crear</h3>
+
+    <p>
+        Tinkercad es importante porque permite aprender
+        tecnología de una forma práctica y dinámica.
+        Ayuda a desarrollar la creatividad, el pensamiento
+        lógico, la imaginación y la capacidad de resolver
+        problemas.
+    </p>
+
+    <p>
+        También permite experimentar con diferentes
+        herramientas digitales y comprender cómo
+        funcionan los diseños y circuitos antes de
+        llevarlos a la práctica.
+    </p>
+
+    <p>
+        En la educación, contribuye a que los estudiantes
+        desarrollen habilidades tecnológicas necesarias
+        para enfrentar nuevos desafíos. Además, fomenta
+        el trabajo independiente, la exploración y la
+        búsqueda de soluciones innovadoras.
+    </p>
+
+</div>
+
+</section>
+<br>
+<br>
+<br>
+<br>
+<br> 
+ 
+<!-- =========================================
+     TINKERCAD - ACCESO Y CREACIÓN DE CUENTA
+========================================= -->
+
+<section class="acceso-tinker" id="acceso">
+
+<style>
+
+/* ESTILOS GENERALES */
+
+.acceso-tinker {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #472467;
+    margin: 25px 0;
+    scroll-margin-top: 100px;
+}
+
+.acceso-tinker * {
+    box-sizing: border-box;
+}
+
+/* ENCABEZADOS */
+
+.acceso-titulo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.acceso-icono {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg,#c084fc,#7429a7);
+    color: white;
+    font-size: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 12px #a45bc044;
+}
+
+.acceso-titulo h2 {
+    color: #602783;
+    font-size: 22px;
+    margin: 0;
+}
+
+.acceso-etiqueta {
+    color: #a06cbd;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+}
+
+/* TARJETAS */
+
+.acceso-card {
+    background: linear-gradient(145deg,#ffffff,#fbf5ff);
+    border: 1.5px solid #dfc3f1;
+    border-radius: 20px;
+    padding: 23px;
+    margin: 20px 0;
+    box-shadow: 0 5px 16px #a879bb19;
+    transition: .3s;
+}
+
+.acceso-card:hover {
+    border-color: #bd83dd;
+    box-shadow: 0 9px 20px #a879bb35;
+    transform: translateY(-3px);
+}
+
+.acceso-card p {
+    font-size: 14px;
+    line-height: 1.85;
+    color: #604c70;
+    text-align: justify;
+}
+
+/* INTRODUCCIÓN */
+
+.acceso-intro {
+    background: linear-gradient(120deg,#f1e2ff,#fceafa);
+    padding: 20px;
+    border-radius: 16px;
+    border-left: 5px solid #a34dca;
+    line-height: 1.8;
+    color: #68427e;
+    font-size: 14px;
+}
+
+/* RESUMEN DE PASOS */
+
+.acceso-resumen {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.resumen-item {
+    background: linear-gradient(135deg,#eedaff,#e7cafa);
+    padding: 16px 10px;
+    text-align: center;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 13px;
+    color: #632e8c;
+    transition: .3s;
+}
+
+.resumen-item:hover {
+    transform: translateY(-5px);
+    background: #dfc0fa;
+}
+
+/* BOTONES */
+
+.boton-tinker {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 27px;
+    background: linear-gradient(120deg,#c084fc,#9333ea,#64219b);
+    color: white !important;
+    text-decoration: none !important;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: .6px;
+    border-radius: 50px;
+    box-shadow: 0 6px 17px #9139bd55;
+    transition: .3s;
+}
+
+.boton-tinker:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 10px 24px #9139bd77;
+}
+
+.boton-tinker .flecha {
+    transition: .3s;
+}
+
+.boton-tinker:hover .flecha {
+    transform: translateX(6px);
+}
+
+.acceso-boton-centro {
+    text-align: center;
+    margin: 27px 0;
+}
+
+/* SUBTÍTULOS */
+
+.acceso-subtitulo {
+    color: #70349b;
+    font-size: 20px;
+    margin: 25px 0 13px;
+}
+
+/* TARJETAS DE PASOS */
+
+.acceso-pasos {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 17px;
+    margin-top: 22px;
+}
+
+.acceso-paso {
+    position: relative;
+    background: white;
+    border: 1.5px solid #e5cef3;
+    border-radius: 19px;
+    padding: 21px 16px;
+    text-align: center;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.acceso-paso:hover {
+    transform: translateY(-7px);
+    background: #fcf7ff;
+    box-shadow: 0 8px 20px #a46cba33;
+    border-color: #bd83dd;
+}
+
+.paso-numero {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: #f0e1ff;
+    color: #823ca7;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.paso-emoji {
+    display: block;
+    font-size: 39px;
+    margin: 15px 0;
+    transition: .3s;
+}
+
+.acceso-paso:hover .paso-emoji {
+    transform: scale(1.15);
+}
+
+.acceso-paso h3 {
+    font-size: 16px;
+    color: #75399b;
+    margin: 10px 0;
+}
+
+.acceso-paso p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #665473;
+    text-align: center;
+}
+
+/* ACCESO A CUENTA */
+
+.acceso-existente {
+    display: grid;
+    grid-template-columns: 75px 1fr;
+    gap: 18px;
+    align-items: center;
+}
+
+.acceso-existente-icono {
+    width: 72px;
+    height: 72px;
+    border-radius: 20px;
+    background: linear-gradient(135deg,#eedaff,#f9e7f8);
+    display: grid;
+    place-items: center;
+    font-size: 38px;
+}
+
+.acceso-existente h3 {
+    color: #70349b;
+    margin-top: 0;
+}
+
+/* CONSEJOS */
+
+.acceso-consejos {
+    background: linear-gradient(135deg,#f2e4ff,#fceafa);
+    border: 1.5px solid #d9b9ed;
+    border-radius: 20px;
+    padding: 24px;
+    margin-top: 25px;
+}
+
+.acceso-consejos h3 {
+    color: #70349b;
+    font-size: 20px;
+    margin-top: 0;
+}
+
+.consejo-lista {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+}
+
+.consejo-lista li {
+    background: white;
+    border-radius: 12px;
+    padding: 14px;
+    color: #624476;
+    font-size: 13px;
+    line-height: 1.6;
+    transition: .3s;
+}
+
+.consejo-lista li:hover {
+    transform: translateX(4px);
+    background: #fffaff;
+}
+
+/* MENSAJE FINAL */
+
+.acceso-final {
+    background: linear-gradient(125deg,#7636a5,#ad5ecb);
+    padding: 28px;
+    border-radius: 22px;
+    margin-top: 25px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 7px 18px #9254b644;
+}
+
+.acceso-final .final-emoji {
+    font-size: 42px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.acceso-final h3 {
+    font-size: 21px;
+    margin: 8px 0;
+    color: white;
+}
+
+.acceso-final p {
+    color: white;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px) {
+
+    .acceso-pasos {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .acceso-resumen {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:480px) {
+
+    .acceso-pasos,
+    .consejo-lista {
+        grid-template-columns: 1fr;
+    }
+
+    .acceso-card {
+        padding: 17px;
+    }
+
+    .acceso-existente {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .acceso-existente-icono {
+        margin: auto;
+    }
+
+}
+
+</style>
+
+<!-- ENCABEZADO -->
+
+<div class="acceso-titulo">
+
+    <div class="acceso-icono">✦</div>
+
+    <div>
+        <div class="acceso-etiqueta">
+            PRIMEROS PASOS
+        </div>
+
+        <h2>2. Acceso y creación de una cuenta</h2>
+    </div>
+
+</div>
+
+<!-- INTRODUCCIÓN -->
+
+<div class="acceso-card">
+
+    <p>
+        Para comenzar a utilizar Tinkercad, es necesario
+        ingresar a su página oficial y crear una cuenta.
+        El proceso permite obtener un espacio personal
+        donde podrás diseñar, guardar y administrar
+        tus proyectos tecnológicos.
+    </p>
+
+    <p>
+        Una vez registrado, tendrás acceso a las diferentes
+        herramientas de diseño tridimensional, circuitos
+        electrónicos y programación que ofrece la plataforma.
+    </p>
+
+    <div class="acceso-resumen">
+
+        <div class="resumen-item">
+            ① Ingresa a la página
+        </div>
+
+        <div class="resumen-item">
+            ② Crea tu cuenta
+        </div>
+
+        <div class="resumen-item">
+            ③ Verifica tu acceso
+        </div>
+
+        <div class="resumen-item">
+            ④ ¡Empieza a diseñar!
+        </div>
+
+    </div>
+
+</div>
+
+<!-- CÓMO ACCEDER -->
+
+<h3 class="acceso-subtitulo">
+    🌐 ¿Cómo acceder a Tinkercad?
+</h3>
+
+<div class="acceso-card">
+
+    <p>
+        Para utilizar Tinkercad necesitas un dispositivo
+        con conexión a Internet y un navegador web.
+        Esta plataforma funciona en línea, por lo que
+        no necesitas instalar un programa en tu computadora.
+    </p>
+
+    <p>
+        Puedes ingresar desde una computadora, laptop
+        o dispositivo compatible y comenzar a explorar
+        sus diferentes herramientas de diseño, electrónica
+        y programación.
+    </p>
+
+    <div class="acceso-boton-centro">
+
+        <a href="https://www.tinkercad.com/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="boton-tinker">
+
+            🚀 INGRESAR A TINKERCAD
+
+            <span class="flecha">➜</span>
+
+        </a>
+
+    </div>
+
+</div>
+
+<!-- CREAR CUENTA -->
+
+<div class="acceso-titulo">
+
+    <div class="acceso-icono">👤</div>
+
+    <div>
+        <div class="acceso-etiqueta">
+            GUÍA DE REGISTRO
+        </div>
+
+        <h2>¿Cómo crear una cuenta?</h2>
+    </div>
+
+</div>
+
+<p class="acceso-intro">
+    Sigue estos seis pasos generales para registrarte
+    y comenzar a utilizar las herramientas de Tinkercad.
+    Las opciones de registro pueden variar según tu edad
+    y el tipo de cuenta.
+</p>
+
+<div class="acceso-pasos">
+
+    <div class="acceso-paso">
+
+        <span class="paso-numero">01</span>
+
+        <span class="paso-emoji">🌐</span>
+
+        <h3>Ingresa al sitio web</h3>
+
+        <p>
+            Abre tu navegador y visita
+            www.tinkercad.com para entrar
+            a la plataforma oficial.
+        </p>
+
+    </div>
+
+    <div class="acceso-paso">
+
+        <span class="paso-numero">02</span>
+
+        <span class="paso-emoji">👤</span>
+
+        <h3>Selecciona registrarse</h3>
+
+        <p>
+            Busca la opción para unirte
+            o crear una cuenta en la
+            página principal.
+        </p>
+
+    </div>
+
+    <div class="acceso-paso">
+
+        <span class="paso-numero">03</span>
+
+        <span class="paso-emoji">📧</span>
+
+        <h3>Elige el registro</h3>
+
+        <p>
+            Selecciona el método de registro
+            disponible según las opciones
+            de la plataforma.
+        </p>
+
+    </div>
+
+    <div class="acceso-paso">
+
+        <span class="paso-numero">04</span>
+
+        <span class="paso-emoji">📝</span>
+
+        <h3>Completa los datos</h3>
+
+        <p>
+            Sigue las instrucciones y
+            proporciona la información
+            solicitada para registrarte.
+        </p>
+
+    </div>
+
+    <div class="acceso-paso">
+
+        <span class="paso-numero">05</span>
+
+        <span class="paso-emoji">🔐</span>
+
+        <h3>Verifica tu cuenta</h3>
+
+        <p>
+            Si se solicita una verificación,
+            sigue las indicaciones para
+            completar el proceso.
+        </p>
+
+    </div>
+
+    <div class="acceso-paso">
+
+        <span class="paso-numero">06</span>
+
+        <span class="paso-emoji">🎉</span>
+
+        <h3>¡Comienza a crear!</h3>
+
+        <p>
+            Explora el espacio de trabajo
+            y comienza a desarrollar
+            tus propios proyectos.
+        </p>
+
+    </div>
+
+</div>
+
+<!-- INICIAR SESIÓN -->
+
+<div class="acceso-titulo">
+
+    <div class="acceso-icono">🔑</div>
+
+    <div>
+        <div class="acceso-etiqueta">
+            ACCESO PERSONAL
+        </div>
+
+        <h2>Acceso a una cuenta existente</h2>
+    </div>
+
+</div>
+
+<div class="acceso-card">
+
+    <div class="acceso-existente">
+
+        <div class="acceso-existente-icono">
+            💻
+        </div>
+
+        <div>
+
+            <h3>¿Cómo iniciar sesión?</h3>
+
+            <p>
+                Si ya tienes una cuenta de Tinkercad,
+                visita el sitio oficial y selecciona
+                la opción de iniciar sesión. Utiliza
+                el método con el que realizaste tu registro.
+            </p>
+
+            <p>
+                Después de ingresar correctamente,
+                podrás acceder a tus diseños, circuitos
+                y proyectos guardados para continuar
+                trabajando en ellos.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="acceso-boton-centro">
+
+        <a href="https://www.tinkercad.com/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="boton-tinker">
+
+            🔑 INICIAR SESIÓN
+
+            <span class="flecha">➜</span>
+
+        </a>
+
+    </div>
+
+</div>
+
+<!-- CONSEJOS DE SEGURIDAD -->
+
+<div class="acceso-consejos">
+
+    <h3>🛡️ Consejos para utilizar tu cuenta</h3>
+
+    <p>
+        Es importante mantener segura tu cuenta
+        y cuidar la información personal mientras
+        utilizas la plataforma.
+    </p>
+
+    <ul class="consejo-lista">
+
+        <li>🔒 Utiliza una contraseña segura.</li>
+
+        <li>🙅 No compartas tus datos de acceso.</li>
+
+        <li>📁 Guarda tus proyectos con nombres fáciles de identificar.</li>
+
+        <li>🌐 Utiliza siempre la página oficial de Tinkercad.</li>
+
+        <li>🚪 Cierra tu sesión cuando utilices un dispositivo compartido.</li>
+
+        <li>👨‍🏫 Si necesitas ayuda con una cuenta educativa, consulta a tu docente.</li>
+
+    </ul>
+
+</div>
+
+<!-- MENSAJE FINAL -->
+
+<div class="acceso-final">
+
+    <span class="final-emoji">💜 🚀 💜</span>
+
+    <h3>¡Ya estás listo para comenzar!</h3>
+
+    <p>
+        Crear una cuenta es el primer paso para descubrir
+        nuevas posibilidades. Explora las herramientas,
+        desarrolla tu creatividad y convierte tus ideas
+        en increíbles proyectos tecnológicos.
+    </p>
+
+  </div>
+
+</section>
+
+<br>
+<br>
+<br>
+<br>
+
+      </body>
+
+<!-- =====================================
+     SECCIÓN 3: INTERFAZ DE TINKERCAD
+     TINKERCAD 
+===================================== -->
+
+<section class="interfaz-tinker" id="interfaz">
+
+<style>
+.interfaz-tinker {
+    font-family: Arial, sans-serif;
+    color: #40215f;
+    margin: 25px 0;
+    line-height: 1.7;
+}
+
+.interfaz-tinker * {
+    box-sizing: border-box;
+}
+
+.interfaz-tinker .bloque-interfaz {
+    background: linear-gradient(135deg,#fffaff,#f6eaff);
+    border: 2px solid #dcb9f2;
+    border-radius: 22px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 16px #a66ac522;
+}
+
+.interfaz-tinker h2 {
+    color: #64259a;
+}
+
+.interfaz-tinker .titulo-interfaz {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.interfaz-tinker .icono-titulo {
+    background: linear-gradient(135deg,#a855d9,#6425a0);
+    color: white;
+    padding: 9px 13px;
+    border-radius: 12px;
+    font-size: 22px;
+}
+
+.interfaz-tinker .intro-interfaz {
+    line-height: 1.9;
+    text-align: justify;
+}
+
+/* VISTA ILUSTRATIVA */
+
+.interfaz-tinker .pantalla {
+    border: 5px solid #56336f;
+    border-radius: 17px;
+    overflow: hidden;
+    margin-top: 20px;
+    background: white;
+}
+
+.interfaz-tinker .barra-superior {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    padding: 15px;
+    background: white;
+    color: #542b79;
+    font-weight: bold;
+}
+
+.interfaz-tinker .espacio-trabajo {
+    min-height: 180px;
+    background-color: #eee8f7;
+    background-image:
+      linear-gradient(#d9cbe9 1px, transparent 1px),
+      linear-gradient(90deg,#d9cbe9 1px,transparent 1px);
+    background-size: 25px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+.interfaz-tinker .figura-grande {
+    font-size: 48px;
+    transition: .3s;
+}
+
+.interfaz-tinker .figura-grande:hover {
+    transform: rotate(12deg) scale(1.2);
+}
+
+.interfaz-tinker .etiqueta-area {
+    background: #7135a1;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 12px;
+}
+
+/* PRESENTACIÓN */
+
+.interfaz-tinker .presentacion-interfaz {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    border: 2px solid #e3c8f5;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.interfaz-tinker .presentacion-interfaz h2 {
+    color: #9a4ab9;
+}
+
+.interfaz-tinker .presentacion-interfaz p {
+    text-align: justify;
+}
+
+/* TARJETAS */
+
+.interfaz-tinker .rejilla-interfaz {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 17px;
+}
+
+.interfaz-tinker .tarjeta-interfaz {
+    background: white;
+    padding: 20px;
+    border-radius: 18px;
+    border: 2px solid #e4cdf4;
+    text-align: center;
+    box-shadow: 0 4px 12px #8d55a51c;
+    transition: .3s;
+}
+
+.interfaz-tinker .tarjeta-interfaz:hover {
+    transform: translateY(-7px);
+    border-color: #ad65d5;
+    box-shadow: 0 9px 20px #9d63bd44;
+}
+
+.interfaz-tinker .icono-card {
+    font-size: 39px;
+    margin-bottom: 8px;
+}
+
+.interfaz-tinker .tarjeta-interfaz h3 {
+    color: #7737a2;
+    font-size: 17px;
+}
+
+.interfaz-tinker .tarjeta-interfaz p {
+    font-size: 14px;
+    color: #5b496c;
+}
+
+.interfaz-tinker .numero-card {
+    background: #eedcff;
+    color: #7532a1;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+/* BOTÓN VER MÁS */
+
+.interfaz-tinker .btn-interfaz {
+    border: none;
+    background: linear-gradient(135deg,#a855d9,#7227a5);
+    color: white;
+    padding: 11px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .3s;
+    margin-top: 10px;
+}
+
+.interfaz-tinker .btn-interfaz:hover {
+    transform: scale(1.05);
+    background: #57227f;
+}
+
+.interfaz-tinker .detalle-interfaz {
+    display: none;
+    background: #f5eaff;
+    padding: 13px;
+    margin-top: 13px;
+    border-radius: 12px;
+    font-size: 13px;
+    text-align: left;
+}
+
+.interfaz-tinker .detalle-interfaz.abierto {
+    display: block;
+    animation: aparecerTinker .35s ease;
+}
+
+@keyframes aparecerTinker {
+    from {opacity:0; transform:translateY(8px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+/* BIBLIOTECA */
+
+.interfaz-tinker .biblioteca-interfaz {
+    background: linear-gradient(135deg,#f1e2ff,#fceafa);
+    padding: 25px;
+    border: 2px solid #d9b5ed;
+    border-radius: 20px;
+    margin-top: 25px;
+}
+
+.interfaz-tinker .figuras-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(110px,1fr));
+    gap: 13px;
+    margin-top: 20px;
+}
+
+.interfaz-tinker .figura-card {
+    background: white;
+    padding: 17px 8px;
+    text-align: center;
+    border-radius: 15px;
+    border: 1px solid #e0c7f2;
+    transition: .3s;
+}
+
+.interfaz-tinker .figura-card:hover {
+    transform: scale(1.08);
+    background: #f8edff;
+}
+
+.interfaz-tinker .figura-card span {
+    font-size: 35px;
+}
+
+.interfaz-tinker .figura-card p {
+    font-weight: bold;
+    font-size: 13px;
+    color: #73349c;
+}
+
+/* CONSEJO */
+
+.interfaz-tinker .consejo-interfaz {
+    padding: 22px;
+    border-radius: 18px;
+    background: linear-gradient(135deg,#7939a8,#b45cc9);
+    color: white;
+    margin-top: 25px;
+    text-align: center;
+}
+
+/* EVALUACIÓN */
+
+.interfaz-tinker .evaluacion-interfaz {
+    background: white;
+    padding: 25px;
+    border: 2px solid #dfc1f1;
+    border-radius: 20px;
+    margin-top: 25px;
+}
+
+.interfaz-tinker .pregunta-interfaz {
+    background: #f6edff;
+    padding: 17px;
+    margin: 15px 0;
+    border-radius: 13px;
+}
+
+.interfaz-tinker .pregunta-interfaz label {
+    display: block;
+    margin: 10px 0;
+    cursor: pointer;
+}
+
+.interfaz-tinker .resultado-interfaz {
+    font-weight: bold;
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 12px;
+    background: #f0e3ff;
+    display: none;
+}
+
+.interfaz-tinker .navegacion-interfaz {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.interfaz-tinker .navegacion-interfaz a {
+    background: #ead7fa;
+    color: #63278d;
+    padding: 10px 15px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.interfaz-tinker .navegacion-interfaz a:hover {
+    background: #843cb3;
+    color: white;
+}
+
+@media(max-width:600px) {
+    .interfaz-tinker .bloque-interfaz {
+        padding: 16px;
+    }
+
+    .interfaz-tinker .barra-superior {
+        gap: 10px;
+        font-size: 12px;
+    }
+
+    .interfaz-tinker .titulo-interfaz h2 {
+        font-size: 19px;
+    }
+}
+</style>
+
+<!-- INTRODUCCIÓN -->
+
+<div class="bloque-interfaz">
+
+    <div class="titulo-interfaz">
+        <span class="icono-titulo">✦</span>
+        <h2>3. Interfaz de Tinkercad</h2>
+    </div>
+
+    <p class="intro-interfaz">
+        La interfaz de Tinkercad es el entorno visual donde
+        encontramos todas las herramientas necesarias para
+        desarrollar nuestros proyectos tecnológicos.
+        Desde este espacio podemos crear diseños en tres
+        dimensiones, modificar figuras, construir circuitos
+        electrónicos y experimentar con la programación.
+    </p>
+
+    <p class="intro-interfaz">
+        Su organización facilita el aprendizaje porque
+        presenta las herramientas de manera sencilla,
+        permitiendo que los usuarios puedan trabajar,
+        visualizar y guardar sus creaciones.
+    </p>
+
+    <!-- REPRESENTACIÓN VISUAL -->
+
+    <div class="pantalla">
+
+        <div class="barra-superior">
+            <span>🔷 Tinkercad</span>
+            <span>Diseños</span>
+            <span>Circuitos</span>
+            <span>☰ Menú</span>
+        </div>
+
+        <div class="espacio-trabajo">
+            <span class="figura-grande">🧊</span>
+            <span class="figura-grande">🔺</span>
+            <span class="figura-grande">🔵</span>
+            <span class="etiqueta-area">Área de trabajo</span>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- NAVEGACIÓN INTERNA -->
+
+<div class="navegacion-interfaz">
+    <a href="#partes-interfaz">🛠️ Partes principales</a>
+    <a href="#biblioteca-interfaz">🧊 Figuras 3D</a>
+    <a href="#evaluacion-interfaz">📝 Evaluación</a>
+</div>
+
+<!-- DEFINICIÓN -->
+
+<div class="presentacion-interfaz">
+
+    <h2>💜 ¿Qué es la interfaz de Tinkercad?</h2>
+
+    <p>
+        Es el conjunto de elementos visuales, menús,
+        herramientas y espacios que permiten al usuario
+        interactuar con la plataforma. Cada sección cumple
+        una función específica para facilitar la creación,
+        edición y organización de los proyectos.
+    </p>
+
+</div>
+
+<!-- PARTES PRINCIPALES -->
+
+<div class="bloque-interfaz" id="partes-interfaz">
+
+    <div class="titulo-interfaz">
+        <span class="icono-titulo">⚙️</span>
+        <h2>Partes principales de la interfaz</h2>
+    </div>
+
+    <p>
+        Explora cada tarjeta y presiona el botón
+        "Ver información" para conocer su función.
+    </p>
+
+    <div class="rejilla-interfaz">
+
+        <div class="tarjeta-interfaz">
+            <span class="numero-card">01</span>
+            <div class="icono-card">💾</div>
+            <h3>Menú principal</h3>
+            <p>Permite administrar y organizar los proyectos.</p>
+            <button class="btn-interfaz" onclick="detalleTinker(1)">
+                Ver información +
+            </button>
+            <div class="detalle-interfaz" id="detalle-tinker-1">
+                Desde el menú principal se puede regresar
+                al panel de proyectos, acceder a las opciones
+                de la plataforma y administrar los diseños.
+            </div>
+        </div>
+
+        <div class="tarjeta-interfaz">
+            <span class="numero-card">02</span>
+            <div class="icono-card">🛠️</div>
+            <h3>Barra de herramientas</h3>
+            <p>Contiene opciones para modificar los diseños.</p>
+            <button class="btn-interfaz" onclick="detalleTinker(2)">
+                Ver información +
+            </button>
+            <div class="detalle-interfaz" id="detalle-tinker-2">
+                Incluye herramientas como copiar, pegar,
+                deshacer, rehacer, agrupar, alinear y
+                realizar modificaciones en los objetos.
+            </div>
+        </div>
+
+        <div class="tarjeta-interfaz">
+            <span class="numero-card">03</span>
+            <div class="icono-card">📷</div>
+            <h3>Vista de cámara</h3>
+            <p>Permite observar los objetos desde diferentes ángulos.</p>
+            <button class="btn-interfaz" onclick="detalleTinker(3)">
+                Ver información +
+            </button>
+            <div class="detalle-interfaz" id="detalle-tinker-3">
+                Ayuda a cambiar la perspectiva del diseño
+                mediante vistas superiores, laterales,
+                frontales e isométricas.
+            </div>
+        </div>
+
+        <div class="tarjeta-interfaz">
+            <span class="numero-card">04</span>
+            <div class="icono-card">🖥️</div>
+            <h3>Área de trabajo</h3>
+            <p>Es el espacio donde se construyen los diseños.</p>
+            <button class="btn-interfaz" onclick="detalleTinker(4)">
+                Ver información +
+            </button>
+            <div class="detalle-interfaz" id="detalle-tinker-4">
+                Es una cuadrícula tridimensional que permite
+                colocar, mover, medir y organizar las figuras
+                para construir diferentes modelos.
+            </div>
+        </div>
+
+        <div class="tarjeta-interfaz">
+            <span class="numero-card">05</span>
+            <div class="icono-card">🔷</div>
+            <h3>Formas básicas</h3>
+            <p>Ofrece figuras para crear modelos 3D.</p>
+            <button class="btn-interfaz" onclick="detalleTinker(5)">
+                Ver información +
+            </button>
+            <div class="detalle-interfaz" id="detalle-tinker-5">
+                Contiene cubos, cilindros, esferas, conos,
+                pirámides y otras figuras que pueden
+                combinarse para crear nuevos objetos.
+            </div>
+        </div>
+
+        <div class="tarjeta-interfaz">
+            <span class="numero-card">06</span>
+            <div class="icono-card">🔍</div>
+            <h3>Zoom</h3>
+            <p>Permite acercar o alejar la vista del diseño.</p>
+            <button class="btn-interfaz" onclick="detalleTinker(6)">
+                Ver información +
+            </button>
+            <div class="detalle-interfaz" id="detalle-tinker-6">
+                Facilita observar los detalles de los objetos
+                y trabajar con mayor precisión en las
+                diferentes partes del modelo.
+            </div>
+        </div>
+
+        <div class="tarjeta-interfaz">
+            <span class="numero-card">07</span>
+            <div class="icono-card">🎨</div>
+            <h3>Panel de propiedades</h3>
+            <p>Permite cambiar las características de los objetos.</p>
+            <button class="btn-interfaz" onclick="detalleTinker(7)">
+                Ver información +
+            </button>
+            <div class="detalle-interfaz" id="detalle-tinker-7">
+                Permite modificar dimensiones, colores,
+                formas y otras características según
+                el objeto seleccionado.
+            </div>
+        </div>
+
+        <div class="tarjeta-interfaz">
+            <span class="numero-card">08</span>
+            <div class="icono-card">📤</div>
+            <h3>Importar y exportar</h3>
+            <p>Facilita trabajar con archivos externos.</p>
+            <button class="btn-interfaz" onclick="detalleTinker(8)">
+                Ver información +
+            </button>
+            <div class="detalle-interfaz" id="detalle-tinker-8">
+                Permite incorporar modelos compatibles
+                y exportar diseños para utilizarlos
+                en otros programas o procesos.
+            </div>
+        </div>
+
+        <div class="tarjeta-interfaz">
+            <span class="numero-card">09</span>
+            <div class="icono-card">💡</div>
+            <h3>Opciones de creación</h3>
+            <p>Permite elegir diferentes tipos de proyectos.</p>
+            <button class="btn-interfaz" onclick="detalleTinker(9)">
+                Ver información +
+            </button>
+            <div class="detalle-interfaz" id="detalle-tinker-9">
+                Desde el panel de Tinkercad se puede
+                acceder a espacios de diseño 3D,
+                circuitos electrónicos y otras actividades.
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- BIBLIOTECA DE FIGURAS -->
+
+<div class="biblioteca-interfaz" id="biblioteca-interfaz">
+
+    <div class="titulo-interfaz">
+        <span class="icono-titulo">🧊</span>
+        <h2>Biblioteca de formas básicas</h2>
+    </div>
+
+    <p>
+        Las formas básicas son elementos fundamentales
+        para construir diseños tridimensionales.
+        Se pueden combinar, modificar y transformar
+        para obtener diferentes modelos.
+    </p>
+
+    <div class="figuras-grid">
+
+        <div class="figura-card">
+            <span>🧊</span>
+            <p>Cubo</p>
+        </div>
+
+        <div class="figura-card">
+            <span>🔵</span>
+            <p>Esfera</p>
+        </div>
+
+        <div class="figura-card">
+            <span>🟠</span>
+            <p>Cilindro</p>
+        </div>
+
+        <div class="figura-card">
+            <span>🔺</span>
+            <p>Cono</p>
+        </div>
+
+        <div class="figura-card">
+            <span>⭐</span>
+            <p>Estrella</p>
+        </div>
+
+        <div class="figura-card">
+            <span>💎</span>
+            <p>Diamante</p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- IMPORTANCIA -->
+
+<div class="consejo-interfaz">
+
+    <h2>🌟 Importancia de conocer la interfaz</h2>
+
+    <p>
+        Conocer las partes de la interfaz de Tinkercad
+        permite utilizar correctamente sus herramientas,
+        organizar los proyectos y trabajar con mayor
+        facilidad. Además, ayuda a desarrollar habilidades
+        digitales, creatividad y pensamiento lógico.
+    </p>
+
+    <h3>💜 ¡Explora, aprende y transforma tus ideas en diseños 3D!</h3>
+
+</div>
+
+<!-- EVALUACIÓN INTERACTIVA -->
+
+<div class="evaluacion-interfaz" id="evaluacion-interfaz">
+
+    <div class="titulo-interfaz">
+        <span class="icono-titulo">📝</span>
+        <h2>Comprueba lo aprendido</h2>
+    </div>
+
+    <p>Responde las siguientes preguntas sobre la interfaz de Tinkercad.</p>
+
+    <form id="quizInterfazTinker">
+
+        <div class="pregunta-interfaz">
+            <b>1. ¿Dónde se colocan y modifican los objetos 3D?</b>
+
+            <label>
+                <input type="radio" name="q1" value="a">
+                En el área de trabajo.
+            </label>
+
+            <label>
+                <input type="radio" name="q1" value="b">
+                En el menú principal.
+            </label>
+
+            <label>
+                <input type="radio" name="q1" value="c">
+                En la cámara.
+            </label>
+        </div>
+
+        <div class="pregunta-interfaz">
+            <b>2. ¿Qué herramienta permite cambiar las dimensiones?</b>
+
+            <label>
+                <input type="radio" name="q2" value="a">
+                Vista de cámara.
+            </label>
+
+            <label>
+                <input type="radio" name="q2" value="b">
+                Panel de propiedades.
+            </label>
+
+            <label>
+                <input type="radio" name="q2" value="c">
+                Zoom.
+            </label>
+        </div>
+
+        <div class="pregunta-interfaz">
+            <b>3. ¿Qué figuras encontramos en la biblioteca?</b>
+
+            <label>
+                <input type="radio" name="q3" value="a">
+                Cubos, esferas y cilindros.
+            </label>
+
+            <label>
+                <input type="radio" name="q3" value="b">
+                Documentos y carpetas.
+            </label>
+
+            <label>
+                <input type="radio" name="q3" value="c">
+                Fotografías únicamente.
+            </label>
+        </div>
+
+        <button type="button" class="btn-interfaz"
+            onclick="evaluarInterfazTinker()">
+            🎯 Comprobar respuestas
+        </button>
+
+        <button type="reset" class="btn-interfaz">
+            🔄 Volver a intentar
+        </button>
+
+        <div class="resultado-interfaz" id="resultadoInterfaz">
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+function detalleTinker(numero) {
+
+    const detalle = document.getElementById(
+        "detalle-tinker-" + numero
+    );
+
+    detalle.classList.toggle("abierto");
+
+}
+
+function evaluarInterfazTinker() {
+
+    const formulario = document.getElementById(
+        "quizInterfazTinker"
+    );
+
+    const respuestas = {
+        q1: "a",
+        q2: "b",
+        q3: "a"
+    };
+
+    let puntos = 0;
+    let contestadas = 0;
+
+    for (let pregunta in respuestas) {
+
+        const seleccion = formulario.querySelector(
+            'input[name="' + pregunta + '"]:checked'
+        );
+
+        if (seleccion) {
+
+            contestadas++;
+
+            if (seleccion.value === respuestas[pregunta]) {
+                puntos++;
+            }
+
+        }
+
+    }
+
+    const resultado = document.getElementById(
+        "resultadoInterfaz"
+    );
+
+    resultado.style.display = "block";
+
+    if (contestadas < 3) {
+
+        resultado.innerHTML =
+            "⚠️ Responde las tres preguntas antes de comprobar.";
+
+        return;
+
+    }
+
+    resultado.innerHTML =
+        "💜 Obtuviste " + puntos +
+        " de 3 respuestas correctas." +
+        (puntos === 3
+        ? " ¡Excelente trabajo! 🎉"
+        : " ¡Sigue practicando y aprendiendo!");
+
+}
+</script>
+
+</section>
+
+</html>
+<br>
+<br>
+<br>
+<br>
+     <script>
+
+
+<!-- ==========================================
+     4. COMPONENTES ELECTRÓNICOS BÁSICOS
+     TINKERCAD
+========================================== -->
+<section class="panel" id="componentes">
+ <div class="section-componentes"><div class=componentes">▦ <span>Componentes<br>electrónicos básicos</span></a>
+
+
+<section class="componentes-tinker" id="componentes">
+
+<style>
+.componentes-tinker {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #40205f;
+    background: linear-gradient(145deg,#fffaff,#f5edff);
+    padding: 30px;
+    margin: 25px 0;
+    border-radius: 25px;
+    box-shadow: 0 8px 28px rgba(100,45,145,.10);
+    scroll-margin-top: 30px;
+}
+
+.componentes-tinker * {
+    box-sizing: border-box;
+}
+
+/* ENCABEZADO */
+
+.comp-header {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 22px;
+    margin-bottom: 23px;
+    border-radius: 20px;
+    background: linear-gradient(120deg,#63258f,#a65bd0,#c48ae9);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.comp-header::after {
+    content: "⚡";
+    position: absolute;
+    right: 20px;
+    font-size: 85px;
+    opacity: .13;
+}
+
+.comp-icon {
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,.2);
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 19px;
+    font-size: 34px;
+}
+
+.comp-subtitle {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #f0d9ff;
+    margin-bottom: 6px;
+}
+
+.comp-header h2 {
+    color: white;
+    font-size: clamp(19px,3vw,27px);
+    margin: 0;
+}
+
+.comp-header p {
+    margin: 7px 0 0;
+    font-size: 13px;
+    color: #f6eaff;
+}
+
+/* INTRODUCCIÓN */
+
+.comp-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 23px;
+    border-radius: 18px;
+    background: white;
+    border: 1px solid #ead7f7;
+    line-height: 1.8;
+}
+
+.comp-intro h3 {
+    color: #7135a1;
+    margin-top: 0;
+}
+
+.comp-intro p {
+    margin-bottom: 0;
+    font-size: 14px;
+    text-align: justify;
+}
+
+.comp-intro span {
+    font-size: 65px;
+}
+
+/* TÍTULOS */
+
+.comp-titulo {
+    color: #7135a1;
+    margin: 32px 0 17px;
+    font-size: 21px;
+}
+
+/* TARJETAS */
+
+.comp-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 17px;
+}
+
+.comp-card {
+    background: white;
+    border: 1px solid #ead8f7;
+    border-radius: 19px;
+    padding: 20px;
+    text-align: center;
+    transition: .3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.comp-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 22px #8749aa25;
+    border-color: #bd8add;
+}
+
+.comp-numero {
+    display: inline-block;
+    background: #f0e1ff;
+    color: #7837a7;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.comp-card .emoji {
+    width: 76px;
+    height: 76px;
+    display: grid;
+    place-items: center;
+    margin: 15px auto;
+    border-radius: 22px;
+    background: linear-gradient(145deg,#f2e3ff,#e5ccfa);
+    font-size: 43px;
+}
+
+.comp-card h3 {
+    color: #7135a1;
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.comp-card p {
+    color: #766485;
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 65px;
+}
+
+/* BOTONES */
+
+.comp-boton {
+    display: inline-block;
+    margin: 12px 4px 0;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(120deg,#a34fd1,#7135a5);
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.comp-boton:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 14px #9c57c755;
+}
+
+/* INFORMACIÓN DESPLEGABLE */
+
+.comp-detalle {
+    display: none;
+    background: #f5eaff;
+    padding: 14px;
+    margin-top: 14px;
+    border-radius: 13px;
+    color: #63358a;
+    font-size: 13px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.comp-detalle.mostrar {
+    display: block;
+    animation: aparecerComp .35s ease;
+}
+
+@keyframes aparecerComp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* INFORMACIÓN GENERAL */
+
+.comp-funcion,
+.comp-recomendaciones,
+.comp-evaluacion {
+    margin-top: 25px;
+    background: white;
+    border: 1px solid #ead8f7;
+    padding: 23px;
+    border-radius: 19px;
+    line-height: 1.8;
+}
+
+.comp-funcion h3,
+.comp-recomendaciones h3,
+.comp-evaluacion h3 {
+    color: #7135a1;
+    margin-top: 0;
+}
+
+.comp-funcion p {
+    text-align: justify;
+    font-size: 14px;
+}
+
+.comp-recomendaciones ul {
+    padding-left: 22px;
+}
+
+.comp-recomendaciones li {
+    padding: 6px 0;
+    font-size: 14px;
+}
+
+/* EVALUACIÓN */
+
+.comp-pregunta {
+    background: #f7efff;
+    padding: 17px;
+    margin: 15px 0;
+    border-radius: 14px;
+}
+
+.comp-pregunta b {
+    color: #64318b;
+}
+
+.comp-pregunta label {
+    display: block;
+    padding: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.comp-pregunta input {
+    accent-color: #873db4;
+    margin-right: 7px;
+}
+
+.comp-resultado {
+    display: none;
+    background: #f0e2fc;
+    padding: 17px;
+    border-radius: 13px;
+    margin-top: 16px;
+    font-weight: bold;
+    color: #65328e;
+    text-align: center;
+}
+
+/* CONCLUSIÓN */
+
+.comp-final {
+    background: linear-gradient(120deg,#63258f,#a65bd0);
+    color: white;
+    padding: 25px;
+    border-radius: 19px;
+    margin-top: 25px;
+    line-height: 1.8;
+}
+
+.comp-final h3 {
+    margin-top: 0;
+    font-size: 21px;
+}
+
+.comp-final p {
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+    .comp-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:550px) {
+    .componentes-tinker {
+        padding: 15px;
+    }
+
+    .comp-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .comp-header {
+        padding: 16px;
+    }
+
+    .comp-header h2 {
+        font-size: 18px;
+    }
+
+    .comp-intro span {
+        font-size: 40px;
+    }
+
+    .comp-intro {
+        align-items: flex-start;
+    }
+}
+</style>
+
+<!-- ENCABEZADO -->
+
+<div class="comp-header">
+    <div class="comp-icon">⚡</div>
+    <div>
+        <div class="comp-subtitle">TINKERLAB 3D · ELECTRÓNICA</div>
+        <h2>4. Componentes electrónicos básicos</h2>
+        <p>Conoce, identifica y aprende a utilizar cada componente.</p>
+    </div>
+</div>
+
+<!-- INTRODUCCIÓN -->
+
+<div class="comp-intro">
+    <div>
+        <h3>🔌 ¡Descubre el mundo de la electrónica!</h3>
+        <p>
+            Los componentes electrónicos son elementos que permiten
+            construir circuitos y realizar diferentes funciones.
+            En Tinkercad podemos utilizarlos para crear, conectar
+            y simular proyectos electrónicos de manera virtual,
+            desarrollando nuestros conocimientos tecnológicos.
+        </p>
+    </div>
+    <span>💡</span>
+</div>
+
+<!-- COMPONENTES -->
+
+<h3 class="comp-titulo">✨ Principales componentes electrónicos</h3>
+
+<div class="comp-grid">
+
+    <div class="comp-card">
+        <span class="comp-numero">COMPONENTE 01</span>
+        <div class="emoji">〰️</div>
+        <h3>Resistencia</h3>
+        <p>Limita el paso de la corriente eléctrica y protege otros componentes.</p>
+        <button class="comp-boton" onclick="mostrarCompTinker(1)">Ver información +</button>
+        <div class="comp-detalle" id="comp-detalle-1">
+            La resistencia reduce o limita la corriente eléctrica.
+            Se utiliza principalmente para proteger los LED y
+            otros elementos del circuito.
+        </div>
+    </div>
+
+    <div class="comp-card">
+        <span class="comp-numero">COMPONENTE 02</span>
+        <div class="emoji">🔴</div>
+        <h3>LED</h3>
+        <p>Produce luz cuando circula corriente eléctrica a través de él.</p>
+        <button class="comp-boton" onclick="mostrarCompTinker(2)">Ver información +</button>
+        <div class="comp-detalle" id="comp-detalle-2">
+            El LED es un diodo emisor de luz. Tiene dos terminales:
+            ánodo (positivo) y cátodo (negativo). Se utiliza para
+            indicar estados y mostrar señales luminosas.
+        </div>
+    </div>
+
+    <div class="comp-card">
+        <span class="comp-numero">COMPONENTE 03</span>
+        <div class="emoji">▤</div>
+        <h3>Protoboard</h3>
+        <p>Permite conectar componentes sin necesidad de soldarlos.</p>
+        <button class="comp-boton" onclick="mostrarCompTinker(3)">Ver información +</button>
+        <div class="comp-detalle" id="comp-detalle-3">
+            Es una placa de pruebas que facilita construir y
+            modificar circuitos electrónicos. Sus conexiones
+            internas permiten unir diferentes elementos.
+        </div>
+    </div>
+
+    <div class="comp-card">
+        <span class="comp-numero">COMPONENTE 04</span>
+        <div class="emoji">🔌</div>
+        <h3>Arduino</h3>
+        <p>Placa electrónica que permite controlar circuitos mediante programación.</p>
+        <button class="comp-boton" onclick="mostrarCompTinker(4)">Ver información +</button>
+        <div class="comp-detalle" id="comp-detalle-4">
+            Arduino es una plataforma electrónica programable.
+            Puede recibir información de sensores y controlar
+            luces, motores y zumbadores.
+        </div>
+    </div>
+
+    <div class="comp-card">
+        <span class="comp-numero">COMPONENTE 05</span>
+        <div class="emoji">〰️</div>
+        <h3>Cables de conexión</h3>
+        <p>Unen los componentes y transportan señales eléctricas.</p>
+        <button class="comp-boton" onclick="mostrarCompTinker(5)">Ver información +</button>
+        <div class="comp-detalle" id="comp-detalle-5">
+            Los cables conectan los diferentes elementos del circuito.
+            Permiten transmitir alimentación eléctrica y señales
+            entre los componentes.
+        </div>
+    </div>
+
+    <div class="comp-card">
+        <span class="comp-numero">COMPONENTE 06</span>
+        <div class="emoji">👀</div>
+        <h3>Sensor</h3>
+        <p>Detecta cambios del entorno, como luz, temperatura o distancia.</p>
+        <button class="comp-boton" onclick="mostrarCompTinker(6)">Ver información +</button>
+        <div class="comp-detalle" id="comp-detalle-6">
+            Los sensores recopilan información del entorno.
+            Arduino puede utilizar estos datos para ejecutar
+            diferentes acciones automáticamente.
+        </div>
+    </div>
+
+</div>
+
+<!-- FUNCIONAMIENTO -->
+
+<div class="comp-funcion">
+    <h3>💡 ¿Cómo funciona un circuito electrónico?</h3>
+    <p>
+        Un circuito electrónico es un conjunto de componentes
+        conectados entre sí para permitir el paso de corriente
+        eléctrica y realizar una función determinada.
+    </p>
+    <p>
+        En Tinkercad podemos construir circuitos, conectar
+        componentes, programar Arduino y comprobar su funcionamiento
+        mediante simulaciones virtuales.
+    </p>
+</div>
+
+<!-- RECOMENDACIONES -->
+
+<div class="comp-recomendaciones">
+    <h3>🌟 Recomendaciones para utilizar los componentes</h3>
+    <ul>
+        <li>Identificar correctamente cada componente electrónico.</li>
+        <li>Revisar la polaridad de los LED antes de conectarlos.</li>
+        <li>Utilizar resistencias para proteger los componentes.</li>
+        <li>Comprobar las conexiones antes de iniciar la simulación.</li>
+        <li>Guardar los avances de los proyectos realizados.</li>
+        <li>Practicar con diferentes circuitos en Tinkercad.</li>
+    </ul>
+</div>
+
+<!-- EVALUACIÓN -->
+
+<div class="comp-evaluacion">
+    <h3>📝 ¡Comprueba lo aprendido!</h3>
+    <p>Selecciona la respuesta correcta en cada pregunta.</p>
+
+    <form id="quizComponentes">
+
+        <div class="comp-pregunta">
+            <b>1. ¿Qué componente produce luz?</b>
+            <label><input type="radio" name="c1" value="a"> Resistencia</label>
+            <label><input type="radio" name="c1" value="b"> LED</label>
+            <label><input type="radio" name="c1" value="c"> Cable</label>
+        </div>
+
+        <div class="comp-pregunta">
+            <b>2. ¿Qué componente limita la corriente eléctrica?</b>
+            <label><input type="radio" name="c2" value="a"> Sensor</label>
+            <label><input type="radio" name="c2" value="b"> Arduino</label>
+            <label><input type="radio" name="c2" value="c"> Resistencia</label>
+        </div>
+
+        <div class="comp-pregunta">
+            <b>3. ¿Qué placa permite conectar componentes sin soldar?</b>
+            <label><input type="radio" name="c3" value="a"> Protoboard</label>
+            <label><input type="radio" name="c3" value="b"> LED</label>
+            <label><input type="radio" name="c3" value="c"> Sensor</label>
+        </div>
+
+        <button type="button" class="comp-boton" onclick="calificarCompTinker()">
+            🎯 Comprobar respuestas
+        </button>
+
+        <button type="reset" class="comp-boton">
+            ↻ Volver a intentar
+        </button>
+
+        <div class="comp-resultado" id="resultadoCompTinker"></div>
+
+    </form>
+</div>
+
+<!-- CONCLUSIÓN -->
+
+<div class="comp-final">
+    <h3>🎓 ¡Aprender electrónica es crear!</h3>
+    <p>
+        Conocer los componentes electrónicos nos permite comprender
+        cómo funcionan los circuitos y desarrollar proyectos
+        tecnológicos. Tinkercad facilita este aprendizaje mediante
+        herramientas de diseño y simulación.
+    </p>
+    <strong>🚀 ¡Explora, conecta y crea tus propios circuitos!</strong>
+</div>
+
+</section>
+
+<!-- JAVASCRIPT -->
+
+<script>
+function mostrarCompTinker(numero) {
+    const detalle = document.getElementById("comp-detalle-" + numero);
+    detalle.classList.toggle("mostrar");
+}
+
+function calificarCompTinker() {
+    const formulario = document.getElementById("quizComponentes");
+
+    const respuestas = {
+        c1: "b",
+        c2: "c",
+        c3: "a"
+    };
+
+    let puntos = 0;
+    let contestadas = 0;
+
+    for (let pregunta in respuestas) {
+        const seleccion = formulario.querySelector(
+            'input[name="' + pregunta + '"]:checked'
+        );
+
+        if (seleccion) {
+            contestadas++;
+
+            if (seleccion.value === respuestas[pregunta]) {
+                puntos++;
+            }
+        }
+    }
+
+    const resultado = document.getElementById("resultadoCompTinker");
+    resultado.style.display = "block";
+
+    if (contestadas < 3) {
+        resultado.textContent =
+            "⚠️ Responde todas las preguntas antes de comprobar.";
+        return;
+    }
+
+    resultado.textContent =
+        "💜 Obtuviste " + puntos + " de 3 respuestas correctas. " +
+        (puntos === 3
+            ? "🏆 ¡Excelente trabajo!"
+            : "👏 ¡Sigue practicando y aprendiendo!");
+    
+    formulario.addEventListener("reset", function() {
+        resultado.style.display = "none";
+    }, {once:true});
+}
+</script>
+
+
+</html>
+
+
+  <section class="conexion">
+<section id="conexion" class="conexion-tinker">
+<style>
+.conexion {
+    margin: 15px 0;
+    padding: 23px;
+    background: #faf5ff;
+    border: 2px solid #dbb5ff;
+    border-radius: 20px;
+    font-family: Arial, sans-serif;
+    color: #351078;
+    box-shadow: 0 4px 12px #e8d5f7;
+}
+
+.conexion h2 { color: #54128f; }
+
+.conexion p {
+    line-height: 1.6;
+}
+
+.pasos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.tarjeta {
+    background: #ecdafe;
+    padding: 17px;
+    text-align: center;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-6px);
+    background: #dfc3ff;
+    box-shadow: 0 5px 12px #d0b4eb;
+}
+
+.icono {
+    font-size: 35px;
+}
+
+.tarjeta h3 {
+    font-size: 16px;
+}
+
+.tarjeta p {
+    font-size: 13px;
+}
+
+.panel {
+    margin-top: 22px;
+    padding: 20px;
+    background: #eedfff;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.diagrama {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 22px 0;
+}
+
+.pieza {
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 27px;
+}
+
+.cable {
+    width: 35px;
+    height: 4px;
+    background: #8b42c7;
+}
+
+.boton {
+    background: #7926b8;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 17px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+.boton:hover {
+    background: #501080;
+}
+
+#mensaje {
+    background: white;
+    padding: 14px;
+    border-radius: 12px;
+    margin-top: 15px;
+    min-height: 25px;
+}
+
+.quiz {
+    background: #f0e3ff;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 22px;
+}
+
+.opcion {
+    display: block;
+    background: white;
+    padding: 12px;
+    margin: 9px 0;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.opcion:hover {
+    background: #e5d1ff;
+}
+
+#resultado {
+    font-weight: bold;
+    margin-top: 15px;
+}
+</style>
+
+<h2>⚡ 5. Conexión correcta de un circuito</h2>
+<section id="conexion" class="conexion-tinker">
+<p>
+Para conectar un circuito debemos identificar cada componente,
+reconocer sus terminales y seguir el esquema eléctrico.
+Antes de iniciar la simulación, revisa que las conexiones
+estén completas y sean correctas.
+</p>
+
+<div class="pasos">
+
+<div class="tarjeta">
+<div class="icono">🔋</div>
+<h3>Fuente de energía</h3>
+<p>Proporciona energía eléctrica al circuito.</p>
+</div>
+
+<div class="tarjeta">
+<div class="icono">〰️</div>
+<h3>Cables</h3>
+<p>Permiten conectar los componentes.</p>
+</div>
+
+<div class="tarjeta">
+<div class="icono">🛡️</div>
+<h3>Resistencia</h3>
+<p>Limita el paso de corriente eléctrica.</p>
+</div>
+
+<div class="tarjeta">
+<div class="icono">💡</div>
+<h3>LED</h3>
+<p>Produce luz cuando está polarizado correctamente.</p>
+</div>
+
+</div>
+
+<div class="panel">
+
+<h3>🔌 Circuito electrónico interactivo</h3>
+
+<p>Presiona los botones para conocer el funcionamiento.</p>
+
+<div class="diagrama">
+<div class="pieza">🔋</div>
+<div class="cable"></div>
+<div class="pieza">〰️</div>
+<div class="cable"></div>
+<div class="pieza" id="led">💡</div>
+<div class="cable"></div>
+<div class="pieza">🔌</div>
+</div>
+
+<button class="boton" onclick="encender()">
+⚡ Encender
+</button>
+
+<button class="boton" onclick="apagar()">
+🔴 Apagar
+</button>
+
+<button class="boton" onclick="explicar()">
+ℹ️ Explicación
+</button>
+
+<div id="mensaje">
+🔌 Circuito preparado para iniciar.
+</div>
+
+</div>
+
+<div class="panel">
+
+<h3>🔴 Identificación de los polos</h3>
+
+<div class="pasos">
+
+<div class="tarjeta">
+<div class="icono">➕</div>
+<h3>Polo positivo</h3>
+<p>Terminal positivo de la fuente de alimentación.</p>
+</div>
+
+<div class="tarjeta">
+<div class="icono">➖</div>
+<h3>Polo negativo</h3>
+<p>Terminal negativo de la fuente de alimentación.</p>
+</div>
+
+<div class="tarjeta">
+<div class="icono">💡</div>
+<h3>Polaridad del LED</h3>
+<p>El ánodo es positivo y el cátodo es negativo.</p>
+</div>
+
+</div>
+</div>
+
+<div class="quiz">
+
+<h3>🎯 Comprueba tus conocimientos</h3>
+
+<p><b>1. ¿Qué componente proporciona energía?</b></p>
+
+<label class="opcion">
+<input type="radio" name="p1" value="a"> LED
+</label>
+
+<label class="opcion">
+<input type="radio" name="p1" value="b"> Batería
+</label>
+
+<label class="opcion">
+<input type="radio" name="p1" value="c"> Resistencia
+</label>
+
+<p><b>2. ¿Cuál es la función de la resistencia?</b></p>
+
+<label class="opcion">
+<input type="radio" name="p2" value="a"> Producir luz
+</label>
+
+<label class="opcion">
+<input type="radio" name="p2" value="b"> Almacenar energía
+</label>
+
+<label class="opcion">
+<input type="radio" name="p2" value="c"> Limitar la corriente
+</label>
+
+<p><b>3. ¿Cómo se llama el terminal positivo del LED?</b></p>
+
+<label class="opcion">
+<input type="radio" name="p3" value="a"> Ánodo
+</label>
+
+<label class="opcion">
+<input type="radio" name="p3" value="b"> Cátodo
+</label>
+
+<label class="opcion">
+<input type="radio" name="p3" value="c"> Tierra
+</label>
+
+<button class="boton" onclick="calificar()">
+Comprobar respuestas
+</button>
+
+<div id="resultado">
+💜 ¡Responde las preguntas!
+</div>
+
+</div>
+
+<script>
+function encender() {
+    document.getElementById("led").innerHTML = "✨💡";
+    document.getElementById("mensaje").innerHTML =
+    "🟢 ¡Circuito representado como encendido!";
+}
+
+function apagar() {
+    document.getElementById("led").innerHTML = "💡";
+    document.getElementById("mensaje").innerHTML =
+    "🔴 Circuito apagado.";
+}
+
+function explicar() {
+    document.getElementById("mensaje").innerHTML =
+    "La batería proporciona energía, la resistencia limita la corriente y el LED produce luz.";
+}
+
+function calificar() {
+    let respuestas = {
+        p1: "b",
+        p2: "c",
+        p3: "a"
+    };
+
+    let puntos = 0;
+
+    for (let pregunta in respuestas) {
+        let seleccion = document.querySelector(
+            'input[name="' + pregunta + '"]:checked'
+        );
+
+        if (seleccion && seleccion.value === respuestas[pregunta]) {
+            puntos++;
+        }
+    }
+
+    let mensaje = puntos === 3
+        ? "🏆 ¡Excelente! Todas las respuestas son correctas."
+        : "💜 ¡Sigue practicando!";
+
+    document.getElementById("resultado").innerHTML =
+        mensaje + "<br>Tu puntuación: " + puntos + "/3";
+}
+</script>
+</section>
+
+<!-- ==========================================
+     6. SIMULACIÓN DE CIRCUITOS
+     TINKERCAD
+========================================== -->
+
+<section id="simulacion" class="simulacion-tinker">
+
+<style>
+.simulacion-tinker {
+    --morado: #7135a1;
+    --lila: #b77cdb;
+    --texto: #40215f;
+
+    margin: 25px 0;
+    padding: 27px;
+    background: linear-gradient(145deg,#ffffff,#f7efff);
+    border: none;
+    border-radius: 25px;
+    font-family: 'Segoe UI',Arial,sans-serif;
+    color: var(--texto);
+    box-shadow: 0 7px 22px #7c42a51a;
+    scroll-margin-top: 100px;
+}
+
+.simulacion-tinker * {
+    box-sizing: border-box;
+}
+
+/* ENCABEZADO */
+.sim-titulo {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 23px;
+    margin-bottom: 23px;
+    border-radius: 20px;
+    background: linear-gradient(120deg,#ead5ff,#f8efff,#dfc2fa);
+}
+
+.sim-numero {
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 24px;
+    font-weight: 900;
+    border-radius: 19px;
+    background: linear-gradient(145deg,#a65bd1,#682b99);
+    box-shadow: 0 5px 12px #8041a644;
+}
+
+.sim-titulo-texto {
+    flex: 1;
+}
+
+.sim-subtitulo {
+    color: #9252b7;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 7px;
+}
+
+.sim-titulo h2 {
+    color: #56217f;
+    font-size: 25px;
+    margin: 0 0 7px;
+}
+
+.sim-titulo p {
+    color: #76558d;
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.sim-titulo-icono {
+    font-size: 53px;
+}
+
+/* INTRODUCCIÓN */
+.sim-intro {
+    background: linear-gradient(120deg,#7134a5,#a65bce);
+    color: white;
+    padding: 25px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    line-height: 1.7;
+}
+
+.sim-intro h3 {
+    margin-top: 0;
+    color: white;
+    font-size: 21px;
+}
+
+.sim-intro p {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.sim-intro-icono {
+    font-size: 65px;
+    animation: flotarSim 3s infinite ease-in-out;
+}
+
+@keyframes flotarSim {
+    50% { transform: translateY(-9px); }
+}
+
+/* TÍTULOS */
+.sim-titulo-seccion {
+    color: #7435a5;
+    margin: 30px 0 16px;
+    font-size: 21px;
+}
+
+/* TARJETAS */
+.sim-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 15px;
+}
+
+.sim-tarjeta {
+    background: linear-gradient(145deg,#ffffff,#f8efff);
+    padding: 21px 13px;
+    border: none;
+    border-radius: 18px;
+    text-align: center;
+    transition: .3s;
+}
+
+.sim-tarjeta:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px #8545a52c;
+}
+
+.sim-tarjeta span {
+    font-size: 37px;
+}
+
+.sim-tarjeta h4 {
+    color: #7135a1;
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+.sim-tarjeta p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #806d90;
+}
+
+/* LABORATORIO */
+.sim-laboratorio {
+    background: white;
+    margin-top: 30px;
+    border: none;
+    border-radius: 21px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px #8545a51a;
+}
+
+.sim-lab-header {
+    background: linear-gradient(120deg,#ead8fa,#f4eaff);
+    padding: 20px;
+}
+
+.sim-lab-header h3 {
+    margin: 0;
+    color: #642b91;
+}
+
+.sim-lab-header p {
+    color: #826b98;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.sim-escenario {
+    margin: 20px;
+    background: linear-gradient(145deg,#faf5ff,#f0e5fb);
+    border: 2px dashed #c39bdf;
+    border-radius: 19px;
+    min-height: 190px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.sim-componentes {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.sim-componente {
+    background: white;
+    border: 1px solid #ddc5ef;
+    border-radius: 13px;
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+}
+
+.sim-conexion {
+    width: 30px;
+    height: 5px;
+    background: #a78abb;
+    border-radius: 10px;
+    transition: .4s;
+}
+
+.sim-escenario.activo .sim-conexion {
+    background: #25ad6a;
+    box-shadow: 0 0 9px #32ce82;
+}
+
+#simLedTinker {
+    transition: .4s;
+}
+
+#simLedTinker.encendido {
+    filter: drop-shadow(0 0 10px #ffd43b)
+            drop-shadow(0 0 20px #ffdc56);
+    transform: scale(1.25);
+}
+
+.sim-mensaje {
+    color: #775b8e;
+    font-weight: bold;
+    margin: 18px 0 0;
+    text-align: center;
+}
+
+/* BOTONES */
+.sim-controles {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 0 15px 20px;
+}
+
+.sim-boton {
+    border: none;
+    border-radius: 13px;
+    padding: 13px 21px;
+    color: white;
+    background: linear-gradient(120deg,#a24ed0,#7132a3);
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.sim-boton:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px #8644a855;
+}
+
+.sim-boton.detener {
+    background: #79538d;
+}
+
+.sim-boton.reiniciar {
+    background: #4d3270;
+}
+
+.sim-estado {
+    margin: 0 20px 20px;
+    padding: 14px;
+    background: #f3e9fc;
+    border-radius: 12px;
+    text-align: center;
+    color: #66348c;
+    font-weight: bold;
+}
+
+/* INFORMACIÓN */
+.sim-informacion {
+    margin-top: 25px;
+    padding: 23px;
+    background: linear-gradient(145deg,#fff,#faf5ff);
+    border-radius: 18px;
+}
+
+.sim-informacion h3 {
+    color: #7137a0;
+    margin-top: 0;
+}
+
+.sim-informacion li {
+    padding: 7px 0;
+    line-height: 1.6;
+}
+
+/* CONCLUSIÓN */
+.sim-conclusion {
+    margin-top: 22px;
+    padding: 23px;
+    background: linear-gradient(120deg,#ead5fa,#f8eaff);
+    border-radius: 17px;
+    line-height: 1.7;
+}
+
+.sim-conclusion h3 {
+    margin-top: 0;
+    color: #682d96;
+}
+
+/* RESPONSIVE */
+@media(max-width:700px) {
+    .sim-tarjetas {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .sim-titulo h2 {
+        font-size: 19px;
+    }
+
+    .sim-intro-icono {
+        font-size: 42px;
+    }
+}
+
+@media(max-width:450px) {
+    .simulacion-tinker {
+        padding: 15px;
+    }
+
+    .sim-titulo {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .sim-numero {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        font-size: 19px;
+    }
+
+    .sim-titulo-icono {
+        font-size: 33px;
+    }
+
+    .sim-controles {
+        flex-direction: column;
+    }
+
+    .sim-boton {
+        width: 100%;
+    }
+
+    .sim-conexion {
+        width: 15px;
+    }
+}
+</style>
+
+<!-- ENCABEZADO -->
+<div class="sim-titulo">
+
+    <div class="sim-numero">06</div>
+
+    <div class="sim-titulo-texto">
+        <div class="sim-subtitulo">
+                    </div>
+
+        <h2>Simulación de circuitos</h2>
+
+        <p>
+            Experimenta, conecta y descubre cómo funcionan
+            los circuitos electrónicos.
+        </p>
+    </div>
+
+    <div class="sim-titulo-icono">🔌</div>
+
+</div>
+
+<!-- INTRODUCCIÓN -->
+<div class="sim-intro">
+
+    <div>
+        <h3>🚀 ¡Experimenta con la electrónica!</h3>
+
+        <p>
+            La simulación permite comprobar virtualmente el
+            funcionamiento de circuitos electrónicos antes de
+            construirlos físicamente. En Tinkercad podemos
+            conectar componentes, programar Arduino y observar
+            los resultados de nuestros proyectos.
+        </p>
+    </div>
+
+    <div class="sim-intro-icono">🤖</div>
+
+</div>
+
+<!-- CARACTERÍSTICAS -->
+<h3 class="sim-titulo-seccion">
+    ✨ Características principales
+</h3>
+
+<div class="sim-tarjetas">
+
+    <div class="sim-tarjeta">
+        <span>💻</span>
+        <h4>Virtual</h4>
+        <p>Permite representar circuitos en la computadora.</p>
+    </div>
+
+    <div class="sim-tarjeta">
+        <span>▶️</span>
+        <h4>Iniciar</h4>
+        <p>Comprueba el funcionamiento de los componentes.</p>
+    </div>
+
+    <div class="sim-tarjeta">
+        <span>⏸️</span>
+        <h4>Detener</h4>
+        <p>Permite detener la simulación para revisar.</p>
+    </div>
+
+    <div class="sim-tarjeta">
+        <span>🔍</span>
+        <h4>Comprobar</h4>
+        <p>Ayuda a detectar errores en las conexiones.</p>
+    </div>
+
+</div>
+
+<!-- LABORATORIO -->
+<div class="sim-laboratorio">
+
+    <div class="sim-lab-header">
+        <h3>⚡ Laboratorio interactivo</h3>
+        <p>Simulación visual de un circuito con LED.</p>
+    </div>
+
+    <div class="sim-escenario" id="simEscenarioTinker">
+
+        <div class="sim-componentes">
+
+            <div class="sim-componente">🔋</div>
+
+            <div class="sim-conexion"></div>
+
+            <div class="sim-componente">〰️</div>
+
+            <div class="sim-conexion"></div>
+
+            <div class="sim-componente" id="simLedTinker">
+                💡
+            </div>
+
+            <div class="sim-conexion"></div>
+
+            <div class="sim-componente">🔌</div>
+
+        </div>
+
+        <p class="sim-mensaje" id="simMensajeTinker">
+            Circuito preparado para iniciar.
+        </p>
+
+    </div>
+
+    <div class="sim-controles">
+
+        <button class="sim-boton" onclick="iniciarTinker()">
+            ▶ Iniciar
+        </button>
+
+        <button class="sim-boton detener" onclick="detenerTinker()">
+            ⏸ Detener
+        </button>
+
+        <button class="sim-boton reiniciar" onclick="reiniciarTinker()">
+            ↻ Reiniciar
+        </button>
+
+    </div>
+
+    <div class="sim-estado" id="simEstadoTinker">
+        🔵 Estado: En espera
+    </div>
+
+</div>
+
+<!-- PASOS -->
+<div class="sim-informacion">
+
+    <h3>🔧 ¿Cómo realizar una simulación?</h3>
+
+    <ol>
+        <li>Ingresar a Tinkercad y seleccionar Circuitos.</li>
+        <li>Crear un nuevo circuito electrónico.</li>
+        <li>Agregar una placa Arduino y los componentes.</li>
+        <li>Realizar las conexiones correctamente.</li>
+        <li>Escribir el código de programación.</li>
+        <li>Iniciar la simulación y comprobar su funcionamiento.</li>
+    </ol>
+
+</div>
+
+<!-- CONCLUSIÓN -->
+<div class="sim-conclusion">
+
+    <h3>💜 Importancia de la simulación</h3>
+
+    <p>
+        La simulación de circuitos en Tinkercad facilita el
+        aprendizaje de la electrónica y la programación.
+        Permite experimentar, desarrollar la creatividad,
+        comprender las conexiones y detectar posibles errores
+        antes de construir un proyecto físico.
+    </p>
+
+    <strong>
+        ¡Aprende, experimenta y crea con TINKERLAB 3D! 🚀
+    </strong>
+
+</div>
+
+</section>
+
+<!-- FUNCIONES DEL SIMULADOR -->
+<script>
+(function() {
+
+    const led = document.getElementById("simLedTinker");
+    const escenario = document.getElementById("simEscenarioTinker");
+    const mensaje = document.getElementById("simMensajeTinker");
+    const estado = document.getElementById("simEstadoTinker");
+
+    if (!led || !escenario || !mensaje || !estado) return;
+
+    function cambiarEstado(encendido, texto, estadoTexto) {
+
+        led.classList.toggle("encendido", encendido);
+        escenario.classList.toggle("activo", encendido);
+
+        led.textContent = encendido ? "✨💡" : "💡";
+
+        mensaje.textContent = texto;
+        estado.textContent = estadoTexto;
+    }
+
+    window.iniciarTinker = function() {
+        cambiarEstado(
+            true,
+            "¡El LED está encendido correctamente!",
+            "🟢 Estado: Simulación iniciada"
+        );
+    };
+
+    window.detenerTinker = function() {
+        cambiarEstado(
+            false,
+            "La simulación se encuentra detenida.",
+            "🟠 Estado: Simulación detenida"
+        );
+    };
+
+    window.reiniciarTinker = function() {
+        cambiarEstado(
+            false,
+            "Circuito preparado para iniciar nuevamente.",
+            "🔵 Estado: En espera"
+        );
+    };
+
+})();
+</script>
+</section>
+      
+<section class="seccion-arduino">
+    <div class="titulo-arduino">
+
+        <span class="icono-arduino"></span>
+        <!-- SECCIÓN 7.PROGRAMACION DE ARDUINO -->
+<!-- SECCIÓN 7.PROGRAMACION DE ARDUINO -->
+
+<section class="arduino-section" id="arduino">
+
+    <div class="arduino-header">
+        <div class="arduino-icon">⚡</div>
+        <div>
+            <span class="arduino-label">APRENDE Y EXPERIMENTA</span>
+            <h2>7. Programacion de Arduino en Tinkercad</h2>
+            <p>¡Convierte tus ideas en proyectos electrónicos!</p>
+        </div>
+    </div>
+
+    <div class="arduino-intro">
+        <div class="intro-text">
+            <h3>🚀 ¿Cómo funciona?</h3>
+            <p>
+                Tinkercad permite crear y simular circuitos electrónicos
+                utilizando Arduino y diferentes componentes. Podemos
+                realizar conexiones, programar instrucciones y observar
+                cómo funciona nuestro proyecto sin necesidad de tener
+                los materiales físicos.
+            </p>
+        </div>
+        <div class="intro-emoji">🤖</div>
+    </div>
+
+    <!-- PASOS INTERACTIVOS -->
+    <h3 class="section-title">🛠️ Pasos para crear tu circuito</h3>
+    <p class="section-description">
+        Selecciona cada paso para descubrir cómo realizarlo.
+    </p>
+
+    <div class="steps-grid">
+
+        <details class="step-card">
+            <summary>
+                <span class="step-number">01</span>
+                <span class="step-emoji">🌐</span>
+                <span class="step-name">Ingresar a Tinkercad</span>
+                <span class="step-arrow">⌄</span>
+            </summary>
+            <p>Abre Tinkercad, inicia sesión y selecciona la sección Circuitos.</p>
+        </details>
+
+        <details class="step-card">
+            <summary>
+                <span class="step-number">02</span>
+                <span class="step-emoji">🔌</span>
+                <span class="step-name">Crear un circuito</span>
+                <span class="step-arrow">⌄</span>
+            </summary>
+            <p>Presiona crear nuevo circuito para comenzar tu proyecto electrónico.</p>
+        </details>
+
+        <details class="step-card">
+            <summary>
+                <span class="step-number">03</span>
+                <span class="step-emoji">💡</span>
+                <span class="step-name">Agregar componentes</span>
+                <span class="step-arrow">⌄</span>
+            </summary>
+            <p>Incorpora Arduino UNO, LED, resistencias, sensores y otros elementos.</p>
+        </details>
+
+        <details class="step-card">
+            <summary>
+                <span class="step-number">04</span>
+                <span class="step-emoji">🔗</span>
+                <span class="step-name">Realizar conexiones</span>
+                <span class="step-arrow">⌄</span>
+            </summary>
+            <p>Une los componentes utilizando cables y respetando sus conexiones.</p>
+        </details>
+
+        <details class="step-card">
+            <summary>
+                <span class="step-number">05</span>
+                <span class="step-emoji">💻</span>
+                <span class="step-name">Programar Arduino</span>
+                <span class="step-arrow">⌄</span>
+            </summary>
+            <p>Escribe el código que permitirá controlar el funcionamiento del circuito.</p>
+        </details>
+
+        <details class="step-card">
+            <summary>
+                <span class="step-number">06</span>
+                <span class="step-emoji">▶️</span>
+                <span class="step-name">Iniciar simulación</span>
+                <span class="step-arrow">⌄</span>
+            </summary>
+            <p>Presiona iniciar simulación y observa los resultados de tu proyecto.</p>
+        </details>
+
+    </div>
+
+    <!-- SIMULADOR INTERACTIVO -->
+    <div class="led-container">
+
+        <div class="led-heading">
+            <span>✨</span>
+            <div>
+                <h3>Laboratorio interactivo</h3>
+                <p>Prueba cómo funciona un LED con Arduino.</p>
+            </div>
+        </div>
+
+        <div class="led-lab">
+            <div class="led-visual" id="ledVisual">
+                <div class="led-bulb" id="ledBulb"></div>
+                <div class="led-base"></div>
+            </div>
+
+            <div class="led-status" id="ledStatus">
+                ⚫ LED APAGADO
+            </div>
+
+            <p class="led-description">
+                Presiona el botón para controlar la luz.
+            </p>
+
+            <button class="led-button" id="ledButton"
+                onclick="toggleLed()">
+                💡 ENCENDER LED
+            </button>
+        </div>
+    </div>
+
+    <!-- CÓDIGO -->
+    <div class="code-container">
+        <div class="code-header">
+            <div>
+                <span class="code-dot"></span>
+                <span class="code-dot"></span>
+                <span class="code-dot"></span>
+                <strong>Arduino IDE | Código de ejemplo</strong>
+            </div>
+            <button class="copy-code" onclick="copyArduinoCode()">
+                📋 Copiar código
+            </button>
+        </div>
+
+        <pre><code id="arduinoCode">void setup() {
+    pinMode(13, OUTPUT);
+}
+
+void loop() {
+    digitalWrite(13, HIGH);
+    delay(1000);
+
+    digitalWrite(13, LOW);
+    delay(1000);
+}</code></pre>
+
+        <p class="code-note">
+            💜 Este código enciende y apaga un LED cada segundo.
+        </p>
+    </div>
+
+    <!-- BENEFICIOS -->
+    <h3 class="section-title">🌟 ¿Qué aprendemos?</h3>
+
+    <div class="benefits-grid">
+        <div class="benefit-card">
+            <span>🧠</span>
+            <h4>Pensamiento lógico</h4>
+            <p>Desarrolla habilidades para resolver problemas.</p>
+        </div>
+
+        <div class="benefit-card">
+            <span>⚙️</span>
+            <h4>Electrónica</h4>
+            <p>Aprende a conectar componentes electrónicos.</p>
+        </div>
+
+        <div class="benefit-card">
+            <span>💻</span>
+            <h4>Programación</h4>
+            <p>Comprende cómo funcionan las instrucciones.</p>
+        </div>
+
+        <div class="benefit-card">
+            <span>🚀</span>
+            <h4>Creatividad</h4>
+            <p>Diseña proyectos tecnológicos innovadores.</p>
+        </div>
+    </div>
+
+    <div class="arduino-conclusion">
+        <span>🎓</span>
+        <div>
+            <h3>¡El conocimiento se construye experimentando!</h3>
+            <p>
+                La simulación de Arduino en Tinkercad facilita el
+                aprendizaje práctico de la electrónica y la programación,
+                permitiendo desarrollar habilidades tecnológicas.
+            </p>
+        </div>
+    </div>
+
+</section>
+
+<style>
+.arduino-section {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #38204f;
+    background: linear-gradient(145deg,#fffaff,#f5edff);
+    padding: 30px;
+    border: 2px solid #d9b7f5;
+    border-radius: 25px;
+    margin: 30px 0;
+    box-shadow: 0 10px 30px #75439c18;
+}
+
+/* ENCABEZADO */
+.arduino-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.arduino-icon {
+    background: linear-gradient(135deg,#b65be1,#7135a5);
+    color: white;
+    padding: 18px;
+    border-radius: 18px;
+    font-size: 30px;
+    box-shadow: 0 5px 15px #a45acb55;
+}
+
+.arduino-label {
+    color: #a15ac8;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.arduino-header h2 {
+    color: #542477;
+    margin: 5px 0;
+    font-size: 25px;
+}
+
+.arduino-header p {
+    margin: 0;
+    color: #806b92;
+}
+
+/* INTRODUCCIÓN */
+.arduino-intro {
+    background: linear-gradient(120deg,#7139a5,#ad65d4);
+    color: white;
+    padding: 25px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.arduino-intro h3 {
+    margin-top: 0;
+}
+
+.arduino-intro p {
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+.intro-emoji {
+    font-size: 65px;
+    animation: floatArduino 3s infinite ease-in-out;
+}
+
+@keyframes floatArduino {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(-10px);}
+}
+
+/* TÍTULOS */
+.section-title {
+    color: #7139a5;
+    margin-top: 30px;
+    font-size: 21px;
+}
+
+.section-description {
+    color: #806b92;
+    margin-bottom: 18px;
+}
+
+/* TARJETAS */
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 13px;
+}
+
+.step-card {
+    background: white;
+    border: 1px solid #e7d4f6;
+    border-radius: 15px;
+    padding: 16px;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.step-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 20px #9e63c42b;
+    border-color: #ad69d4;
+}
+
+.step-card summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+}
+
+.step-card summary::-webkit-details-marker {
+    display: none;
+}
+
+.step-number {
+    background: #f0e0fc;
+    color: #773da5;
+    padding: 9px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.step-emoji {
+    font-size: 22px;
+}
+
+.step-name {
+    flex: 1;
+    font-size: 14px;
+}
+
+.step-arrow {
+    color: #9b59c5;
+    transition: .3s;
+}
+
+.step-card[open] .step-arrow {
+    transform: rotate(180deg);
+}
+
+.step-card p {
+    color: #796589;
+    line-height: 1.6;
+    font-size: 14px;
+    margin-bottom: 0;
+    padding: 12px 5px 2px;
+}
+
+/* LABORATORIO */
+.led-container {
+    background: white;
+    border: 2px solid #e4cef5;
+    border-radius: 22px;
+    margin-top: 30px;
+    overflow: hidden;
+}
+
+.led-heading {
+    background: #f0e3fb;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.led-heading > span {
+    font-size: 30px;
+}
+
+.led-heading h3 {
+    color: #69338f;
+    margin: 0;
+}
+
+.led-heading p {
+    margin: 5px 0 0;
+    color: #806b92;
+    font-size: 13px;
+}
+
+.led-lab {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.led-visual {
+    height: 125px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.led-bulb {
+    height: 65px;
+    width: 65px;
+    background: #bdb5c4;
+    border-radius: 50% 50% 45% 45%;
+    border: 4px solid #998da5;
+    transition: .4s;
+}
+
+.led-bulb.on {
+    background: #fff27a;
+    border-color: #edc744;
+    box-shadow: 0 0 20px #ffdf45,
+                0 0 45px #ffdf45,
+                0 0 75px #ffe985;
+}
+
+.led-base {
+    width: 32px;
+    height: 17px;
+    background: #9b8ba9;
+    border-radius: 0 0 7px 7px;
+}
+
+.led-status {
+    font-weight: bold;
+    color: #897990;
+    margin-top: 10px;
+}
+
+.led-description {
+    color: #897990;
+    font-size: 13px;
+}
+
+.led-button {
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(120deg,#a34fd1,#7136a4);
+    color: white;
+    padding: 14px 27px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+    margin-top: 10px;
+}
+
+.led-button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 5px 18px #974cc655;
+}
+
+/* CÓDIGO */
+.code-container {
+    background: #29163d;
+    border-radius: 18px;
+    margin-top: 30px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px #29163d30;
+}
+
+.code-header {
+    background: #3b2453;
+    padding: 16px;
+    color: #f5eaff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.code-dot {
+    display: inline-block;
+    height: 10px;
+    width: 10px;
+    border-radius: 50%;
+    background: #cf91ed;
+    margin-right: 5px;
+}
+
+.copy-code {
+    background: #a75bd1;
+    color: white;
+    border: none;
+    padding: 9px 13px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.copy-code:hover {
+    background: #c07be5;
+}
+
+.code-container pre {
+    color: #f0dafa;
+    padding: 20px;
+    line-height: 1.8;
+    overflow-x: auto;
+    font-size: 14px;
+    margin: 0;
+}
+
+.code-note {
+    color: #d6b9ed;
+    padding: 0 20px 15px;
+    font-size: 13px;
+}
+
+/* BENEFICIOS */
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 13px;
+}
+
+.benefit-card {
+    background: white;
+    padding: 18px 12px;
+    text-align: center;
+    border: 1px solid #e6d3f5;
+    border-radius: 16px;
+    transition: .3s;
+}
+
+.benefit-card:hover {
+    transform: translateY(-6px);
+    background: #f4eaff;
+}
+
+.benefit-card span {
+    font-size: 30px;
+}
+
+.benefit-card h4 {
+    color: #773ba5;
+    font-size: 14px;
+}
+
+.benefit-card p {
+    color: #806b92;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* CONCLUSIÓN */
+.arduino-conclusion {
+    background: linear-gradient(120deg,#ead7fb,#f8eaff);
+    padding: 20px;
+    border-left: 5px solid #a44bce;
+    border-radius: 15px;
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.arduino-conclusion > span {
+    font-size: 35px;
+}
+
+.arduino-conclusion h3 {
+    color: #65328c;
+    margin-top: 0;
+}
+
+.arduino-conclusion p {
+    color: #725c85;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* RESPONSIVE */
+@media(max-width:650px) {
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .benefits-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .arduino-header h2 {
+        font-size: 19px;
+    }
+
+    .arduino-section {
+        padding: 16px;
+    }
+
+    .intro-emoji {
+        font-size: 40px;
+    }
+}
+</style>
+
+<script>
+/* SIMULADOR DEL LED */
+let ledEncendido = false;
+
+function toggleLed() {
+    ledEncendido = !ledEncendido;
+
+    const bulb = document.getElementById("ledBulb");
+    const status = document.getElementById("ledStatus");
+    const button = document.getElementById("ledButton");
+
+    bulb.classList.toggle("on", ledEncendido);
+
+    if (ledEncendido) {
+        status.textContent = "🟢 LED ENCENDIDO";
+        button.textContent = "🔴 APAGAR LED";
+    } else {
+        status.textContent = "⚫ LED APAGADO";
+        button.textContent = "💡 ENCENDER LED";
+    }
+}
+
+/* COPIAR CÓDIGO */
+function copyArduinoCode() {
+    const code = document.getElementById("arduinoCode").innerText;
+
+    navigator.clipboard.writeText(code).then(() => {
+        const button = document.querySelector(".copy-code");
+        button.textContent = "✅ ¡Código copiado!";
+
+        setTimeout(() => {
+            button.textContent = "📋 Copiar código";
+        }, 2000);
+    }).catch(() => {
+        alert("No se pudo copiar. Selecciona el código manualmente.");
+    });
+}
+</script>
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+     
+<!-- ===================================
+     8. ERRORES FRECUENTES EN TINKERCAD
+==================================== -->
+
+<section class="errores-tinker" id="errores">
+
+<style>
+.errores-tinker {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(145deg,#fffaff,#f5edff);
+    border: 2px solid #d9b8f0;
+    border-radius: 23px;
+    padding: 27px;
+    margin: 25px 0;
+    color: #42205f;
+    box-shadow: 0 8px 25px #7c42a51a;
+    scroll-margin-top: 100px;
+}
+
+.errores-tinker * {
+    box-sizing: border-box;
+}
+
+/* ENCABEZADO */
+
+.error-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.error-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg,#b45bdd,#7135a5);
+    color: white;
+    font-size: 29px;
+    border-radius: 16px;
+    box-shadow: 0 5px 15px #a65acb55;
+}
+
+.error-header h2 {
+    color: #58247f;
+    margin: 0;
+    font-size: 23px;
+}
+
+.error-subtitle {
+    color: #a06bbd;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+/* INTRODUCCIÓN */
+
+.error-intro {
+    background: linear-gradient(120deg,#7137a2,#a55bd0);
+    color: white;
+    padding: 21px;
+    border-radius: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    line-height: 1.7;
+}
+
+.error-intro h3 {
+    margin-top: 0;
+}
+
+.error-intro p {
+    margin-bottom: 0;
+}
+
+.error-intro span {
+    font-size: 58px;
+}
+
+/* TARJETAS */
+
+.error-titulo {
+    color: #7437a1;
+    margin: 28px 0 15px;
+    font-size: 20px;
+}
+
+.error-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+}
+
+.error-card {
+    background: white;
+    border: 1px solid #e7d3f5;
+    border-radius: 17px;
+    padding: 18px;
+    transition: .3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.error-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #9a59c52b;
+    border-color: #ba8cdd;
+}
+
+.error-card .emoji {
+    font-size: 32px;
+}
+
+.error-card h3 {
+    color: #7135a1;
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+.error-card p {
+    color: #766485;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.error-card .solucion {
+    background: #f1e6fc;
+    padding: 11px;
+    border-radius: 11px;
+    color: #63358a;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.solucion strong {
+    color: #7638a5;
+}
+
+/* RECOMENDACIONES */
+
+.error-recomendaciones {
+    margin-top: 25px;
+    background: white;
+    border: 1px solid #e7d4f5;
+    padding: 20px;
+    border-radius: 17px;
+}
+
+.error-recomendaciones h3 {
+    color: #7135a1;
+    margin-top: 0;
+}
+
+.error-recomendaciones ul {
+    padding-left: 20px;
+}
+
+.error-recomendaciones li {
+    padding: 7px 0;
+    line-height: 1.6;
+}
+
+/* BOTÓN INTERACTIVO */
+
+.error-boton {
+    display: block;
+    margin: 22px auto;
+    padding: 13px 23px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(120deg,#a34fd1,#7135a5);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.error-boton:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 16px #9c57c755;
+}
+
+.error-extra {
+    display: none;
+    background: #f0e2fc;
+    border-radius: 15px;
+    padding: 18px;
+    margin-top: 15px;
+    line-height: 1.7;
+    color: #583478;
+}
+
+.error-extra.mostrar {
+    display: block;
+    animation: aparecerError .4s ease;
+}
+
+@keyframes aparecerError {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CONCLUSIÓN */
+
+.error-final {
+    background: linear-gradient(120deg,#ead7fa,#f8eaff);
+    border-left: 5px solid #984fc4;
+    padding: 20px;
+    border-radius: 14px;
+    margin-top: 25px;
+    line-height: 1.7;
+}
+
+.error-final h3 {
+    color: #682d96;
+    margin-top: 0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:600px) {
+    .error-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .errores-tinker {
+        padding: 16px;
+    }
+
+    .error-header h2 {
+        font-size: 18px;
+    }
+
+    .error-intro span {
+        font-size: 40px;
+    }
+}
+</style>
+
+<!-- ENCABEZADO -->
+
+<div class="error-header">
+    <div class="error-icon">⚠️</div>
+    <div>
+        <div class="error-subtitle"></div>
+        <h2>8. Errores frecuentes y cómo evitarlos</h2>
+    </div>
+</div>
+
+<!-- INTRODUCCIÓN -->
+
+<div class="error-intro">
+    <div>
+        <h3>🔍 ¡Aprende a identificar los errores!</h3>
+        <p>
+            Al trabajar con Tinkercad podemos encontrar diferentes
+            dificultades al diseñar modelos 3D, conectar circuitos
+            o programar Arduino. Reconocer estos errores y conocer
+            cómo solucionarlos permite mejorar nuestros proyectos
+            y obtener mejores resultados.
+        </p>
+    </div>
+    <span>🛠️</span>
+</div>
+
+<!-- ERRORES -->
+
+<h3 class="error-titulo">🚨 Principales errores y sus soluciones</h3>
+
+<div class="error-grid">
+
+    <div class="error-card">
+        <div class="emoji">🔌</div>
+        <h3>1. Cables mal conectados</h3>
+        <p>
+            Los cables pueden estar conectados en pines incorrectos
+            o no tener una conexión adecuada.
+        </p>
+        <div class="solucion">
+            <strong>✅ Solución:</strong>
+            Revisar cada conexión y comprobar que los cables
+            estén colocados en los pines correspondientes.
+        </div>
+    </div>
+
+    <div class="error-card">
+        <div class="emoji">💡</div>
+        <h3>2. Componentes mal orientados</h3>
+        <p>
+            Algunos componentes electrónicos tienen polaridad
+            y necesitan conectarse respetando sus terminales.
+        </p>
+        <div class="solucion">
+            <strong>✅ Solución:</strong>
+            Comprobar la orientación de los LED, diodos y otros
+            componentes antes de iniciar la simulación.
+        </div>
+    </div>
+
+    <div class="error-card">
+        <div class="emoji">💻</div>
+        <h3>3. Errores en el código</h3>
+        <p>
+            La programación puede contener instrucciones
+            incorrectas, símbolos faltantes o nombres equivocados.
+        </p>
+        <div class="solucion">
+            <strong>✅ Solución:</strong>
+            Revisar el código, corregir los errores indicados
+            y verificar que las instrucciones estén escritas correctamente.
+        </div>
+    </div>
+
+    <div class="error-card">
+        <div class="emoji">⚡</div>
+        <h3>4. Fuente de energía incorrecta</h3>
+        <p>
+            Una alimentación o conexión inadecuada puede impedir
+            que el circuito funcione como se espera.
+        </p>
+        <div class="solucion">
+            <strong>✅ Solución:</strong>
+            Verificar las conexiones de alimentación y las
+            especificaciones de los componentes.
+        </div>
+    </div>
+
+    <div class="error-card">
+        <div class="emoji">📐</div>
+        <h3>5. Problemas en modelos 3D</h3>
+        <p>
+            Las figuras pueden quedar desalineadas, superpuestas
+            o con dimensiones diferentes a las deseadas.
+        </p>
+        <div class="solucion">
+            <strong>✅ Solución:</strong>
+            Utilizar las herramientas de alineación, agrupación
+            y medición para organizar correctamente el diseño.
+        </div>
+    </div>
+
+    <div class="error-card">
+        <div class="emoji">▶️</div>
+        <h3>6. Simulación incorrecta</h3>
+        <p>
+            El circuito puede no responder como se espera debido
+            a conexiones o instrucciones incorrectas.
+        </p>
+        <div class="solucion">
+            <strong>✅ Solución:</strong>
+            Comprobar el circuito, revisar el programa y volver
+            a iniciar la simulación.
+        </div>
+    </div>
+
+</div>
+
+<!-- RECOMENDACIONES -->
+
+<div class="error-recomendaciones">
+
+    <h3>🌟 Recomendaciones para evitar errores</h3>
+
+    <ul>
+        <li>Revisar todas las conexiones antes de iniciar un circuito.</li>
+        <li>Comprobar la orientación y características de los componentes.</li>
+        <li>Escribir el código con atención y revisar posibles errores.</li>
+        <li>Guardar los avances del proyecto constantemente.</li>
+        <li>Organizar correctamente los objetos en los diseños 3D.</li>
+        <li>Realizar pruebas para comprobar que todo funcione correctamente.</li>
+    </ul>
+
+</div>
+
+<!-- CONSEJO INTERACTIVO -->
+
+<h3 class="error-titulo">💜 Consejo tecnológico</h3>
+
+<p>
+    ¡Presiona el siguiente botón para descubrir un consejo
+    que te ayudará a mejorar tus proyectos!
+</p>
+
+<button class="error-boton" onclick="mostrarConsejoTinker()">
+    ✨ DESCUBRIR CONSEJO
+</button>
+
+<div class="error-extra" id="consejoTinker">
+    <strong>💡 Consejo:</strong>
+    Antes de finalizar cualquier proyecto en Tinkercad,
+    realiza una revisión general. Comprueba las conexiones,
+    verifica la programación y observa cada detalle de tu diseño.
+    ¡La paciencia y la práctica son claves para lograr buenos resultados!
+</div>
+
+<!-- CONCLUSIÓN -->
+
+<div class="error-final">
+    <h3>🎓 ¡Los errores también nos enseñan!</h3>
+    <p>
+        Identificar y corregir errores es una parte importante
+        del aprendizaje en Tinkercad. Cada dificultad permite
+        adquirir nuevos conocimientos, desarrollar habilidades
+        tecnológicas y mejorar nuestros proyectos de electrónica,
+        programación y diseño 3D.
+    </p>
+    <strong>🚀 ¡Equivocarse, aprender y volver a intentarlo es parte de crear!</strong>
+</div>
+
+</section>
+
+<!-- FUNCIÓN DEL BOTÓN -->
+
+<script>
+function mostrarConsejoTinker() {
+
+    const consejo = document.getElementById("consejoTinker");
+
+    consejo.classList.toggle("mostrar");
+
+    if (consejo.classList.contains("mostrar")) {
+        consejo.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
+    }
+}
+</script>
+
+
+<br>
+<br>
+
+<!-- ======================================
+     9. VENTAJAS DE UTILIZAR TINKERCAD
+======================================= -->
+
+<section class="ventajas-tinker" id="ventajas">
+
+<style>
+.ventajas-tinker {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(145deg,#fffaff,#f4eaff);
+    border: 2px solid #d9b9f1;
+    border-radius: 25px;
+    padding: 28px;
+    margin: 25px 0;
+    color: #40205e;
+    box-shadow: 0 9px 25px #8148a51c;
+    scroll-margin-top: 100px;
+}
+
+.ventajas-tinker * {
+    box-sizing: border-box;
+}
+
+/* ENCABEZADO */
+
+.ventajas-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.ventajas-icono {
+    min-width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 17px;
+    background: linear-gradient(135deg,#bd70e6,#7333a5);
+    color: white;
+    font-size: 29px;
+    box-shadow: 0 5px 15px #9d54c44a;
+}
+
+.ventajas-etiqueta {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    color: #a05dc5;
+}
+
+.ventajas-header h2 {
+    color: #58277f;
+    font-size: 24px;
+    margin: 5px 0;
+}
+
+/* PRESENTACIÓN */
+
+.ventajas-presentacion {
+    background: linear-gradient(115deg,#7138a4,#ac65d1);
+    color: white;
+    padding: 23px;
+    border-radius: 19px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    line-height: 1.7;
+}
+
+.ventajas-presentacion h3 {
+    margin-top: 0;
+    font-size: 19px;
+}
+
+.ventajas-presentacion p {
+    margin-bottom: 0;
+}
+
+.ventajas-presentacion .presentacion-icono {
+    font-size: 62px;
+    animation: flotarVentajas 3s infinite ease-in-out;
+}
+
+@keyframes flotarVentajas {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+/* TÍTULOS */
+
+.ventajas-titulo {
+    color: #7336a2;
+    margin: 30px 0 8px;
+    font-size: 20px;
+}
+
+.ventajas-descripcion {
+    color: #806b91;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+/* TARJETAS */
+
+.ventajas-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 17px;
+}
+
+.ventaja-item {
+    background: white;
+    padding: 21px 17px;
+    border-radius: 18px;
+    border: 1px solid #e6d3f4;
+    text-align: center;
+    transition: .35s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.ventaja-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg,#a94bd1,#d79bea);
+}
+
+.ventaja-item:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 22px #8850a52b;
+    border-color: #c79be5;
+}
+
+.ventaja-emoji {
+    width: 62px;
+    height: 62px;
+    margin: 5px auto 12px;
+    background: #f2e5fc;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    transition: .3s;
+}
+
+.ventaja-item:hover .ventaja-emoji {
+    transform: rotate(-7deg) scale(1.1);
+    background: #e8d2fa;
+}
+
+.ventaja-item h3 {
+    color: #743da0;
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+.ventaja-item p {
+    color: #756783;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+/* BENEFICIOS DESTACADOS */
+
+.ventajas-destacadas {
+    margin-top: 28px;
+    padding: 21px;
+    background: #eddefa;
+    border-radius: 18px;
+}
+
+.ventajas-destacadas h3 {
+    color: #683391;
+    margin-top: 0;
+}
+
+.ventaja-lista {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+}
+
+.ventaja-lista div {
+    background: white;
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.ventaja-lista span {
+    color: #853fb0;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+/* CONSEJO */
+
+.ventaja-consejo {
+    margin-top: 25px;
+    background: white;
+    border: 1px solid #e3cef3;
+    border-radius: 17px;
+    padding: 20px;
+}
+
+.ventaja-consejo h3 {
+    color: #7439a1;
+    margin-top: 0;
+}
+
+.ventaja-consejo p {
+    color: #776487;
+    line-height: 1.7;
+}
+
+/* BOTÓN */
+
+.ventaja-btn {
+    display: block;
+    margin: 20px auto 0;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font-weight: bold;
+    background: linear-gradient(120deg,#a34fd1,#7135a5);
+    cursor: pointer;
+    transition: .3s;
+}
+
+.ventaja-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px #9450b64d;
+}
+
+.ventaja-extra {
+    display: none;
+    background: #f1e4fc;
+    padding: 17px;
+    border-radius: 13px;
+    margin-top: 15px;
+    line-height: 1.7;
+    color: #633783;
+}
+
+.ventaja-extra.visible {
+    display: block;
+    animation: aparecerVentaja .4s ease;
+}
+
+@keyframes aparecerVentaja {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CONCLUSIÓN */
+
+.ventajas-conclusion {
+    margin-top: 27px;
+    padding: 22px;
+    background: linear-gradient(120deg,#7440a6,#b15dcc);
+    color: white;
+    border-radius: 18px;
+    text-align: center;
+    line-height: 1.7;
+}
+
+.ventajas-conclusion h3 {
+    margin-top: 0;
+    font-size: 19px;
+}
+
+.ventajas-conclusion p {
+    margin-bottom: 0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:750px) {
+    .ventajas-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:480px) {
+    .ventajas-tinker {
+        padding: 16px;
+    }
+
+    .ventajas-grid,
+    .ventaja-lista {
+        grid-template-columns: 1fr;
+    }
+
+    .ventajas-header h2 {
+        font-size: 19px;
+    }
+
+    .ventajas-presentacion .presentacion-icono {
+        font-size: 40px;
+    }
+}
+</style>
+
+<!-- ENCABEZADO -->
+
+<div class="ventajas-header">
+    <div class="ventajas-icono">★</div>
+    <div>
+        <div class="ventajas-etiqueta">
+                    </div>
+        <h2>⭐ Ventajas de utilizar Tinkercad</h2>
+    </div>
+</div>
+
+<!-- INTRODUCCIÓN -->
+
+<div class="ventajas-presentacion">
+    <div>
+        <h3>💜 ¡Aprender tecnología nunca fue tan fácil!</h3>
+        <p>
+            Tinkercad es una plataforma educativa que ofrece
+            herramientas para diseñar modelos tridimensionales,
+            crear circuitos electrónicos y aprender programación.
+            Su facilidad de uso y sus funciones interactivas
+            permiten desarrollar habilidades tecnológicas
+            de una manera práctica y creativa.
+        </p>
+    </div>
+    <div class="presentacion-icono">🚀</div>
+</div>
+
+<!-- TARJETAS DE VENTAJAS -->
+
+<h3 class="ventajas-titulo">
+    ✨ Principales ventajas de Tinkercad
+</h3>
+
+<p class="ventajas-descripcion">
+    Descubre los beneficios que hacen de Tinkercad una herramienta
+    útil para estudiantes, docentes y personas interesadas en la tecnología.
+</p>
+
+<div class="ventajas-grid">
+
+    <div class="ventaja-item">
+        <div class="ventaja-emoji">🎯</div>
+        <h3>Fácil de utilizar</h3>
+        <p>
+            Cuenta con una interfaz sencilla e intuitiva,
+            que permite aprender y trabajar sin necesidad
+            de tener conocimientos avanzados.
+        </p>
+    </div>
+
+    <div class="ventaja-item">
+        <div class="ventaja-emoji">💰</div>
+        <h3>Acceso gratuito</h3>
+        <p>
+            Ofrece herramientas educativas gratuitas
+            que permiten realizar diferentes actividades
+            de diseño y electrónica.
+        </p>
+    </div>
+
+    <div class="ventaja-item">
+        <div class="ventaja-emoji">⚡</div>
+        <h3>Simulación de circuitos</h3>
+        <p>
+            Permite construir y probar circuitos electrónicos
+            virtualmente, utilizando Arduino y otros componentes.
+        </p>
+    </div>
+
+    <div class="ventaja-item">
+        <div class="ventaja-emoji">⏳</div>
+        <h3>Ahorro de tiempo</h3>
+        <p>
+            Facilita las pruebas de proyectos y permite
+            detectar posibles errores antes de realizar
+            una construcción física.
+        </p>
+    </div>
+
+    <div class="ventaja-item">
+        <div class="ventaja-emoji">📚</div>
+        <h3>Aprendizaje práctico</h3>
+        <p>
+            Ayuda a comprender conceptos de electrónica,
+            programación y diseño mediante actividades
+            que permiten experimentar.
+        </p>
+    </div>
+
+    <div class="ventaja-item">
+        <div class="ventaja-emoji">🌐</div>
+        <h3>Acceso en línea</h3>
+        <p>
+            Se utiliza desde un navegador web con conexión
+            a Internet, sin necesidad de instalar
+            el programa principal.
+        </p>
+    </div>
+
+    <div class="ventaja-item">
+        <div class="ventaja-emoji">🎨</div>
+        <h3>Creatividad e innovación</h3>
+        <p>
+            Permite crear diseños originales, experimentar
+            con diferentes formas y desarrollar nuevas ideas.
+        </p>
+    </div>
+
+    <div class="ventaja-item">
+        <div class="ventaja-emoji">🎓</div>
+        <h3>Uso educativo</h3>
+        <p>
+            Es una herramienta útil para realizar tareas,
+            prácticas, exposiciones y proyectos escolares.
+        </p>
+    </div>
+
+    <div class="ventaja-item">
+        <div class="ventaja-emoji">🤝</div>
+        <h3>Trabajo colaborativo</h3>
+        <p>
+            Facilita compartir diseños y trabajar
+            en actividades educativas con otras personas.
+        </p>
+    </div>
+
+</div>
+
+<!-- BENEFICIOS DESTACADOS -->
+
+<div class="ventajas-destacadas">
+
+    <h3>🌟 ¿Qué beneficios aporta a los estudiantes?</h3>
+
+    <div class="ventaja-lista">
+
+        <div>
+            <span>✓</span>
+            Desarrolla el pensamiento lógico y tecnológico.
+        </div>
+
+        <div>
+            <span>✓</span>
+            Fomenta la resolución de problemas.
+        </div>
+
+        <div>
+            <span>✓</span>
+            Promueve el aprendizaje mediante la práctica.
+        </div>
+
+        <div>
+            <span>✓</span>
+            Estimula la imaginación y la creatividad.
+        </div>
+
+        <div>
+            <span>✓</span>
+            Permite adquirir conocimientos de diseño 3D.
+        </div>
+
+        <div>
+            <span>✓</span>
+            Ayuda a comprender la programación y la electrónica.
+        </div>
+
+    </div>
+
+</div>
+
+<!-- CONSEJO INTERACTIVO -->
+
+<div class="ventaja-consejo">
+
+    <h3>💡 ¿Sabías que...?</h3>
+
+    <p>
+        Tinkercad reúne diferentes herramientas educativas
+        en una sola plataforma. Puedes diseñar objetos en 3D,
+        experimentar con circuitos electrónicos y aprender
+        programación de una forma visual e interactiva.
+    </p>
+
+    <button class="ventaja-btn"
+        onclick="mostrarVentajaTinker()">
+        ✨ DESCUBRIR MÁS
+    </button>
+
+    <div class="ventaja-extra" id="ventajaExtra">
+        <strong>🚀 ¡Explora todas sus posibilidades!</strong>
+        <p>
+            Puedes comenzar creando figuras geométricas,
+            después construir objetos tridimensionales
+            y finalmente experimentar con circuitos Arduino.
+            Cada proyecto representa una oportunidad
+            para aprender algo nuevo.
+        </p>
+    </div>
+
+</div>
+
+<!-- CONCLUSIÓN -->
+
+<div class="ventajas-conclusion">
+
+    <h3>💜 Tinkercad: una herramienta para crear e innovar</h3>
+
+    <p>
+        En conclusión, Tinkercad ofrece múltiples ventajas
+        para el aprendizaje tecnológico, ya que facilita
+        el diseño 3D, la simulación de circuitos y la
+        programación. Su facilidad de uso y sus herramientas
+        permiten desarrollar conocimientos, fortalecer
+        habilidades y transformar ideas en proyectos.
+    </p>
+
+    <br>
+
+    <strong>¡Imagina, diseña, experimenta y crea con TINKERLAB 3D! ✨</strong>
+
+</div>
+
+</section>
+
+<!-- JAVASCRIPT -->
+
+<script>
+function mostrarVentajaTinker() {
+
+    const extra = document.getElementById("ventajaExtra");
+
+    extra.classList.toggle("visible");
+
+    if (extra.classList.contains("visible")) {
+        extra.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
+    }
+}
+</script>
+
+<br>
+<br>
+<br>
+     </div>
+<br>
+<br>
+
+<!-- =========================================
+    11. EJEMPLO PRÁCTICO DE UN CIRCUITO ARDUINO
+     TINKERCAD
+========================================= -->
+
+<section class="proyecto-arduino" id="ejemplo">
+
+<style>
+.proyecto-arduino {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #40205d;
+    background: linear-gradient(145deg,#fffaff,#f5edff);
+    border: 2px solid #d9b9f0;
+    border-radius: 25px;
+    padding: 27px;
+    margin: 25px 0;
+    box-shadow: 0 8px 25px #7943a51c;
+    scroll-margin-top: 100px;
+}
+
+.proyecto-arduino * {
+    box-sizing: border-box;
+}
+
+/* ENCABEZADO */
+
+.proyecto-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.proyecto-icono {
+    min-width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg,#bd6ce1,#7134a4);
+    border-radius: 17px;
+    color: white;
+    font-size: 29px;
+    box-shadow: 0 5px 15px #a75bd044;
+}
+
+.proyecto-etiqueta {
+    color: #a15cc5;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.proyecto-header h2 {
+    color: #59277f;
+    font-size: 23px;
+    margin: 5px 0;
+}
+
+/* INTRODUCCIÓN */
+
+.proyecto-intro {
+    background: linear-gradient(115deg,#7137a3,#a75bd0);
+    color: white;
+    padding: 23px;
+    border-radius: 19px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    line-height: 1.7;
+}
+
+.proyecto-intro h3 {
+    margin-top: 0;
+}
+
+.proyecto-intro p {
+    margin-bottom: 0;
+}
+
+.proyecto-intro-icono {
+    font-size: 60px;
+    animation: flotarArduino 3s infinite ease-in-out;
+}
+
+@keyframes flotarArduino {
+    50% { transform: translateY(-9px); }
+}
+
+/* TÍTULOS */
+
+.proyecto-titulo {
+    color: #7136a0;
+    font-size: 20px;
+    margin: 30px 0 15px;
+}
+
+/* OBJETIVO */
+
+.proyecto-objetivo {
+    background: #ead9fa;
+    border-left: 5px solid #9952c5;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 23px;
+    line-height: 1.7;
+}
+
+.proyecto-objetivo h3 {
+    margin-top: 0;
+    color: #68328e;
+}
+
+/* TARJETAS */
+
+.proyecto-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+}
+
+.proyecto-card {
+    background: white;
+    padding: 20px;
+    border: 1px solid #e6d3f5;
+    border-radius: 18px;
+    transition: .3s;
+}
+
+.proyecto-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #9855bd25;
+    border-color: #c49ae2;
+}
+
+.proyecto-card h3 {
+    color: #7539a1;
+    margin-top: 0;
+    font-size: 17px;
+}
+
+.proyecto-card p,
+.proyecto-card li {
+    color: #746482;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.proyecto-card ul,
+.proyecto-card ol {
+    padding-left: 20px;
+}
+
+.proyecto-card li {
+    padding: 3px 0;
+}
+
+/* PASOS */
+
+.pasos-arduino {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.paso-arduino {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    background: white;
+    padding: 14px;
+    border-radius: 13px;
+    border: 1px solid #eadcf5;
+}
+
+.paso-numero {
+    background: #ead8fa;
+    color: #7036a0;
+    min-width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.paso-arduino p {
+    margin: 4px 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #715f83;
+}
+
+/* DIAGRAMA */
+
+.diagrama-arduino {
+    background: linear-gradient(135deg,#f0e2fc,#e7d4fa);
+    padding: 24px 15px;
+    border-radius: 18px;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.diagrama-fila {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.diagrama-pieza {
+    background: white;
+    padding: 14px;
+    border-radius: 15px;
+    min-width: 90px;
+    border: 1px solid #d9c1ee;
+}
+
+.diagrama-pieza span {
+    display: block;
+    font-size: 31px;
+}
+
+.diagrama-pieza strong {
+    display: block;
+    font-size: 12px;
+    color: #71399c;
+    margin-top: 5px;
+}
+
+.diagrama-linea {
+    color: #8446b3;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.diagrama-nota {
+    background: white;
+    padding: 14px;
+    border-radius: 12px;
+    margin-top: 18px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #715d85;
+}
+
+/* CÓDIGO */
+
+.codigo-arduino {
+    background: #29163d;
+    border-radius: 18px;
+    overflow: hidden;
+    margin-top: 17px;
+    box-shadow: 0 7px 20px #28143c30;
+}
+
+.codigo-encabezado {
+    background: #3d2454;
+    padding: 15px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.codigo-puntos {
+    color: #d39beb;
+    letter-spacing: 4px;
+}
+
+.codigo-copiar {
+    background: #a45acb;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    padding: 9px 13px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.codigo-copiar:hover {
+    background: #c17ce2;
+}
+
+.codigo-arduino pre {
+    color: #f3e2ff;
+    padding: 20px;
+    margin: 0;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.codigo-explicacion {
+    background: #f0e4fb;
+    padding: 18px;
+    border-radius: 15px;
+    margin-top: 17px;
+}
+
+.codigo-explicacion h3 {
+    color: #70379b;
+    margin-top: 0;
+}
+
+.codigo-explicacion p {
+    color: #705e81;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* SIMULADOR */
+
+.simulador-arduino {
+    background: white;
+    border: 2px solid #e3d0f3;
+    border-radius: 20px;
+    margin-top: 25px;
+    overflow: hidden;
+}
+
+.simulador-header {
+    background: #ead9fa;
+    padding: 18px;
+}
+
+.simulador-header h3 {
+    color: #69348e;
+    margin: 0;
+}
+
+.simulador-header p {
+    color: #806c92;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.simulador-cuerpo {
+    text-align: center;
+    padding: 25px 15px;
+}
+
+.sim-led {
+    font-size: 65px;
+    display: inline-block;
+    transition: .4s;
+    filter: grayscale(1);
+}
+
+.sim-led.encendido {
+    filter: grayscale(0) drop-shadow(0 0 12px #ffd43b)
+            drop-shadow(0 0 25px #ffd43b);
+    transform: scale(1.15);
+}
+
+.sim-estado {
+    color: #795d91;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.sim-boton {
+    background: linear-gradient(120deg,#a550d1,#7135a5);
+    color: white;
+    padding: 12px 21px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin: 5px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.sim-boton:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 13px #9351ba55;
+}
+
+.sim-boton.apagar {
+    background: #75518f;
+}
+
+/* FUNCIONAMIENTO */
+
+.funcionamiento-lista {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.funcionamiento-item {
+    background: white;
+    border: 1px solid #e6d4f3;
+    border-radius: 14px;
+    padding: 16px;
+}
+
+.funcionamiento-item strong {
+    color: #743ba0;
+}
+
+.funcionamiento-item p {
+    font-size: 13px;
+    color: #796788;
+    line-height: 1.6;
+}
+
+/* CONCLUSIÓN */
+
+.conclusion-arduino {
+    background: linear-gradient(120deg,#7440a5,#b15ecf);
+    color: white;
+    border-radius: 18px;
+    padding: 23px;
+    text-align: center;
+    margin-top: 27px;
+    line-height: 1.8;
+}
+
+.conclusion-arduino h3 {
+    margin-top: 0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:650px) {
+    .proyecto-arduino {
+        padding: 16px;
+    }
+
+    .proyecto-grid,
+    .funcionamiento-lista {
+        grid-template-columns: 1fr;
+    }
+
+    .proyecto-header h2 {
+        font-size: 19px;
+    }
+
+    .proyecto-intro-icono {
+        font-size: 40px;
+    }
+
+    .diagrama-linea {
+        font-size: 16px;
+    }
+}
+</style>
+
+<!-- ENCABEZADO -->
+
+<div class="proyecto-header">
+    <div class="proyecto-icono">⬡</div>
+    <div>
+        <div class="proyecto-etiqueta">
+            
+        </div>
+        <h2>Ejemplo práctico de un circuito</h2>
+    </div>
+</div>
+
+<!-- INTRODUCCIÓN -->
+
+<div class="proyecto-intro">
+    <div>
+        <h3>⚡ ¡Construyamos nuestro primer circuito!</h3>
+        <p>
+            Un ejemplo sencillo consiste en crear un circuito
+            con Arduino UNO y un LED. El objetivo es programar
+            la placa para encender y apagar la luz mediante
+            instrucciones. Así podemos comprender las conexiones
+            electrónicas y los fundamentos de la programación.
+        </p>
+    </div>
+    <div class="proyecto-intro-icono">🤖</div>
+</div>
+
+<!-- OBJETIVO -->
+
+<div class="proyecto-objetivo" id="objetivo">
+    <h3>🎯 1. Objetivo del proyecto</h3>
+    <p>
+        Aprender cómo encender y apagar un LED utilizando una
+        placa Arduino UNO, una resistencia y la programación
+        básica. Este proyecto permite comprender el funcionamiento
+        de un circuito electrónico sencillo y desarrollar
+        habilidades de programación y electrónica.
+    </p>
+</div>
+
+<!-- MATERIALES -->
+
+<h3 class="proyecto-titulo">🧰 2. Materiales necesarios</h3>
+
+<div class="proyecto-grid">
+
+    <div class="proyecto-card" id="materiales">
+        <h3>📦 Componentes electrónicos</h3>
+        <ul>
+            <li>Arduino UNO.</li>
+            <li>LED rojo.</li>
+            <li>Resistencia de 220 Ω.</li>
+            <li>Protoboard.</li>
+            <li>Cables jumper.</li>
+        </ul>
+    </div>
+
+    <div class="proyecto-card">
+        <h3>💻 Herramientas adicionales</h3>
+        <ul>
+            <li>Cable USB.</li>
+            <li>Computadora.</li>
+            <li>Navegador web.</li>
+            <li>Plataforma Tinkercad.</li>
+            <li>Editor de código Arduino.</li>
+        </ul>
+    </div>
+
+</div>
+
+<!-- CONEXIONES -->
+
+<h3 class="proyecto-titulo">🔌 3. Conexión paso a paso</h3>
+
+<div class="pasos-arduino">
+
+    <div class="paso-arduino">
+        <span class="paso-numero">01</span>
+        <p>Colocar el LED rojo en la protoboard, identificando su pata larga y su pata corta.</p>
+    </div>
+
+    <div class="paso-arduino">
+        <span class="paso-numero">02</span>
+        <p>Conectar el pin digital 13 del Arduino a una resistencia de 220 Ω.</p>
+    </div>
+
+    <div class="paso-arduino">
+        <span class="paso-numero">03</span>
+        <p>Conectar la resistencia al ánodo del LED, que corresponde a la pata larga.</p>
+    </div>
+
+    <div class="paso-arduino">
+        <span class="paso-numero">04</span>
+        <p>Conectar el cátodo del LED, correspondiente a la pata corta, al pin GND.</p>
+    </div>
+
+    <div class="paso-arduino">
+        <span class="paso-numero">05</span>
+        <p>Conectar el Arduino a la computadora mediante el cable USB cuando se utilice el dispositivo físico.</p>
+    </div>
+
+</div>
+
+<!-- DIAGRAMA -->
+
+<section class="proyecto-card" id="conexion" style="margin-top:25px;">
+
+    <h3>🔧 4. Diagrama de conexión</h3>
+
+    <p>
+        El circuito utiliza el pin digital 13 del Arduino UNO
+        para controlar el LED. La resistencia de 220 Ω limita
+        la corriente y ayuda a proteger el componente.
+    </p>
+
+    <div class="diagrama-arduino">
+
+        <div class="diagrama-fila">
+
+            <div class="diagrama-pieza">
+                <span>🔵</span>
+                <strong>Arduino UNO</strong>
+            </div>
+
+            <div class="diagrama-linea">➜</div>
+
+            <div class="diagrama-pieza">
+                <span>〰️</span>
+                <strong>Resistencia</strong>
+            </div>
+
+            <div class="diagrama-linea">➜</div>
+
+            <div class="diagrama-pieza">
+                <span>🔴</span>
+                <strong>LED</strong>
+            </div>
+
+        </div>
+
+        <div class="diagrama-nota">
+            <strong>Conexiones principales:</strong><br>
+            🔴 Pin 13 → Resistencia de 220 Ω → Ánodo del LED.<br>
+            ⚫ Cátodo del LED → GND.
+        </div>
+
+    </div>
+
+    <p style="font-size:13px;color:#806b92;">
+        Nota: este es un esquema visual simplificado de la conexión,
+        no un diagrama eléctrico a escala.
+    </p>
+
+</section>
+
+<!-- CÓDIGO -->
+
+<h3 class="proyecto-titulo">💻 5. Programación de Arduino</h3>
+
+<p>
+    El siguiente programa permite encender el LED durante un segundo
+    y apagarlo durante otro segundo, repitiendo este proceso
+    continuamente.
+</p>
+
+<div class="codigo-arduino" id="codigo">
+
+    <div class="codigo-encabezado">
+        <span><span class="codigo-puntos">● ● ●</span> Arduino IDE</span>
+
+        <button class="codigo-copiar"
+            onclick="copiarCodigoProyecto()">
+            📋 Copiar código
+        </button>
+    </div>
+
+    <pre><code id="codigoProyecto">void setup() {
+    pinMode(13, OUTPUT);
+}
+
+void loop() {
+    digitalWrite(13, HIGH);
+    delay(1000);
+
+    digitalWrite(13, LOW);
+    delay(1000);
+}</code></pre>
+
+</div>
+
+<!-- EXPLICACIÓN DEL CÓDIGO -->
+
+<div class="codigo-explicacion">
+
+    <h3>📖 6. ¿Qué significa cada instrucción?</h3>
+
+    <p><strong>pinMode(13, OUTPUT):</strong> configura el pin 13 como salida.</p>
+
+    <p><strong>digitalWrite(13, HIGH):</strong> establece el pin en estado alto y enciende el LED.</p>
+
+    <p><strong>digitalWrite(13, LOW):</strong> establece el pin en estado bajo y apaga el LED.</p>
+
+    <p><strong>delay(1000):</strong> introduce una pausa de 1000 milisegundos, equivalente a un segundo.</p>
+
+    <p><strong>setup():</strong> contiene las instrucciones que se ejecutan al iniciar el programa.</p>
+
+    <p><strong>loop():</strong> repite continuamente las instrucciones del programa.</p>
+
+</div>
+
+<!-- SIMULADOR -->
+
+<div class="simulador-arduino" id="funcionamiento">
+
+    <div class="simulador-header">
+        <h3>✨ 7. Laboratorio interactivo</h3>
+        <p>¡Prueba el funcionamiento de un LED!</p>
+    </div>
+
+    <div class="simulador-cuerpo">
+
+        <p>Presiona los botones para controlar la luz:</p>
+
+        <div class="sim-led" id="ledProyecto">💡</div>
+
+        <div class="sim-estado" id="estadoProyecto">
+            ⚫ LED apagado
+        </div>
+
+        <button class="sim-boton"
+            onclick="encenderProyecto()">
+            💡 Encender LED
+        </button>
+
+        <button class="sim-boton apagar"
+            onclick="apagarProyecto()">
+            🔴 Apagar LED
+        </button>
+
+    </div>
+
+</div>
+
+<!-- FUNCIONAMIENTO -->
+
+<h3 class="proyecto-titulo">⚙️ 8. ¿Cómo funciona el circuito?</h3>
+
+<div class="funcionamiento-lista">
+
+    <div class="funcionamiento-item">
+        <strong>🟢 LED encendido</strong>
+        <p>Cuando el pin 13 está en HIGH, el LED recibe corriente y se ilumina.</p>
+    </div>
+
+    <div class="funcionamiento-item">
+        <strong>⚫ LED apagado</strong>
+        <p>Cuando el pin 13 está en LOW, se interrumpe el paso de corriente hacia el LED.</p>
+    </div>
+
+    <div class="funcionamiento-item">
+        <strong>⏱️ Tiempo de espera</strong>
+        <p>La instrucción delay(1000) mantiene cada estado durante un segundo.</p>
+    </div>
+
+    <div class="funcionamiento-item">
+        <strong>🔁 Repetición</strong>
+        <p>La función loop() hace que el proceso de encendido y apagado se repita continuamente.</p>
+    </div>
+
+</div>
+
+<!-- TINKERCAD -->
+
+<section class="proyecto-card" id="tinkercad" style="margin-top:25px;">
+
+    <h3>🖥️ 9. Prueba del circuito en Tinkercad</h3>
+
+    <p>
+        Tinkercad permite construir y simular este circuito
+        antes de realizarlo físicamente. Así podemos comprobar
+        las conexiones y observar el comportamiento del LED.
+    </p>
+
+    <ol>
+        <li>Ingresar a Tinkercad.</li>
+        <li>Seleccionar la opción Circuitos.</li>
+        <li>Crear un nuevo proyecto.</li>
+        <li>Agregar Arduino UNO, LED y resistencia.</li>
+        <li>Realizar las conexiones correspondientes.</li>
+        <li>Escribir el programa en el editor de código.</li>
+        <li>Presionar iniciar simulación y observar el resultado.</li>
+    </ol>
+
+    <a href="https://www.tinkercad.com/"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="boton-tinkercad">
+       🚀 INGRESAR A TINKERCAD
+    </a>
+
+
+</section>
+
+<!-- ESTILOS DEL BOTÓN DE ACCESO -->
+
+<style>
+.proyecto-arduino .boton-tinkercad {
+    display: block;
+    max-width: 280px;
+    text-align: center;
+    margin: 20px auto 5px;
+    padding: 14px;
+    background: linear-gradient(120deg,#9b4bc9,#7135a5);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.proyecto-arduino .boton-tinkercad:hover {
+    transform: scale(1.04);
+    box-shadow: 0 6px 17px #8945b955;
+}
+</style>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function copiarCodigoProyecto() {
+
+    const codigo = document.getElementById("codigoProyecto").innerText;
+
+    navigator.clipboard.writeText(codigo).then(() => {
+
+        const boton = document.querySelector(
+            ".proyecto-arduino .codigo-copiar"
+        );
+
+        boton.textContent = "✅ ¡Copiado!";
+
+        setTimeout(() => {
+            boton.textContent = "📋 Copiar código";
+        }, 2000);
+
+    }).catch(() => {
+        alert("No se pudo copiar el código. Puedes seleccionarlo manualmente.");
+    });
+
+}
+
+function encenderProyecto() {
+
+    document.getElementById("ledProyecto")
+        .classList.add("encendido");
+
+    document.getElementById("ledProyecto")
+        .textContent = "💡";
+
+    document.getElementById("estadoProyecto")
+        .textContent = "🟢 LED encendido";
+
+}
+
+function apagarProyecto() {
+
+    document.getElementById("ledProyecto")
+        .classList.remove("encendido");
+
+    document.getElementById("estadoProyecto")
+        .textContent = "⚫ LED apagado";
+
+}
+
+</script>
+
+<br>
+<br>
+<br>
+      <section class="info-section" id="conclusion">
+                <p>
+
+<!-- =====================================
+     SECCIÓN FINAL:12. CONCLUSIÓN TINKERCAD
+===================================== -->
+
+<section class="conclusion-final" id="conclusion">
+
+<style>
+.conclusion-final {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(145deg,#fffaff,#f7edff);
+    border: 2px solid #d7b5ed;
+    border-radius: 25px;
+    padding: 28px;
+    margin: 30px 0;
+    box-shadow: 0 8px 25px #a56ac21c;
+    scroll-margin-top: 100px;
+}
+
+/* ENCABEZADO */
+
+.conclusion-encabezado {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.conclusion-icono {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: linear-gradient(135deg,#bb70e3,#7135a5);
+    color: white;
+    font-size: 27px;
+    box-shadow: 0 5px 13px #a45dc044;
+}
+
+.conclusion-encabezado h2 {
+    color: #602d85;
+    font-size: 23px;
+    margin: 0;
+}
+
+.conclusion-etiqueta {
+    color: #a16ac0;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 5px;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.conclusion-cuerpo {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg,#f2dcff,#fce8f8,#e9d9ff);
+    border: 2px solid #d3a1e8;
+    border-radius: 23px;
+    padding: 32px;
+    text-align: center;
+    box-shadow: 0 6px 18px #9d62b525;
+    transition: .35s ease;
+}
+
+.conclusion-cuerpo:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px #9d62b544;
+}
+
+/* DECORACIÓN */
+
+.conclusion-corazon {
+    font-size: 55px;
+    display: inline-block;
+    animation: latidoTinker 2s infinite ease-in-out;
+    margin-bottom: 12px;
+}
+
+@keyframes latidoTinker {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.16); }
+}
+
+/* TEXTO */
+
+.conclusion-texto {
+    color: #513765;
+    font-size: 15px;
+    line-height: 1.9;
+    text-align: justify;
+    margin: 10px 0 22px;
+}
+
+.conclusion-texto strong {
+    color: #813ba9;
+}
+
+/* IDEAS DESTACADAS */
+
+.conclusion-beneficios {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.conclusion-beneficio {
+    background: #ffffffc9;
+    padding: 17px 10px;
+    border: 1px solid #e1c4f1;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.conclusion-beneficio:hover {
+    background: white;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 13px #9d62b525;
+}
+
+.conclusion-beneficio span {
+    font-size: 29px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.conclusion-beneficio strong {
+    font-size: 13px;
+    color: #74399b;
+}
+
+/* FRASE FINAL */
+
+.conclusion-frase {
+    background: linear-gradient(120deg,#753da5,#ad5bcb);
+    color: white;
+    border-radius: 17px;
+    padding: 20px;
+    margin-top: 23px;
+    box-shadow: 0 5px 13px #8650a43b;
+}
+
+.conclusion-frase h3 {
+    font-size: 18px;
+    margin: 0 0 8px;
+}
+
+.conclusion-frase p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* PIE */
+
+.conclusion-pie {
+    text-align: center;
+    color: #9974b0;
+    font-size: 12px;
+    margin-top: 20px;
+    letter-spacing: .5px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:600px) {
+
+    .conclusion-final {
+        padding: 17px;
+    }
+
+    .conclusion-cuerpo {
+        padding: 20px 15px;
+    }
+
+    .conclusion-beneficios {
+        grid-template-columns: 1fr;
+    }
+
+    .conclusion-encabezado h2 {
+        font-size: 19px;
+    }
+
+    .conclusion-texto {
+        font-size: 14px;
+    }
+}
+
+</style>
+
+<!-- ENCABEZADO -->
+
+<div class="conclusion-encabezado">
+
+    <div class="conclusion-icono">⚑</div>
+
+    <div>
+        <div class="conclusion-etiqueta">
+          
+        </div>
+
+        <h2> 12. CONCLUSIÓN </h2>
+    </div>
+
+</div>
+
+<!-- CONTENIDO -->
+
+<div class="conclusion-cuerpo">
+
+    <div class="conclusion-corazon">
+        💜
+    </div>
+
+    <p class="conclusion-texto">
+
+        Tinkercad es una herramienta digital que facilita
+        el aprendizaje y la creación de proyectos tecnológicos.
+        Su interfaz cuenta con diferentes herramientas que
+        permiten <strong>diseñar objetos en 3D, crear circuitos
+        electrónicos y explorar la programación</strong> de una
+        manera sencilla e interactiva.
+
+        <br><br>
+
+        Durante el desarrollo de este proyecto conocimos
+        las principales funciones de la plataforma, aprendimos
+        a utilizar sus herramientas y descubrimos cómo realizar
+        diferentes actividades prácticas. También comprendimos
+        la importancia de la tecnología como medio para desarrollar
+        nuestra creatividad, imaginación y habilidades digitales.
+
+        <br><br>
+
+        Finalmente, la elaboración de TINKERLAB 3D nos permitió
+        organizar información, crear una página web educativa
+        y compartir conocimientos sobre diseño, electrónica
+        y programación. Esta experiencia fortaleció nuestro
+        aprendizaje y nos motivó a seguir explorando nuevas
+        posibilidades tecnológicas.
+
+    </p>
+
+    <!-- BENEFICIOS -->
+
+    <div class="conclusion-beneficios">
+
+        <div class="conclusion-beneficio">
+            <span>🎨</span>
+            <strong>Creatividad</strong>
+        </div>
+
+        <div class="conclusion-beneficio">
+            <span>💻</span>
+            <strong>Aprendizaje digital</strong>
+        </div>
+
+        <div class="conclusion-beneficio">
+            <span>🚀</span>
+            <strong>Innovación</strong>
+        </div>
+
+    </div>
+
+    <!-- FRASE FINAL -->
+
+    <div class="conclusion-frase">
+
+        <h3>✨ ¡Nuestro futuro comienza con una idea!</h3>
+
+        <p>
+            TINKERLAB 3D: imagina, diseña, experimenta
+            y transforma tus ideas en grandes proyectos.
+        </p>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<style id="quitar-bordes-exteriores">
+/* Quitar los marcos exteriores de las secciones sin alterar los botones ni las tarjetas */
+section,
+.info-section,
+.conclusion-final,
+.conclusion-cuerpo,
+.componentes-tinker,
+.conexion,
+.conexion-tinker,
+.simulacion-tinker,
+.seccion-arduino,
+.arduino-section,
+.errores-tinker,
+.ventajas-tinker,
+.proyecto-arduino,
+.proyecto-card {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Mantener los fondos suaves y las esquinas redondeadas */
+.conclusion-final,
+.conclusion-cuerpo,
+.componentes-tinker,
+.conexion,
+.conexion-tinker,
+.simulacion-tinker,
+.arduino-section,
+.errores-tinker,
+.ventajas-tinker,
+.proyecto-arduino {
+    border-radius: 22px;
+}
+</style>
+
+<!-- ==========================================
+     13. VIDEOS REFERENCIALES
+     TINKERLAB 3D
+========================================== -->
+
+<section id="videos" class="videos-tinker">
+
+<style>
+.videos-tinker {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #40215f;
+    margin: 25px 0;
+    padding: 27px;
+    background: linear-gradient(145deg,#ffffff,#f7efff);
+    border-radius: 25px;
+    scroll-margin-top: 100px;
+}
+
+.videos-tinker * {
+    box-sizing: border-box;
+}
+
+/* ENCABEZADO */
+.video-encabezado {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 23px;
+    margin-bottom: 22px;
+    border-radius: 21px;
+    background: linear-gradient(120deg,#ead5ff,#f8efff,#dfc2fa);
+}
+
+.video-numero {
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 23px;
+    font-weight: 900;
+    border-radius: 18px;
+    background: linear-gradient(145deg,#a65bd1,#682b99);
+}
+
+.video-encabezado-texto {
+    flex: 1;
+}
+
+.video-etiqueta {
+    color: #9252b7;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.video-encabezado h2 {
+    color: #56217f;
+    font-size: 25px;
+    margin: 7px 0;
+}
+
+.video-encabezado p {
+    color: #76558d;
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.video-icono {
+    font-size: 48px;
+}
+
+/* INTRODUCCIÓN */
+.video-intro {
+    padding: 21px;
+    margin-bottom: 25px;
+    border-radius: 17px;
+    background: linear-gradient(120deg,#7134a5,#a65bce);
+    color: white;
+    line-height: 1.7;
+}
+
+.video-intro h3 {
+    margin-top: 0;
+    color: white;
+}
+
+.video-intro p {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+/* TARJETAS */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+}
+
+.video-card {
+    background: white;
+    border-radius: 19px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px #8954a51c;
+    transition: .3s;
+}
+
+.video-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 22px #8954a535;
+}
+
+/* REPRODUCTOR */
+.video-player {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #241339;
+}
+
+.video-player iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+/* INFORMACIÓN */
+.video-contenido {
+    padding: 19px;
+}
+
+.video-categoria {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #efdefc;
+    color: #783ca5;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.video-contenido h3 {
+    color: #642b91;
+    font-size: 17px;
+    margin: 5px 0 10px;
+}
+
+.video-contenido p {
+    color: #735f83;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 13px;
+}
+
+.video-enlace {
+    display: inline-block;
+    padding: 10px 16px;
+    color: white;
+    text-decoration: none;
+    background: linear-gradient(120deg,#a24ed0,#7132a3);
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.video-enlace:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+/* FRASE FINAL */
+.video-final {
+    margin-top: 25px;
+    padding: 23px;
+    text-align: center;
+    border-radius: 18px;
+    background: linear-gradient(120deg,#ead5fa,#f8eaff);
+    color: #7135a1;
+    line-height: 1.7;
+}
+
+.video-final h3 {
+    margin-top: 0;
+}
+
+/* RESPONSIVE */
+@media(max-width:650px) {
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .video-encabezado h2 {
+        font-size: 19px;
+    }
+
+    .video-numero {
+        width: 50px;
+        height: 50px;
+        min-width: 50px;
+        font-size: 19px;
+    }
+
+    .video-icono {
+        font-size: 32px;
+    }
+
+    .videos-tinker {
+        padding: 15px;
+    }
+}
+</style>
+
+<!-- ENCABEZADO -->
+<div class="video-encabezado">
+
+    <div class="video-numero">13</div>
+
+    <div class="video-encabezado-texto">
+        <span class="video-etiqueta">
+            TINKERCAD · APRENDE Y EXPLORA
+        </span>
+
+        <h2>Videos referenciales</h2>
+
+        <p>
+            Aprende paso a paso mediante tutoriales
+            y recursos audiovisuales.
+        </p>
+    </div>
+
+    <div class="video-icono">🎬</div>
+
+</div>
+
+<!-- INTRODUCCIÓN -->
+<div class="video-intro">
+
+    <h3>🎥 ¡Aprende viendo y practicando!</h3>
+
+    <p>
+        En esta sección encontrarás videos educativos que
+        te ayudarán a comprender el funcionamiento de Tinkercad,
+        aprender a crear diseños tridimensionales, construir
+        circuitos electrónicos y programar placas Arduino.
+        Reproduce los tutoriales y pon en práctica tus conocimientos.
+    </p>
+
+</div>
+
+<!-- VIDEOS -->
+<div class="video-grid">
+
+    <!-- VIDEO 1 -->
+    <article class="video-card">
+
+        <div class="video-player">
+            <iframe
+                src="https://www.youtube.com/embed/sqGJmOG0EOY"
+                title="Tutorial completo de Tinkercad"
+                loading="lazy"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <div class="video-contenido">
+
+            <span class="video-categoria">🎨 DISEÑO 3D</span>
+
+            <h3>1. Tutorial completo de Tinkercad</h3>
+
+            <p>
+                Aprende a utilizar las herramientas de Tinkercad,
+                crear figuras tridimensionales, modificar objetos
+                y desarrollar tus primeros diseños.
+            </p>
+
+            <a class="video-enlace"
+               href="https://www.youtube.com/watch?v=sqGJmOG0EOY"
+               target="_blank">
+                ▶ Ver en YouTube
+            </a>
+
+        </div>
+    </article>
+
+
+    <!-- VIDEO 2 -->
+    <article class="video-card">
+
+        <div class="video-player">
+            <iframe
+                src="https://www.youtube.com/embed/ozpBy8eqGNs"
+                title="Programación Arduino y protoboard"
+                loading="lazy"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <div class="video-contenido">
+
+            <span class="video-categoria">⚡ ELECTRÓNICA</span>
+
+            <h3>2. Arduino y protoboard en Tinkercad</h3>
+
+            <p>
+                Descubre cómo colocar los componentes,
+                realizar conexiones y trabajar con un
+                circuito electrónico utilizando Arduino.
+            </p>
+
+            <a class="video-enlace"
+               href="https://www.youtube.com/watch?v=ozpBy8eqGNs"
+               target="_blank">
+                ▶ Ver en YouTube
+            </a>
+
+        </div>
+    </article>
+
+
+    <!-- VIDEO 3 -->
+    <article class="video-card">
+
+        <div class="video-player">
+            <iframe
+                src="https://www.youtube.com/embed/yu9gine7mlijnp6r"
+                title="Primera práctica de Tinkercad"
+                loading="lazy"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <div class="video-contenido">
+
+            <span class="video-categoria">🔌 CIRCUITOS</span>
+
+            <h3>3. Primera práctica de circuitos</h3>
+
+            <p>
+                Conoce cómo crear un circuito nuevo,
+                agregar componentes y utilizar las
+                herramientas de simulación.
+            </p>
+
+            <a class="video-enlace"
+               href="https://mediateca.educa.madrid.org/video/yu9gine7mlijnp6r"
+               target="_blank">
+                ▶ Ver video
+            </a>
+
+        </div>
+    </article>
+
+
+    <!-- VIDEO 4 -->
+    <article class="video-card">
+
+        <div class="video-player">
+            <iframe
+                src="https://www.youtube.com/embed/akzjebjz6u3dqqmm"
+                title="Primeros pasos con Tinkercad Circuits"
+                loading="lazy"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <div class="video-contenido">
+
+            <span class="video-categoria">💻 ARDUINO</span>
+
+            <h3>4. Primeros pasos con Tinkercad Circuits</h3>
+
+            <p>
+                Aprende a trabajar con Arduino, LED,
+                potenciómetros y otros componentes
+                electrónicos mediante ejemplos prácticos.
+            </p>
+
+            <a class="video-enlace"
+               href="https://mediateca.educa.madrid.org/video/akzjebjz6u3dqqmm"
+               target="_blank">
+                ▶ Ver video
+            </a>
+
+        </div>
+    </article>
+
+</div>
+
+<!-- FRASE FINAL -->
+<div class="video-final">
+
+    <h3>💜 ¡El conocimiento comienza con la práctica!</h3>
+
+    <p>
+        Observa, aprende, experimenta y desarrolla
+        tus propias creaciones tecnológicas.
+    </p>
+
+    <strong>¡Con TINKERCAD puedes convertir tus ideas en realidad! 🚀</strong>
+
+</div>
+
+</section>
+
+
