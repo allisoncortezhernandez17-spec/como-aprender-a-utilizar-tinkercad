@@ -316,16 +316,17 @@ footer span { color: #ffd45e; padding: 0 8px; }
 
         <a href="#acceso">♟ <span>Acceso y creación<br>de una cuenta</span></a>
         <a href="#interfaz">▣ <span>Interfaz de Tinkercad</span></a>
-        <a href="#componentes">▦ <span>Componentes<br>electrónicos básicos</span></a>
+<a href="#arduino">〈/〉 <span>Programación de<br>Arduino en Tinkercad</span></a>
+ <a href="#trabajos3d">⬡ <span>Trabajos<br>en 3D</span></a>
+<a href="#errores">⚠ <span>Errores frecuentes y<br>cómo evitarlos</span></a>
         <a href="#conexion">⌁ <span>Conexión correcta<br>de un circuito</span></a>
         <a href="#simulacion">▶ <span>Simulación de circuitos</span></a>
-        <a href="#arduino">〈/〉 <span>Programación de<br>Arduino en Tinkercad</span></a>
-        <a href="#errores">⚠ <span>Errores frecuentes y<br>cómo evitarlos</span></a>
         <a href="#ventajas">★ <span>Ventajas de utilizar<br>Tinkercad</span></a>
         <a href="#ejemplo">⬡ <span>Ejemplo práctico<br>de un circuito</span></a>
+        
         <a href="#conclusion">⚑ <span>Conclusión</span></a>
-        <a href="#videos">▣ <span>Videos referenciales</span></a>
-      </nav>
+
+              </nav>
       <div class="gears">⚙ ⚙</div>
     </aside>
 
@@ -333,13 +334,13 @@ footer span { color: #ffd45e; padding: 0 8px; }
 <main>
 
 <!-- =========================================
-     BIENVENIDA - TINKERLAB 3D
+     BIENVENIDA - TINKERCAD 3D
 ========================================= -->
 
 <section class="welcome" id="inicio">
 
     <div class="welcome-copy">
-        <span class="welcome-label">💜 BIENVENIDO A TINKERLAB 3D</span>
+        <span class="welcome-label">💜 BIENVENIDO A TINKERCAD/span>
 
         <h2>
             ¡Bienvenidos al mundo
@@ -880,7 +881,7 @@ footer span { color: #ffd45e; padding: 0 8px; }
     
 
 <!-- ==========================================
-     TINKERLAB 3D - INFORMACIÓN GENERAL
+     TINKERCAD 3D FORMACIÓN GENERAL
 ========================================== -->
 
 <section class="tinker-informacion" id="que-es">
@@ -2963,13 +2964,11 @@ function evaluarInterfazTinker() {
      <script>
 
 
+
 <!-- ==========================================
      4. COMPONENTES ELECTRÓNICOS BÁSICOS
-     TINKERCAD
+     TINKERCAD 3D
 ========================================== -->
-<section class="panel" id="componentes">
- <div class="section-componentes"><div class=componentes">▦ <span>Componentes<br>electrónicos básicos</span></a>
-
 
 <section class="componentes-tinker" id="componentes">
 
@@ -2989,8 +2988,6 @@ function evaluarInterfazTinker() {
     box-sizing: border-box;
 }
 
-/* ENCABEZADO */
-
 .comp-header {
     display: flex;
     align-items: center;
@@ -3000,16 +2997,6 @@ function evaluarInterfazTinker() {
     border-radius: 20px;
     background: linear-gradient(120deg,#63258f,#a65bd0,#c48ae9);
     color: white;
-    position: relative;
-    overflow: hidden;
-}
-
-.comp-header::after {
-    content: "⚡";
-    position: absolute;
-    right: 20px;
-    font-size: 85px;
-    opacity: .13;
 }
 
 .comp-icon {
@@ -3018,8 +3005,7 @@ function evaluarInterfazTinker() {
     min-width: 65px;
     display: grid;
     place-items: center;
-    background: rgba(255,255,255,.2);
-    border: 1px solid rgba(255,255,255,.4);
+    background: #ffffff30;
     border-radius: 19px;
     font-size: 34px;
 }
@@ -3044,8 +3030,6 @@ function evaluarInterfazTinker() {
     color: #f6eaff;
 }
 
-/* INTRODUCCIÓN */
-
 .comp-intro {
     display: flex;
     align-items: center;
@@ -3054,13 +3038,16 @@ function evaluarInterfazTinker() {
     padding: 23px;
     border-radius: 18px;
     background: white;
-    border: 1px solid #ead7f7;
     line-height: 1.8;
 }
 
-.comp-intro h3 {
+.comp-intro h3,
+.comp-titulo,
+.comp-card h3,
+.comp-funcion h3,
+.comp-recomendaciones h3,
+.comp-evaluacion h3 {
     color: #7135a1;
-    margin-top: 0;
 }
 
 .comp-intro p {
@@ -3073,15 +3060,10 @@ function evaluarInterfazTinker() {
     font-size: 65px;
 }
 
-/* TÍTULOS */
-
 .comp-titulo {
-    color: #7135a1;
     margin: 32px 0 17px;
     font-size: 21px;
 }
-
-/* TARJETAS */
 
 .comp-grid {
     display: grid;
@@ -3091,19 +3073,15 @@ function evaluarInterfazTinker() {
 
 .comp-card {
     background: white;
-    border: 1px solid #ead8f7;
     border-radius: 19px;
     padding: 20px;
     text-align: center;
     transition: .3s;
-    position: relative;
-    overflow: hidden;
 }
 
 .comp-card:hover {
-    transform: translateY(-6px);
+    transform: translateY(-5px);
     box-shadow: 0 10px 22px #8749aa25;
-    border-color: #bd8add;
 }
 
 .comp-numero {
@@ -3128,7 +3106,6 @@ function evaluarInterfazTinker() {
 }
 
 .comp-card h3 {
-    color: #7135a1;
     font-size: 18px;
     margin: 10px 0;
 }
@@ -3139,8 +3116,6 @@ function evaluarInterfazTinker() {
     line-height: 1.7;
     min-height: 65px;
 }
-
-/* BOTONES */
 
 .comp-boton {
     display: inline-block;
@@ -3153,15 +3128,12 @@ function evaluarInterfazTinker() {
     font-weight: bold;
     font-size: 12px;
     cursor: pointer;
-    transition: .3s;
 }
 
 .comp-boton:hover {
     transform: translateY(-3px);
     box-shadow: 0 5px 14px #9c57c755;
 }
-
-/* INFORMACIÓN DESPLEGABLE */
 
 .comp-detalle {
     display: none;
@@ -3177,32 +3149,16 @@ function evaluarInterfazTinker() {
 
 .comp-detalle.mostrar {
     display: block;
-    animation: aparecerComp .35s ease;
 }
-
-@keyframes aparecerComp {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* INFORMACIÓN GENERAL */
 
 .comp-funcion,
 .comp-recomendaciones,
 .comp-evaluacion {
     margin-top: 25px;
     background: white;
-    border: 1px solid #ead8f7;
     padding: 23px;
     border-radius: 19px;
     line-height: 1.8;
-}
-
-.comp-funcion h3,
-.comp-recomendaciones h3,
-.comp-evaluacion h3 {
-    color: #7135a1;
-    margin-top: 0;
 }
 
 .comp-funcion p {
@@ -3218,8 +3174,6 @@ function evaluarInterfazTinker() {
     padding: 6px 0;
     font-size: 14px;
 }
-
-/* EVALUACIÓN */
 
 .comp-pregunta {
     background: #f7efff;
@@ -3255,8 +3209,6 @@ function evaluarInterfazTinker() {
     text-align: center;
 }
 
-/* CONCLUSIÓN */
-
 .comp-final {
     background: linear-gradient(120deg,#63258f,#a65bd0);
     color: white;
@@ -3274,8 +3226,6 @@ function evaluarInterfazTinker() {
 .comp-final p {
     font-size: 14px;
 }
-
-/* RESPONSIVE */
 
 @media(max-width:850px) {
     .comp-grid {
@@ -3296,16 +3246,8 @@ function evaluarInterfazTinker() {
         padding: 16px;
     }
 
-    .comp-header h2 {
-        font-size: 18px;
-    }
-
     .comp-intro span {
         font-size: 40px;
-    }
-
-    .comp-intro {
-        align-items: flex-start;
     }
 }
 </style>
@@ -3337,9 +3279,9 @@ function evaluarInterfazTinker() {
     <span>💡</span>
 </div>
 
-<!-- COMPONENTES -->
-
 <h3 class="comp-titulo">✨ Principales componentes electrónicos</h3>
+
+<!-- TARJETAS -->
 
 <div class="comp-grid">
 
@@ -3348,7 +3290,7 @@ function evaluarInterfazTinker() {
         <div class="emoji">〰️</div>
         <h3>Resistencia</h3>
         <p>Limita el paso de la corriente eléctrica y protege otros componentes.</p>
-        <button class="comp-boton" onclick="mostrarCompTinker(1)">Ver información +</button>
+        <button type="button" class="comp-boton" onclick="mostrarCompTinker(1)">Ver información +</button>
         <div class="comp-detalle" id="comp-detalle-1">
             La resistencia reduce o limita la corriente eléctrica.
             Se utiliza principalmente para proteger los LED y
@@ -3361,7 +3303,7 @@ function evaluarInterfazTinker() {
         <div class="emoji">🔴</div>
         <h3>LED</h3>
         <p>Produce luz cuando circula corriente eléctrica a través de él.</p>
-        <button class="comp-boton" onclick="mostrarCompTinker(2)">Ver información +</button>
+        <button type="button" class="comp-boton" onclick="mostrarCompTinker(2)">Ver información +</button>
         <div class="comp-detalle" id="comp-detalle-2">
             El LED es un diodo emisor de luz. Tiene dos terminales:
             ánodo (positivo) y cátodo (negativo). Se utiliza para
@@ -3374,7 +3316,7 @@ function evaluarInterfazTinker() {
         <div class="emoji">▤</div>
         <h3>Protoboard</h3>
         <p>Permite conectar componentes sin necesidad de soldarlos.</p>
-        <button class="comp-boton" onclick="mostrarCompTinker(3)">Ver información +</button>
+        <button type="button" class="comp-boton" onclick="mostrarCompTinker(3)">Ver información +</button>
         <div class="comp-detalle" id="comp-detalle-3">
             Es una placa de pruebas que facilita construir y
             modificar circuitos electrónicos. Sus conexiones
@@ -3387,7 +3329,7 @@ function evaluarInterfazTinker() {
         <div class="emoji">🔌</div>
         <h3>Arduino</h3>
         <p>Placa electrónica que permite controlar circuitos mediante programación.</p>
-        <button class="comp-boton" onclick="mostrarCompTinker(4)">Ver información +</button>
+        <button type="button" class="comp-boton" onclick="mostrarCompTinker(4)">Ver información +</button>
         <div class="comp-detalle" id="comp-detalle-4">
             Arduino es una plataforma electrónica programable.
             Puede recibir información de sensores y controlar
@@ -3400,7 +3342,7 @@ function evaluarInterfazTinker() {
         <div class="emoji">〰️</div>
         <h3>Cables de conexión</h3>
         <p>Unen los componentes y transportan señales eléctricas.</p>
-        <button class="comp-boton" onclick="mostrarCompTinker(5)">Ver información +</button>
+        <button type="button" class="comp-boton" onclick="mostrarCompTinker(5)">Ver información +</button>
         <div class="comp-detalle" id="comp-detalle-5">
             Los cables conectan los diferentes elementos del circuito.
             Permiten transmitir alimentación eléctrica y señales
@@ -3413,7 +3355,7 @@ function evaluarInterfazTinker() {
         <div class="emoji">👀</div>
         <h3>Sensor</h3>
         <p>Detecta cambios del entorno, como luz, temperatura o distancia.</p>
-        <button class="comp-boton" onclick="mostrarCompTinker(6)">Ver información +</button>
+        <button type="button" class="comp-boton" onclick="mostrarCompTinker(6)">Ver información +</button>
         <div class="comp-detalle" id="comp-detalle-6">
             Los sensores recopilan información del entorno.
             Arduino puede utilizar estos datos para ejecutar
@@ -3510,7 +3452,7 @@ function evaluarInterfazTinker() {
 
 </section>
 
-<!-- JAVASCRIPT -->
+<!-- JAVASCRIPT DE COMPONENTES -->
 
 <script>
 function mostrarCompTinker(numero) {
@@ -3558,16 +3500,12 @@ function calificarCompTinker() {
         (puntos === 3
             ? "🏆 ¡Excelente trabajo!"
             : "👏 ¡Sigue practicando y aprendiendo!");
-    
-    formulario.addEventListener("reset", function() {
-        resultado.style.display = "none";
-    }, {once:true});
 }
+
+document.getElementById("quizComponentes").addEventListener("reset", function() {
+    document.getElementById("resultadoCompTinker").style.display = "none";
+});
 </script>
-
-
-</html>
-
 
   <section class="conexion">
 <section id="conexion" class="conexion-tinker">
@@ -3900,6 +3838,637 @@ function calificar() {
 }
 </script>
 </section>
+
+<!-- ==========================================
+     10. CONEXIÓN CORRECTA DE UN CIRCUITO
+     TINKERLAB 3D
+========================================== -->
+
+<section class="conexion-tinker" id="conexion">
+
+    <!-- ENCABEZADO -->
+    <div class="ct-header">
+        <div class="ct-icono">🔌</div>
+        <div>
+            <span class="ct-etiqueta">APRENDE ELECTRÓNICA</span>
+            <h2>10. Conexión correcta de un circuito</h2>
+            <p>Conoce cómo conectar los componentes electrónicos correctamente.</p>
+        </div>
+    </div>
+
+    <!-- INTRODUCCIÓN -->
+    <div class="ct-intro">
+        <div>
+            <h3>⚡ ¡Conecta y crea!</h3>
+            <p>
+                La conexión correcta de un circuito electrónico
+                consiste en unir adecuadamente sus componentes
+                mediante cables conductores, respetando la
+                polaridad, las entradas y las salidas. En Tinkercad
+                podemos practicar estas conexiones antes de
+                construir un circuito físico.
+            </p>
+        </div>
+        <span>🔋</span>
+    </div>
+
+    <!-- COMPONENTES -->
+    <h3 class="ct-titulo">🧩 Componentes principales</h3>
+
+    <div class="ct-grid">
+
+        <div class="ct-card">
+            <span>🔋</span>
+            <h3>Fuente de energía</h3>
+            <p>
+                Proporciona la energía eléctrica necesaria
+                para que funcione el circuito.
+            </p>
+        </div>
+
+        <div class="ct-card">
+            <span>🔗</span>
+            <h3>Cables conductores</h3>
+            <p>
+                Permiten conectar los componentes y
+                establecer el recorrido de la corriente.
+            </p>
+        </div>
+
+        <div class="ct-card">
+            <span>⚙️</span>
+            <h3>Resistencias</h3>
+            <p>
+                Limitan la corriente eléctrica y ayudan
+                a proteger los componentes.
+            </p>
+        </div>
+
+        <div class="ct-card">
+            <span>💡</span>
+            <h3>LED</h3>
+            <p>
+                Es un componente que emite luz cuando
+                recibe corriente en la dirección adecuada.
+            </p>
+        </div>
+
+        <div class="ct-card">
+            <span>🧠</span>
+            <h3>Arduino UNO</h3>
+            <p>
+                Es una placa programable que permite
+                controlar diferentes componentes electrónicos.
+            </p>
+        </div>
+
+        <div class="ct-card">
+            <span>🟪</span>
+            <h3>Protoboard</h3>
+            <p>
+                Permite realizar conexiones de circuitos
+                sin necesidad de soldar.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- PASOS -->
+    <h3 class="ct-titulo">🛠️ Pasos para realizar una conexión correcta</h3>
+
+    <div class="ct-pasos">
+
+        <div class="ct-paso">
+            <span>01</span>
+            <div>
+                <h3>Seleccionar los componentes</h3>
+                <p>
+                    Identifica los elementos que utilizarás,
+                    como Arduino, LED, resistencias y cables.
+                </p>
+            </div>
+        </div>
+
+        <div class="ct-paso">
+            <span>02</span>
+            <div>
+                <h3>Ubicar los componentes</h3>
+                <p>
+                    Organiza los elementos dentro del espacio
+                    de trabajo de Tinkercad.
+                </p>
+            </div>
+        </div>
+
+        <div class="ct-paso">
+            <span>03</span>
+            <div>
+                <h3>Realizar las conexiones</h3>
+                <p>
+                    Une los componentes siguiendo el esquema
+                    eléctrico y las indicaciones de cada terminal.
+                </p>
+            </div>
+        </div>
+
+        <div class="ct-paso">
+            <span>04</span>
+            <div>
+                <h3>Revisar la polaridad</h3>
+                <p>
+                    Comprueba las terminales positivas y negativas
+                    cuando el componente tenga polaridad.
+                </p>
+            </div>
+        </div>
+
+        <div class="ct-paso">
+            <span>05</span>
+            <div>
+                <h3>Verificar las conexiones</h3>
+                <p>
+                    Revisa que los cables estén conectados
+                    en los puntos correspondientes y que no
+                    existan conexiones incorrectas.
+                </p>
+            </div>
+        </div>
+
+        <div class="ct-paso">
+            <span>06</span>
+            <div>
+                <h3>Iniciar la simulación</h3>
+                <p>
+                    Ejecuta la simulación en Tinkercad para
+                    comprobar el funcionamiento del circuito.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- RECOMENDACIONES -->
+    <div class="ct-recomendaciones">
+        <h3>💡 Recomendaciones importantes</h3>
+
+        <ul>
+            <li>Utilizar una resistencia adecuada para proteger el LED.</li>
+            <li>Comprobar las conexiones antes de iniciar la simulación.</li>
+            <li>Identificar correctamente los terminales positivos y negativos.</li>
+            <li>Evitar conexiones que provoquen cortocircuitos.</li>
+            <li>Organizar los cables para facilitar la comprensión del circuito.</li>
+        </ul>
+    </div>
+
+    <!-- VIDEOS -->
+    <div class="ct-videos">
+
+        <div class="ct-videos-header">
+            <span>🎬</span>
+            <div>
+                <h3>Videos educativos: conexiones de circuitos</h3>
+                <p>
+                    Aprende mediante tutoriales prácticos
+                    sobre conexiones electrónicas en Tinkercad.
+                </p>
+            </div>
+        </div>
+
+        <div class="ct-videos-grid">
+
+            <!-- VIDEO 1 -->
+            <article class="ct-video-card">
+                <div class="ct-video">
+                    <iframe
+                        src="https://www.youtube.com/embed?listType=search&list=como%20conectar%20circuitos%20en%20Tinkercad"
+                        title="Conexión de circuitos en Tinkercad"
+                        loading="lazy"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="ct-video-info">
+                    <span>VIDEO 01</span>
+                    <h4>Conexiones básicas en Tinkercad</h4>
+                    <p>
+                        Aprende a colocar componentes y unirlos
+                        correctamente mediante cables.
+                    </p>
+                </div>
+            </article>
+
+            <!-- VIDEO 2 -->
+            <article class="ct-video-card">
+                <div class="ct-video">
+                    <iframe
+                        src="https://www.youtube.com/embed?listType=search&list=conectar%20Arduino%20UNO%20protoboard%20Tinkercad"
+                        title="Conexión Arduino y protoboard"
+                        loading="lazy"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="ct-video-info">
+                    <span>VIDEO 02</span>
+                    <h4>Conexión de Arduino y protoboard</h4>
+                    <p>
+                        Descubre cómo organizar los componentes
+                        y realizar conexiones en una protoboard.
+                    </p>
+                </div>
+            </article>
+
+            <!-- VIDEO 3 -->
+            <article class="ct-video-card">
+                <div class="ct-video">
+                    <iframe
+                        src="https://www.youtube.com/embed?listType=search&list=conectar%20LED%20resistencia%20Arduino%20Tinkercad"
+                        title="Conexión de LED y resistencia"
+                        loading="lazy"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="ct-video-info">
+                    <span>VIDEO 03</span>
+                    <h4>Conexión de LED y resistencia</h4>
+                    <p>
+                        Conoce cómo conectar un LED y una resistencia
+                        en un circuito electrónico.
+                    </p>
+                </div>
+            </article>
+
+            <!-- VIDEO 4 -->
+            <article class="ct-video-card">
+                <div class="ct-video">
+                    <iframe
+                        src="https://www.youtube.com/embed?listType=search&list=proyecto%20circuito%20Arduino%20Tinkercad%20paso%20a%20paso"
+                        title="Proyecto electrónico en Tinkercad"
+                        loading="lazy"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="ct-video-info">
+                    <span>VIDEO 04</span>
+                    <h4>Proyecto electrónico paso a paso</h4>
+                    <p>
+                        Observa cómo realizar un circuito completo
+                        y comprobar su funcionamiento.
+                    </p>
+                </div>
+            </article>
+
+        </div>
+    </div>
+
+    <!-- CONCLUSIÓN -->
+    <div class="ct-conclusion">
+        <span>🎓</span>
+        <div>
+            <h3>¡Una buena conexión permite un circuito funcional!</h3>
+            <p>
+                Realizar conexiones correctas es fundamental para
+                el funcionamiento de cualquier proyecto electrónico.
+                Tinkercad facilita este aprendizaje mediante la
+                práctica y la simulación virtual.
+            </p>
+            <strong>¡Conecta, aprende y crea con TINKERLAB 3D! 💜</strong>
+        </div>
+    </div>
+
+</section>
+
+<style>
+
+/* CONTENEDOR */
+.conexion-tinker {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #40215f;
+    background: linear-gradient(145deg,#ffffff,#f7efff);
+    padding: 28px;
+    margin: 30px 0;
+    border-radius: 25px;
+    box-shadow: 0 7px 22px #7c42a51a;
+}
+
+/* ENCABEZADO */
+.ct-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 23px;
+}
+
+.ct-icono {
+    background: linear-gradient(135deg,#b65be1,#7135a5);
+    color: white;
+    padding: 17px;
+    border-radius: 18px;
+    font-size: 30px;
+}
+
+.ct-etiqueta {
+    color: #a15ac8;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.ct-header h2 {
+    color: #542477;
+    margin: 5px 0;
+    font-size: 24px;
+}
+
+.ct-header p {
+    color: #806b92;
+    margin: 0;
+    font-size: 13px;
+}
+
+/* INTRODUCCIÓN */
+.ct-intro {
+    background: linear-gradient(120deg,#7139a5,#ad65d4);
+    color: white;
+    padding: 24px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    line-height: 1.7;
+}
+
+.ct-intro h3 {
+    color: white;
+    margin-top: 0;
+}
+
+.ct-intro p {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.ct-intro span {
+    font-size: 55px;
+}
+
+/* TÍTULOS */
+.ct-titulo {
+    color: #7139a5;
+    font-size: 21px;
+    margin: 30px 0 18px;
+}
+
+/* COMPONENTES */
+.ct-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 15px;
+}
+
+.ct-card {
+    background: white;
+    padding: 21px 15px;
+    border-radius: 18px;
+    text-align: center;
+    transition: .3s;
+}
+
+.ct-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #8545a52c;
+}
+
+.ct-card span {
+    font-size: 37px;
+}
+
+.ct-card h3 {
+    color: #7135a1;
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+.ct-card p {
+    color: #806d90;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* PASOS */
+.ct-pasos {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px;
+}
+
+.ct-paso {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    background: white;
+    padding: 17px;
+    border-radius: 16px;
+    transition: .3s;
+}
+
+.ct-paso:hover {
+    background: #f3e8fc;
+    transform: translateY(-3px);
+}
+
+.ct-paso > span {
+    background: linear-gradient(135deg,#b65be1,#7135a5);
+    color: white;
+    padding: 11px;
+    border-radius: 11px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.ct-paso h3 {
+    color: #7135a1;
+    font-size: 15px;
+    margin: 0 0 7px;
+}
+
+.ct-paso p {
+    color: #806d90;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* RECOMENDACIONES */
+.ct-recomendaciones {
+    background: linear-gradient(145deg,#fff,#faf5ff);
+    padding: 23px;
+    border-radius: 18px;
+    margin-top: 27px;
+}
+
+.ct-recomendaciones h3 {
+    color: #7135a1;
+    margin-top: 0;
+}
+
+.ct-recomendaciones ul {
+    color: #806d90;
+    line-height: 1.9;
+    padding-left: 21px;
+    font-size: 14px;
+}
+
+/* VIDEOS */
+.ct-videos {
+    margin-top: 30px;
+}
+
+.ct-videos-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: linear-gradient(120deg,#ead8fa,#f4eaff);
+    padding: 19px;
+    border-radius: 17px;
+    margin-bottom: 18px;
+}
+
+.ct-videos-header > span {
+    font-size: 35px;
+}
+
+.ct-videos-header h3 {
+    color: #642b91;
+    margin: 0 0 6px;
+}
+
+.ct-videos-header p {
+    color: #806b92;
+    margin: 0;
+    font-size: 13px;
+}
+
+.ct-videos-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 19px;
+}
+
+.ct-video-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px #75439c18;
+    transition: .3s;
+}
+
+.ct-video-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 23px #75439c30;
+}
+
+.ct-video {
+    width: 100%;
+    aspect-ratio: 16/9;
+    position: relative;
+    background: #29163d;
+}
+
+.ct-video iframe {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    border: none;
+}
+
+.ct-video-info {
+    padding: 19px;
+}
+
+.ct-video-info > span {
+    background: #f0e0fc;
+    color: #783ca5;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.ct-video-info h4 {
+    color: #68338f;
+    font-size: 16px;
+    margin: 13px 0 8px;
+}
+
+.ct-video-info p {
+    color: #806b92;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* CONCLUSIÓN */
+.ct-conclusion {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    background: linear-gradient(120deg,#ead7fb,#f8eaff);
+    padding: 22px;
+    border-radius: 18px;
+    margin-top: 27px;
+}
+
+.ct-conclusion > span {
+    font-size: 39px;
+}
+
+.ct-conclusion h3 {
+    color: #65328c;
+    margin: 0 0 9px;
+}
+
+.ct-conclusion p {
+    color: #725c85;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.ct-conclusion strong {
+    color: #7135a1;
+}
+
+/* RESPONSIVE */
+@media(max-width:700px) {
+    .ct-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .ct-pasos,
+    .ct-videos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .conexion-tinker {
+        padding: 16px;
+    }
+
+    .ct-header h2 {
+        font-size: 19px;
+    }
+
+    .ct-intro span {
+        font-size: 38px;
+    }
+}
+
+@media(max-width:450px) {
+    .ct-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
 
 <!-- ==========================================
      6. SIMULACIÓN DE CIRCUITOS
@@ -4491,6 +5060,338 @@ function calificar() {
 </script>
 </section>
       
+<!-- ==========================================
+     VIDEOS DE SIMULACIÓN DE CIRCUITOS
+  
+========================================== -->
+
+<section class="videos-circuitos" id="videos">
+
+    <div class="vc-header">
+        <div class="vc-icono"></div>
+        <div>
+            <span class="vc-etiqueta"></span>
+            <h2> Videos de simulación de circuitos</h2>
+            <p>Observa, aprende y crea tus propios circuitos electrónicos.</p>
+        </div>
+    </div>
+
+    <div class="vc-intro">
+        <div>
+            <h3>⚡ ¡Aprende simulando!</h3>
+            <p>
+                En esta sección encontrarás videos educativos que
+                explican cómo construir, conectar y simular circuitos
+                electrónicos utilizando Tinkercad. Observa cada
+                procedimiento y pon en práctica lo aprendido.
+            </p>
+        </div>
+        <span>🤖</span>
+    </div>
+
+    <h3 class="vc-titulo">📺 Tutoriales de simulación</h3>
+
+    <div class="vc-grid">
+
+        <!-- VIDEO 1 -->
+        <article class="vc-card">
+            <div class="vc-video">
+                <iframe
+                    src="https://www.youtube.com/embed?listType=search&list=simulacion%20de%20circuitos%20en%20Tinkercad"
+                    title="Simulación de circuitos en Tinkercad"
+                    loading="lazy"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="vc-contenido">
+                <span class="vc-numero">TUTORIAL 01</span>
+                <h3>Simulación de circuitos básicos</h3>
+                <p>
+                    Aprende a crear circuitos electrónicos,
+                    colocar componentes y utilizar el simulador
+                    de Tinkercad.
+                </p>
+            </div>
+        </article>
+
+        <!-- VIDEO 2 -->
+        <article class="vc-card">
+            <div class="vc-video">
+                <iframe
+                    src="https://www.youtube.com/embed?listType=search&list=circuito%20LED%20Arduino%20Tinkercad%20simulacion"
+                    title="Circuito LED con Arduino en Tinkercad"
+                    loading="lazy"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="vc-contenido">
+                <span class="vc-numero">TUTORIAL 02</span>
+                <h3>Simulación de un LED con Arduino</h3>
+                <p>
+                    Descubre cómo conectar una resistencia,
+                    un LED y una placa Arduino para comprobar
+                    su funcionamiento.
+                </p>
+            </div>
+        </article>
+
+        <!-- VIDEO 3 -->
+        <article class="vc-card">
+            <div class="vc-video">
+                <iframe
+                    src="https://www.youtube.com/embed?listType=search&list=protoboard%20circuito%20electronico%20Tinkercad"
+                    title="Conexiones en protoboard con Tinkercad"
+                    loading="lazy"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="vc-contenido">
+                <span class="vc-numero">TUTORIAL 03</span>
+                <h3>Conexión de componentes electrónicos</h3>
+                <p>
+                    Aprende a utilizar la protoboard,
+                    conectar cables y organizar los
+                    componentes de un circuito.
+                </p>
+            </div>
+        </article>
+
+        <!-- VIDEO 4 -->
+        <article class="vc-card">
+            <div class="vc-video">
+                <iframe
+                    src="https://www.youtube.com/embed?listType=search&list=proyectos%20de%20circuitos%20Arduino%20Tinkercad"
+                    title="Proyectos de circuitos Arduino en Tinkercad"
+                    loading="lazy"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="vc-contenido">
+                <span class="vc-numero">TUTORIAL 04</span>
+                <h3>Proyecto práctico con Arduino</h3>
+                <p>
+                    Conoce cómo realizar un proyecto electrónico,
+                    ejecutar la simulación y observar los resultados.
+                </p>
+            </div>
+        </article>
+
+    </div>
+
+    <div class="vc-final">
+        <span>💜</span>
+        <div>
+            <h3>¡Es hora de experimentar!</h3>
+            <p>
+                Utiliza estos tutoriales como guía para desarrollar
+                tus propios proyectos. Recuerda que puedes realizar
+                pruebas, corregir conexiones y mejorar tus circuitos
+                antes de construirlos físicamente.
+            </p>
+        </div>
+    </div>
+
+</section>
+
+<style>
+/* CONTENEDOR */
+.videos-circuitos {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #40215f;
+    background: linear-gradient(145deg,#ffffff,#f7efff);
+    padding: 28px;
+    margin: 30px 0;
+    border-radius: 25px;
+    box-shadow: 0 7px 22px #7c42a51a;
+}
+
+/* ENCABEZADO */
+.vc-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 23px;
+}
+
+.vc-icono {
+    background: linear-gradient(135deg,#b65be1,#7135a5);
+    color: white;
+    padding: 17px;
+    border-radius: 18px;
+    font-size: 30px;
+}
+
+.vc-etiqueta {
+    color: #a15ac8;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.vc-header h2 {
+    color: #542477;
+    margin: 5px 0;
+    font-size: 24px;
+}
+
+.vc-header p {
+    color: #806b92;
+    margin: 0;
+    font-size: 13px;
+}
+
+/* INTRODUCCIÓN */
+.vc-intro {
+    background: linear-gradient(120deg,#7139a5,#ad65d4);
+    color: white;
+    padding: 24px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    line-height: 1.7;
+}
+
+.vc-intro h3 {
+    margin-top: 0;
+    color: white;
+}
+
+.vc-intro p {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.vc-intro span {
+    font-size: 55px;
+}
+
+/* TÍTULO */
+.vc-titulo {
+    color: #7139a5;
+    font-size: 21px;
+    margin: 30px 0 18px;
+}
+
+/* CUADRÍCULA */
+.vc-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+}
+
+/* TARJETAS */
+.vc-card {
+    background: white;
+    border-radius: 19px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px #75439c18;
+    transition: .3s;
+}
+
+.vc-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 23px #75439c30;
+}
+
+/* REPRODUCTOR */
+.vc-video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #29163d;
+}
+
+.vc-video iframe {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    border: none;
+}
+
+/* TEXTO */
+.vc-contenido {
+    padding: 20px;
+}
+
+.vc-numero {
+    display: inline-block;
+    background: #f0e0fc;
+    color: #783ca5;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.vc-contenido h3 {
+    color: #68338f;
+    font-size: 17px;
+    margin: 12px 0 8px;
+}
+
+.vc-contenido p {
+    color: #806b92;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* CONCLUSIÓN */
+.vc-final {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: linear-gradient(120deg,#ead7fb,#f8eaff);
+    padding: 21px;
+    border-radius: 17px;
+    margin-top: 25px;
+}
+
+.vc-final > span {
+    font-size: 38px;
+}
+
+.vc-final h3 {
+    color: #65328c;
+    margin: 0 0 8px;
+}
+
+.vc-final p {
+    color: #725c85;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* RESPONSIVE */
+@media(max-width:650px) {
+
+    .vc-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .videos-circuitos {
+        padding: 16px;
+    }
+
+    .vc-header h2 {
+        font-size: 19px;
+    }
+
+    .vc-intro span {
+        font-size: 38px;
+    }
+}
+</style>
+
 <section class="seccion-arduino">
     <div class="titulo-arduino">
 
@@ -5137,6 +6038,385 @@ function copyArduinoCode() {
     });
 }
 </script>
+
+<!-- ==========================================
+      VIDEOS DE PROGRAMACIÓN DE ARDUINO
+ 
+========================================== -->
+
+<section class="videos-programacion" id="videos-programacion">
+
+    <div class="vp-header">
+        <div class="vp-icono"></div>
+        <div>
+            <span class="vp-etiqueta"></span>
+            <h2>Videos de programación de Arduino</h2>
+            <p>Descubre cómo programar Arduino utilizando Tinkercad.</p>
+        </div>
+    </div>
+
+    <!-- INTRODUCCIÓN -->
+    <div class="vp-intro">
+        <div>
+            <h3>🚀 ¡Dale vida a tus proyectos!</h3>
+            <p>
+                Aprende a programar una placa Arduino mediante
+                instrucciones, bloques de código y lenguaje C++.
+                Con estos tutoriales podrás comprender cómo controlar
+                componentes electrónicos y desarrollar proyectos
+                tecnológicos en Tinkercad.
+            </p>
+        </div>
+        <span>🤖</span>
+    </div>
+
+    <h3 class="vp-titulo">📚 Biblioteca de programación</h3>
+
+    <div class="vp-grid">
+
+        <!-- VIDEO 1 -->
+        <article class="vp-card">
+            <div class="vp-video">
+                <iframe
+                    src="https://www.youtube.com/embed?listType=search&list=programacion%20Arduino%20desde%20cero%20Tinkercad"
+                    title="Introducción a la programación Arduino"
+                    loading="lazy"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="vp-contenido">
+                <span class="vp-numero">VIDEO 01</span>
+                <h3>Introducción a Arduino</h3>
+                <p>
+                    Conoce qué es Arduino, cómo funciona su
+                    programación y cuáles son sus principales
+                    instrucciones.
+                </p>
+            </div>
+        </article>
+
+        <!-- VIDEO 2 -->
+        <article class="vp-card">
+            <div class="vp-video">
+                <iframe
+                    src="https://www.youtube.com/embed?listType=search&list=programacion%20por%20bloques%20Arduino%20Tinkercad"
+                    title="Programación por bloques en Tinkercad"
+                    loading="lazy"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="vp-contenido">
+                <span class="vp-numero">VIDEO 02</span>
+                <h3>Programación por bloques</h3>
+                <p>
+                    Aprende a utilizar bloques visuales para
+                    crear instrucciones y controlar circuitos
+                    electrónicos.
+                </p>
+            </div>
+        </article>
+
+        <!-- VIDEO 3 -->
+        <article class="vp-card">
+            <div class="vp-video">
+                <iframe
+                    src="https://www.youtube.com/embed?listType=search&list=codigo%20C%2B%2B%20Arduino%20Tinkercad%20circuitos"
+                    title="Código C++ en Arduino Tinkercad"
+                    loading="lazy"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="vp-contenido">
+                <span class="vp-numero">VIDEO 03</span>
+                <h3>Programación con código C++</h3>
+                <p>
+                    Descubre cómo escribir instrucciones utilizando
+                    las funciones setup(), loop(), pinMode()
+                    y digitalWrite().
+                </p>
+            </div>
+        </article>
+
+        <!-- VIDEO 4 -->
+        <article class="vp-card">
+            <div class="vp-video">
+                <iframe
+                    src="https://www.youtube.com/embed?listType=search&list=Arduino%20Tinkercad%20programar%20LED%20sensor%20proyecto"
+                    title="Proyectos de programación Arduino"
+                    loading="lazy"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="vp-contenido">
+                <span class="vp-numero">VIDEO 04</span>
+                <h3>Programación de LED y sensores</h3>
+                <p>
+                    Aprende a crear programas para controlar
+                    luces LED, sensores y otros componentes
+                    electrónicos.
+                </p>
+            </div>
+        </article>
+
+    </div>
+
+    <!-- INFORMACIÓN -->
+    <div class="vp-aprendizaje">
+        <span>🎓</span>
+        <div>
+            <h3>¿Qué aprenderás con estos videos?</h3>
+            <ul>
+                <li>Reconocer las instrucciones de Arduino.</li>
+                <li>Utilizar la programación por bloques.</li>
+                <li>Escribir códigos utilizando lenguaje C++.</li>
+                <li>Controlar componentes electrónicos.</li>
+                <li>Probar y corregir programas en Tinkercad.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- CONCLUSIÓN -->
+    <div class="vp-final">
+        <span>💜</span>
+        <div>
+            <h3>¡Programa, experimenta e innova!</h3>
+            <p>
+                La programación de Arduino en Tinkercad permite
+                desarrollar el pensamiento lógico, comprender
+                las instrucciones informáticas y crear proyectos
+                electrónicos de manera práctica e interactiva.
+            </p>
+        </div>
+    </div>
+
+</section>
+
+<style>
+
+/* CONTENEDOR */
+.videos-programacion {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #40215f;
+    background: linear-gradient(145deg,#ffffff,#f7efff);
+    padding: 28px;
+    margin: 30px 0;
+    border-radius: 25px;
+    box-shadow: 0 7px 22px #7c42a51a;
+}
+
+/* ENCABEZADO */
+.vp-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 23px;
+}
+
+.vp-icono {
+    background: linear-gradient(135deg,#b65be1,#7135a5);
+    color: white;
+    padding: 17px;
+    border-radius: 18px;
+    font-size: 30px;
+}
+
+.vp-etiqueta {
+    color: #a15ac8;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.vp-header h2 {
+    color: #542477;
+    margin: 5px 0;
+    font-size: 24px;
+}
+
+.vp-header p {
+    color: #806b92;
+    margin: 0;
+    font-size: 13px;
+}
+
+/* INTRODUCCIÓN */
+.vp-intro {
+    background: linear-gradient(120deg,#7139a5,#ad65d4);
+    color: white;
+    padding: 24px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    line-height: 1.7;
+}
+
+.vp-intro h3 {
+    color: white;
+    margin-top: 0;
+}
+
+.vp-intro p {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.vp-intro span {
+    font-size: 55px;
+}
+
+/* TÍTULO */
+.vp-titulo {
+    color: #7139a5;
+    font-size: 21px;
+    margin: 30px 0 18px;
+}
+
+/* CUADRÍCULA */
+.vp-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+}
+
+/* TARJETAS */
+.vp-card {
+    background: white;
+    border-radius: 19px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px #75439c18;
+    transition: .3s;
+}
+
+.vp-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 23px #75439c30;
+}
+
+/* VIDEOS */
+.vp-video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #29163d;
+}
+
+.vp-video iframe {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    border: none;
+}
+
+/* CONTENIDO */
+.vp-contenido {
+    padding: 20px;
+}
+
+.vp-numero {
+    display: inline-block;
+    background: #f0e0fc;
+    color: #783ca5;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.vp-contenido h3 {
+    color: #68338f;
+    font-size: 17px;
+    margin: 12px 0 8px;
+}
+
+.vp-contenido p {
+    color: #806b92;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* APRENDIZAJE */
+.vp-aprendizaje {
+    display: flex;
+    gap: 17px;
+    background: white;
+    padding: 22px;
+    border-radius: 18px;
+    margin-top: 27px;
+}
+
+.vp-aprendizaje > span {
+    font-size: 38px;
+}
+
+.vp-aprendizaje h3 {
+    color: #7139a5;
+    margin-top: 0;
+}
+
+.vp-aprendizaje ul {
+    padding-left: 20px;
+    color: #806b92;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+/* CONCLUSIÓN */
+.vp-final {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: linear-gradient(120deg,#ead7fb,#f8eaff);
+    padding: 21px;
+    border-radius: 17px;
+    margin-top: 22px;
+}
+
+.vp-final > span {
+    font-size: 38px;
+}
+
+.vp-final h3 {
+    color: #65328c;
+    margin: 0 0 8px;
+}
+
+.vp-final p {
+    color: #725c85;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* RESPONSIVE */
+@media(max-width:650px) {
+
+    .vp-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .videos-programacion {
+        padding: 16px;
+    }
+
+    .vp-header h2 {
+        font-size: 19px;
+    }
+
+    .vp-intro span {
+        font-size: 38px;
+    }
+}
+
+</style>
 
 <br>
 <br>
@@ -6995,6 +8275,692 @@ function apagarProyecto() {
       <section class="info-section" id="conclusion">
                 <p>
 
+
+<!-- ==========================================
+     TINKERCAD - TRABAJOS Y PROYECTOS 3D
+========================================== -->
+
+<section class="trabajos3d-tinker" id="trabajos3d">
+
+<style>
+
+/* ESTILOS GENERALES */
+
+.trabajos3d-tinker {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #472467;
+    margin: 25px 0;
+    scroll-margin-top: 100px;
+}
+
+.trabajos3d-tinker * {
+    box-sizing: border-box;
+}
+
+/* ENCABEZADOS */
+
+.trabajos3d-titulo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.trabajos3d-icono {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg,#c084fc,#7429a7);
+    color: white;
+    font-size: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 12px #a45bc044;
+}
+
+.trabajos3d-titulo h2 {
+    color: #602783;
+    font-size: 22px;
+    margin: 0;
+}
+
+.trabajos3d-etiqueta {
+    color: #a06cbd;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+}
+
+/* TARJETAS */
+
+.trabajos3d-card {
+    background: linear-gradient(145deg,#ffffff,#fbf5ff);
+    border: 1.5px solid #dfc3f1;
+    border-radius: 20px;
+    padding: 23px;
+    margin: 20px 0;
+    box-shadow: 0 5px 16px #a879bb19;
+    transition: .3s;
+}
+
+.trabajos3d-card:hover {
+    border-color: #bd83dd;
+    box-shadow: 0 9px 20px #a879bb35;
+    transform: translateY(-3px);
+}
+
+.trabajos3d-card p {
+    font-size: 14px;
+    line-height: 1.85;
+    color: #604c70;
+    text-align: justify;
+}
+
+/* INTRODUCCIÓN */
+
+.trabajos3d-intro {
+    background: linear-gradient(120deg,#f1e2ff,#fceafa);
+    padding: 20px;
+    border-radius: 16px;
+    border-left: 5px solid #a34dca;
+    line-height: 1.8;
+    color: #68427e;
+    font-size: 14px;
+}
+
+.trabajos3d-intro h3 {
+    color: #70349b;
+    margin-bottom: 10px;
+}
+
+/* SUBTÍTULOS */
+
+.trabajos3d-subtitulo {
+    color: #70349b;
+    font-size: 20px;
+    margin: 25px 0 13px;
+}
+
+/* CUADRÍCULA DE PROYECTOS */
+
+.trabajos3d-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 17px;
+    margin-top: 22px;
+}
+
+.trabajos3d-item {
+    position: relative;
+    background: white;
+    border: 1.5px solid #e5cef3;
+    border-radius: 19px;
+    padding: 21px 16px;
+    text-align: center;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.trabajos3d-item:hover {
+    transform: translateY(-7px);
+    background: #fcf7ff;
+    box-shadow: 0 8px 20px #a46cba33;
+    border-color: #bd83dd;
+}
+
+.trabajos3d-emoji {
+    display: block;
+    font-size: 39px;
+    margin: 15px 0;
+    transition: .3s;
+}
+
+.trabajos3d-item:hover .trabajos3d-emoji {
+    transform: scale(1.15);
+}
+
+.trabajos3d-item h3 {
+    font-size: 16px;
+    color: #75399b;
+    margin: 10px 0;
+}
+
+.trabajos3d-item p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #665473;
+    text-align: center;
+}
+
+/* PASOS */
+
+.trabajos3d-pasos {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 17px;
+    margin-top: 22px;
+}
+
+.trabajos3d-paso {
+    background: linear-gradient(145deg,#ffffff,#fbf5ff);
+    border: 1.5px solid #e5cef3;
+    border-radius: 19px;
+    padding: 20px 15px;
+    text-align: center;
+    transition: .3s;
+}
+
+.trabajos3d-paso:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #a46cba33;
+}
+
+.trabajos3d-numero {
+    width: 35px;
+    height: 35px;
+    margin: auto;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg,#c084fc,#7429a7);
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.trabajos3d-paso h3 {
+    color: #75399b;
+    font-size: 15px;
+    margin: 12px 0;
+}
+
+.trabajos3d-paso p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #665473;
+}
+
+/* CONSEJOS */
+
+.trabajos3d-consejos {
+    background: linear-gradient(135deg,#f2e4ff,#fceafa);
+    border: 1.5px solid #d9b9ed;
+    border-radius: 20px;
+    padding: 24px;
+    margin-top: 25px;
+}
+
+.trabajos3d-consejos h3 {
+    color: #70349b;
+    font-size: 20px;
+    margin-top: 0;
+}
+
+.trabajos3d-lista {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+}
+
+.trabajos3d-lista li {
+    background: white;
+    border-radius: 12px;
+    padding: 14px;
+    color: #624476;
+    font-size: 13px;
+    line-height: 1.6;
+    transition: .3s;
+}
+
+.trabajos3d-lista li:hover {
+    transform: translateX(4px);
+    background: #fffaff;
+}
+
+/* VIDEOS */
+
+.trabajos3d-videos {
+    margin-top: 28px;
+}
+
+.trabajos3d-videos-intro {
+    background: linear-gradient(120deg,#f1e2ff,#fceafa);
+    padding: 20px;
+    border-radius: 16px;
+    border-left: 5px solid #a34dca;
+    color: #68427e;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.trabajos3d-videos-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 17px;
+    margin-top: 20px;
+}
+
+.trabajos3d-video {
+    background: linear-gradient(145deg,#ffffff,#fbf5ff);
+    border: 1.5px solid #dfc3f1;
+    border-radius: 20px;
+    padding: 22px;
+    transition: .3s;
+}
+
+.trabajos3d-video:hover {
+    transform: translateY(-5px);
+    border-color: #bd83dd;
+    box-shadow: 0 9px 20px #a879bb35;
+}
+
+.trabajos3d-video-icono {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.trabajos3d-video h3 {
+    color: #70349b;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.trabajos3d-video p {
+    color: #665473;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.trabajos3d-video a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(120deg,#c084fc,#9333ea,#64219b);
+    color: white !important;
+    text-decoration: none !important;
+    padding: 12px 18px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: bold;
+    box-shadow: 0 5px 12px #9139bd44;
+    transition: .3s;
+}
+
+.trabajos3d-video a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 17px #9139bd66;
+}
+
+/* MENSAJE FINAL */
+
+.trabajos3d-final {
+    background: linear-gradient(125deg,#7636a5,#ad5ecb);
+    padding: 28px;
+    border-radius: 22px;
+    margin-top: 25px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 7px 18px #9254b644;
+}
+
+.trabajos3d-final span {
+    font-size: 38px;
+}
+
+.trabajos3d-final h3 {
+    color: white;
+    margin: 10px 0;
+}
+
+.trabajos3d-final p {
+    color: white;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px) {
+    .trabajos3d-grid,
+    .trabajos3d-pasos {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:480px) {
+    .trabajos3d-grid,
+    .trabajos3d-pasos,
+    .trabajos3d-videos-grid,
+    .trabajos3d-lista {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+
+<!-- ENCABEZADO -->
+
+<div class="trabajos3d-titulo">
+
+    <div class="trabajos3d-icono">🎨</div>
+
+    <div>
+        <div class="trabajos3d-etiqueta">
+         
+        </div>
+
+        <h2> Trabajos y Proyectos 3D</h2>
+    </div>
+
+</div>
+
+<!-- INTRODUCCIÓN -->
+
+<div class="trabajos3d-card">
+
+    <div class="trabajos3d-intro">
+        <h3>💜 ¡Descubre el mundo del diseño tridimensional!</h3>
+
+        Tinkercad es una herramienta que permite crear
+        diferentes objetos en tres dimensiones utilizando
+        figuras geométricas y herramientas de diseño.
+
+        Podemos construir modelos, modificar sus formas,
+        cambiar sus tamaños y combinar diferentes elementos
+        para obtener resultados creativos y originales.
+    </div>
+
+    <p style="margin-top:18px;">
+        Los trabajos 3D permiten transformar ideas en modelos
+        digitales que pueden visualizarse desde diferentes
+        ángulos. Esta actividad ayuda a desarrollar la
+        imaginación, la creatividad y las habilidades tecnológicas.
+    </p>
+
+</div>
+
+<!-- EJEMPLOS DE PROYECTOS -->
+
+<h3 class="trabajos3d-subtitulo">
+    ✨ Ejemplos de trabajos que podemos realizar
+</h3>
+
+<div class="trabajos3d-grid">
+
+    <div class="trabajos3d-item">
+        <span class="trabajos3d-emoji">🔑</span>
+        <h3>1. Llaveros personalizados</h3>
+        <p>
+            Podemos crear llaveros con nombres, letras,
+            figuras y formas personalizadas utilizando
+            las herramientas de diseño.
+        </p>
+    </div>
+
+    <div class="trabajos3d-item">
+        <span class="trabajos3d-emoji">🏠</span>
+        <h3>2. Casas en 3D</h3>
+        <p>
+            Permite construir viviendas con paredes,
+            puertas, ventanas y techos utilizando
+            figuras geométricas.
+        </p>
+    </div>
+
+    <div class="trabajos3d-item">
+        <span class="trabajos3d-emoji">🏆</span>
+        <h3>3. Trofeos y medallas</h3>
+        <p>
+            Podemos diseñar reconocimientos y medallas
+            con diferentes formas, tamaños y textos.
+        </p>
+    </div>
+
+    <div class="trabajos3d-item">
+        <span class="trabajos3d-emoji">🪑</span>
+        <h3>4. Muebles y objetos</h3>
+        <p>
+            Podemos representar mesas, sillas,
+            escritorios y objetos cotidianos
+            mediante modelos tridimensionales.
+        </p>
+    </div>
+
+    <div class="trabajos3d-item">
+        <span class="trabajos3d-emoji">🚗</span>
+        <h3>5. Vehículos en 3D</h3>
+        <p>
+            Es posible crear automóviles, aviones
+            y otros medios de transporte combinando
+            diferentes figuras.
+        </p>
+    </div>
+
+    <div class="trabajos3d-item">
+        <span class="trabajos3d-emoji">💍</span>
+        <h3>6. Accesorios y adornos</h3>
+        <p>
+            Podemos elaborar anillos, figuras decorativas
+            y otros objetos creativos con diseños originales.
+        </p>
+    </div>
+
+</div>
+
+<!-- PASOS PARA CREAR -->
+
+<h3 class="trabajos3d-subtitulo">
+    🛠️ ¿Cómo crear un proyecto 3D?
+</h3>
+
+<p style="font-size:14px;line-height:1.8;color:#604c70;">
+    Para realizar un diseño tridimensional en Tinkercad
+    debemos seguir una serie de pasos que nos permitirán
+    construir y organizar nuestro proyecto.
+</p>
+
+<div class="trabajos3d-pasos">
+
+    <div class="trabajos3d-paso">
+        <span class="trabajos3d-numero">01</span>
+        <span class="trabajos3d-emoji">🌐</span>
+        <h3>Ingresar</h3>
+        <p>
+            Abre Tinkercad e ingresa a la sección
+            de diseños 3D.
+        </p>
+    </div>
+
+    <div class="trabajos3d-paso">
+        <span class="trabajos3d-numero">02</span>
+        <span class="trabajos3d-emoji">➕</span>
+        <h3>Crear diseño</h3>
+        <p>
+            Selecciona la opción para crear
+            un nuevo diseño.
+        </p>
+    </div>
+
+    <div class="trabajos3d-paso">
+        <span class="trabajos3d-numero">03</span>
+        <span class="trabajos3d-emoji">🧊</span>
+        <h3>Elegir figuras</h3>
+        <p>
+            Selecciona cubos, cilindros, esferas
+            y otras formas.
+        </p>
+    </div>
+
+    <div class="trabajos3d-paso">
+        <span class="trabajos3d-numero">04</span>
+        <span class="trabajos3d-emoji">📐</span>
+        <h3>Modificar</h3>
+        <p>
+            Cambia las dimensiones, posiciones
+            y características de los objetos.
+        </p>
+    </div>
+
+    <div class="trabajos3d-paso">
+        <span class="trabajos3d-numero">05</span>
+        <span class="trabajos3d-emoji">🔗</span>
+        <h3>Agrupar figuras</h3>
+        <p>
+            Combina y organiza los elementos
+            para completar el diseño.
+        </p>
+    </div>
+
+    <div class="trabajos3d-paso">
+        <span class="trabajos3d-numero">06</span>
+        <span class="trabajos3d-emoji">💾</span>
+        <h3>Guardar proyecto</h3>
+        <p>
+            Guarda tu creación y exporta el modelo
+            si deseas utilizarlo fuera de Tinkercad.
+        </p>
+    </div>
+
+</div>
+
+<!-- IMPORTANCIA -->
+
+<div class="trabajos3d-consejos">
+
+    <h3>🌟 Importancia de realizar proyectos 3D</h3>
+
+    <p style="font-size:14px;line-height:1.8;color:#604c70;">
+        Los trabajos tridimensionales ayudan a desarrollar
+        la creatividad, la imaginación y el pensamiento espacial.
+        También permiten aprender a resolver problemas,
+        representar objetos y comprender cómo se construyen
+        diferentes estructuras.
+    </p>
+
+    <ul class="trabajos3d-lista">
+
+        <li>🎨 Desarrolla la creatividad y la imaginación.</li>
+
+        <li>📐 Ayuda a comprender las dimensiones y formas.</li>
+
+        <li>💻 Fortalece las habilidades digitales.</li>
+
+        <li>🧠 Estimula el pensamiento lógico y espacial.</li>
+
+        <li>🛠️ Permite crear modelos y prototipos.</li>
+
+        <li>🚀 Fomenta la innovación tecnológica.</li>
+
+    </ul>
+
+</div>
+
+<!-- VIDEOS REFERENCIALES -->
+
+<div class="trabajos3d-videos">
+
+    <div class="trabajos3d-titulo">
+
+        <div class="trabajos3d-icono">▶</div>
+
+        <div>
+            <div class="trabajos3d-etiqueta">
+                APRENDE Y PRACTICA
+            </div>
+
+            <h2>🎬 Videos de trabajos y proyectos 3D</h2>
+        </div>
+
+    </div>
+
+    <div class="trabajos3d-videos-intro">
+        Aprende a realizar diferentes diseños tridimensionales
+        mediante tutoriales educativos. Observa los procedimientos
+        y practica creando tus propios modelos en Tinkercad.
+    </div>
+
+    <div class="trabajos3d-videos-grid">
+
+        <div class="trabajos3d-video">
+            <div class="trabajos3d-video-icono">🔑</div>
+            <h3>1. Crear un llavero personalizado</h3>
+            <p>
+                Aprende a diseñar un llavero utilizando
+                letras, figuras y herramientas de Tinkercad.
+            </p>
+
+            <a href="https://www.youtube.com/results?search_query=crear+llavero+3d+tinkercad"
+               target="_blank" rel="noopener noreferrer">
+                ▶ Ver tutorial
+            </a>
+        </div>
+
+        <div class="trabajos3d-video">
+            <div class="trabajos3d-video-icono">🏠</div>
+            <h3>2. Construir una casa en 3D</h3>
+            <p>
+                Descubre cómo crear una pequeña vivienda
+                utilizando cubos y otras figuras geométricas.
+            </p>
+
+            <a href="https://www.youtube.com/results?search_query=casa+3d+tinkercad+paso+a+paso"
+               target="_blank" rel="noopener noreferrer">
+                ▶ Ver tutorial
+            </a>
+        </div>
+
+        <div class="trabajos3d-video">
+            <div class="trabajos3d-video-icono">🏆</div>
+            <h3>3. Diseñar trofeos en Tinkercad</h3>
+            <p>
+                Aprende a combinar diferentes figuras
+                para crear trofeos y medallas personalizados.
+            </p>
+
+            <a href="https://www.youtube.com/results?search_query=trofeo+3d+tinkercad"
+               target="_blank" rel="noopener noreferrer">
+                ▶ Ver tutorial
+            </a>
+        </div>
+
+        <div class="trabajos3d-video">
+            <div class="trabajos3d-video-icono">🎨</div>
+            <h3>4. Primeros pasos en diseño 3D</h3>
+            <p>
+                Conoce las herramientas básicas para
+                crear y modificar objetos tridimensionales.
+            </p>
+
+            <a href="https://www.youtube.com/results?search_query=tutorial+de+diseño+3d+tinkercad"
+               target="_blank" rel="noopener noreferrer">
+                ▶ Ver tutorial
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MENSAJE FINAL -->
+
+<div class="trabajos3d-final">
+    <h3>¡Tus ideas pueden convertirse en grandes creaciones!</h3>
+
+    <p>
+        El diseño 3D nos permite imaginar, construir
+        y transformar objetos mediante herramientas digitales.
+        Con Tinkercad podemos aprender mientras desarrollamos
+        nuestra creatividad e innovación.
+    </p>
+
+</div>
+
+</section>
+
 <!-- =====================================
      SECCIÓN FINAL:12. CONCLUSIÓN TINKERCAD
 ===================================== -->
@@ -7315,6 +9281,8 @@ section,
     border-radius: 22px;
 }
 </style>
+
+
 
 <!-- ==========================================
      13. VIDEOS REFERENCIALES
@@ -7726,4 +9694,39 @@ section,
 
 </section>
 
+<!-- DERECHOS DE AUTOR -->
+<footer class="footer">
+    <p>© 2026 Mi Sitio Web: Tinkercad.
+    Todos los derechos reservados.</p>
 
+    <p><strong>Desarrollado por:</strong></p>
+
+    <p>
+        Allison Cortez |
+        Yolanda Macías C. |
+        Adriana Macías Z.
+    </p>
+</footer>
+
+<style>
+.portada img {
+    width: 90%;
+    max-width: 1000px;
+    border-radius: 15px;
+}
+
+.footer {
+    background: linear-gradient(135deg, #51218c, #a879e8);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 15px;
+    font-family: Arial, sans-serif;
+}
+
+.footer p {
+    margin: 10px;
+    font-size: 16px;
+}
+</style>
